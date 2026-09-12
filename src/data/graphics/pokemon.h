@@ -21903,6 +21903,96 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 
     const u16 gMonPalette_SilvallyFairy[] = INCBIN_U16("graphics/pokemon/silvally/fairy/normal.gbapal");
     const u16 gMonShinyPalette_SilvallyFairy[] = INCBIN_U16("graphics/pokemon/silvally/fairy/shiny.gbapal");
+
+    const u32 gMonFrontPic_SilvallyV_Normal[] = INCBIN_U32("graphics/pokemon/silvally_v_normal/front.4bpp.smol");
+    const u16 gMonPalette_SilvallyV_Normal[] = INCBIN_U16("graphics/pokemon/silvally_v_normal/normal.gbapal");
+    const u32 gMonBackPic_SilvallyV_Normal[] = INCBIN_U32("graphics/pokemon/silvally_v_normal/back.4bpp.smol");
+    const u16 gMonShinyPalette_SilvallyV_Normal[] = INCBIN_U16("graphics/pokemon/silvally_v_normal/shiny.gbapal");
+
+    const u32 gMonFrontPic_SilvallyV_Fighting[] = INCBIN_U32("graphics/pokemon/silvally_v_fighting/front.4bpp.smol");
+    const u16 gMonPalette_SilvallyV_Fighting[] = INCBIN_U16("graphics/pokemon/silvally_v_fighting/normal.gbapal");
+    const u32 gMonBackPic_SilvallyV_Fighting[] = INCBIN_U32("graphics/pokemon/silvally_v_fighting/back.4bpp.smol");
+    const u16 gMonShinyPalette_SilvallyV_Fighting[] = INCBIN_U16("graphics/pokemon/silvally_v_fighting/shiny.gbapal");
+
+    const u32 gMonFrontPic_SilvallyV_Flying[] = INCBIN_U32("graphics/pokemon/silvally_v_flying/front.4bpp.smol");
+    const u16 gMonPalette_SilvallyV_Flying[] = INCBIN_U16("graphics/pokemon/silvally_v_flying/normal.gbapal");
+    const u32 gMonBackPic_SilvallyV_Flying[] = INCBIN_U32("graphics/pokemon/silvally_v_flying/back.4bpp.smol");
+    const u16 gMonShinyPalette_SilvallyV_Flying[] = INCBIN_U16("graphics/pokemon/silvally_v_flying/shiny.gbapal");
+
+    const u32 gMonFrontPic_SilvallyV_Poison[] = INCBIN_U32("graphics/pokemon/silvally_v_poison/front.4bpp.smol");
+    const u16 gMonPalette_SilvallyV_Poison[] = INCBIN_U16("graphics/pokemon/silvally_v_poison/normal.gbapal");
+    const u32 gMonBackPic_SilvallyV_Poison[] = INCBIN_U32("graphics/pokemon/silvally_v_poison/back.4bpp.smol");
+    const u16 gMonShinyPalette_SilvallyV_Poison[] = INCBIN_U16("graphics/pokemon/silvally_v_poison/shiny.gbapal");
+
+    const u32 gMonFrontPic_SilvallyV_Ground[] = INCBIN_U32("graphics/pokemon/silvally_v_ground/front.4bpp.smol");
+    const u16 gMonPalette_SilvallyV_Ground[] = INCBIN_U16("graphics/pokemon/silvally_v_ground/normal.gbapal");
+    const u32 gMonBackPic_SilvallyV_Ground[] = INCBIN_U32("graphics/pokemon/silvally_v_ground/back.4bpp.smol");
+    const u16 gMonShinyPalette_SilvallyV_Ground[] = INCBIN_U16("graphics/pokemon/silvally_v_ground/shiny.gbapal");
+
+    const u32 gMonFrontPic_SilvallyV_Rock[] = INCBIN_U32("graphics/pokemon/silvally_v_rock/front.4bpp.smol");
+    const u16 gMonPalette_SilvallyV_Rock[] = INCBIN_U16("graphics/pokemon/silvally_v_rock/normal.gbapal");
+    const u32 gMonBackPic_SilvallyV_Rock[] = INCBIN_U32("graphics/pokemon/silvally_v_rock/back.4bpp.smol");
+    const u16 gMonShinyPalette_SilvallyV_Rock[] = INCBIN_U16("graphics/pokemon/silvally_v_rock/shiny.gbapal");
+
+    const u32 gMonFrontPic_SilvallyV_Bug[] = INCBIN_U32("graphics/pokemon/silvally_v_bug/front.4bpp.smol");
+    const u16 gMonPalette_SilvallyV_Bug[] = INCBIN_U16("graphics/pokemon/silvally_v_bug/normal.gbapal");
+    const u32 gMonBackPic_SilvallyV_Bug[] = INCBIN_U32("graphics/pokemon/silvally_v_bug/back.4bpp.smol");
+    const u16 gMonShinyPalette_SilvallyV_Bug[] = INCBIN_U16("graphics/pokemon/silvally_v_bug/shiny.gbapal");
+
+    const u32 gMonFrontPic_SilvallyV_Ghost[] = INCBIN_U32("graphics/pokemon/silvally_v_ghost/front.4bpp.smol");
+    const u16 gMonPalette_SilvallyV_Ghost[] = INCBIN_U16("graphics/pokemon/silvally_v_ghost/normal.gbapal");
+    const u32 gMonBackPic_SilvallyV_Ghost[] = INCBIN_U32("graphics/pokemon/silvally_v_ghost/back.4bpp.smol");
+    const u16 gMonShinyPalette_SilvallyV_Ghost[] = INCBIN_U16("graphics/pokemon/silvally_v_ghost/shiny.gbapal");
+
+    const u32 gMonFrontPic_SilvallyV_Steel[] = INCBIN_U32("graphics/pokemon/silvally_v_steel/front.4bpp.smol");
+    const u16 gMonPalette_SilvallyV_Steel[] = INCBIN_U16("graphics/pokemon/silvally_v_steel/normal.gbapal");
+    const u32 gMonBackPic_SilvallyV_Steel[] = INCBIN_U32("graphics/pokemon/silvally_v_steel/back.4bpp.smol");
+    const u16 gMonShinyPalette_SilvallyV_Steel[] = INCBIN_U16("graphics/pokemon/silvally_v_steel/shiny.gbapal");
+
+    const u32 gMonFrontPic_SilvallyV_Fire[] = INCBIN_U32("graphics/pokemon/silvally_v_fire/front.4bpp.smol");
+    const u16 gMonPalette_SilvallyV_Fire[] = INCBIN_U16("graphics/pokemon/silvally_v_fire/normal.gbapal");
+    const u32 gMonBackPic_SilvallyV_Fire[] = INCBIN_U32("graphics/pokemon/silvally_v_fire/back.4bpp.smol");
+    const u16 gMonShinyPalette_SilvallyV_Fire[] = INCBIN_U16("graphics/pokemon/silvally_v_fire/shiny.gbapal");
+
+    const u32 gMonFrontPic_SilvallyV_Water[] = INCBIN_U32("graphics/pokemon/silvally_v_water/front.4bpp.smol");
+    const u16 gMonPalette_SilvallyV_Water[] = INCBIN_U16("graphics/pokemon/silvally_v_water/normal.gbapal");
+    const u32 gMonBackPic_SilvallyV_Water[] = INCBIN_U32("graphics/pokemon/silvally_v_water/back.4bpp.smol");
+    const u16 gMonShinyPalette_SilvallyV_Water[] = INCBIN_U16("graphics/pokemon/silvally_v_water/shiny.gbapal");
+
+    const u32 gMonFrontPic_SilvallyV_Grass[] = INCBIN_U32("graphics/pokemon/silvally_v_grass/front.4bpp.smol");
+    const u16 gMonPalette_SilvallyV_Grass[] = INCBIN_U16("graphics/pokemon/silvally_v_grass/normal.gbapal");
+    const u32 gMonBackPic_SilvallyV_Grass[] = INCBIN_U32("graphics/pokemon/silvally_v_grass/back.4bpp.smol");
+    const u16 gMonShinyPalette_SilvallyV_Grass[] = INCBIN_U16("graphics/pokemon/silvally_v_grass/shiny.gbapal");
+
+    const u32 gMonFrontPic_SilvallyV_Electric[] = INCBIN_U32("graphics/pokemon/silvally_v_electric/front.4bpp.smol");
+    const u16 gMonPalette_SilvallyV_Electric[] = INCBIN_U16("graphics/pokemon/silvally_v_electric/normal.gbapal");
+    const u32 gMonBackPic_SilvallyV_Electric[] = INCBIN_U32("graphics/pokemon/silvally_v_electric/back.4bpp.smol");
+    const u16 gMonShinyPalette_SilvallyV_Electric[] = INCBIN_U16("graphics/pokemon/silvally_v_electric/shiny.gbapal");
+
+    const u32 gMonFrontPic_SilvallyV_Psychic[] = INCBIN_U32("graphics/pokemon/silvally_v_psychic/front.4bpp.smol");
+    const u16 gMonPalette_SilvallyV_Psychic[] = INCBIN_U16("graphics/pokemon/silvally_v_psychic/normal.gbapal");
+    const u32 gMonBackPic_SilvallyV_Psychic[] = INCBIN_U32("graphics/pokemon/silvally_v_psychic/back.4bpp.smol");
+    const u16 gMonShinyPalette_SilvallyV_Psychic[] = INCBIN_U16("graphics/pokemon/silvally_v_psychic/shiny.gbapal");
+
+    const u32 gMonFrontPic_SilvallyV_Ice[] = INCBIN_U32("graphics/pokemon/silvally_v_ice/front.4bpp.smol");
+    const u16 gMonPalette_SilvallyV_Ice[] = INCBIN_U16("graphics/pokemon/silvally_v_ice/normal.gbapal");
+    const u32 gMonBackPic_SilvallyV_Ice[] = INCBIN_U32("graphics/pokemon/silvally_v_ice/back.4bpp.smol");
+    const u16 gMonShinyPalette_SilvallyV_Ice[] = INCBIN_U16("graphics/pokemon/silvally_v_ice/shiny.gbapal");
+
+    const u32 gMonFrontPic_SilvallyV_Dragon[] = INCBIN_U32("graphics/pokemon/silvally_v_dragon/front.4bpp.smol");
+    const u16 gMonPalette_SilvallyV_Dragon[] = INCBIN_U16("graphics/pokemon/silvally_v_dragon/normal.gbapal");
+    const u32 gMonBackPic_SilvallyV_Dragon[] = INCBIN_U32("graphics/pokemon/silvally_v_dragon/back.4bpp.smol");
+    const u16 gMonShinyPalette_SilvallyV_Dragon[] = INCBIN_U16("graphics/pokemon/silvally_v_dragon/shiny.gbapal");
+
+    const u32 gMonFrontPic_SilvallyV_Dark[] = INCBIN_U32("graphics/pokemon/silvally_v_dark/front.4bpp.smol");
+    const u16 gMonPalette_SilvallyV_Dark[] = INCBIN_U16("graphics/pokemon/silvally_v_dark/normal.gbapal");
+    const u32 gMonBackPic_SilvallyV_Dark[] = INCBIN_U32("graphics/pokemon/silvally_v_dark/back.4bpp.smol");
+    const u16 gMonShinyPalette_SilvallyV_Dark[] = INCBIN_U16("graphics/pokemon/silvally_v_dark/shiny.gbapal");
+
+    const u32 gMonFrontPic_SilvallyV_Fairy[] = INCBIN_U32("graphics/pokemon/silvally_v_fairy/front.4bpp.smol");
+    const u16 gMonPalette_SilvallyV_Fairy[] = INCBIN_U16("graphics/pokemon/silvally_v_fairy/normal.gbapal");
+    const u32 gMonBackPic_SilvallyV_Fairy[] = INCBIN_U32("graphics/pokemon/silvally_v_fairy/back.4bpp.smol");
+    const u16 gMonShinyPalette_SilvallyV_Fairy[] = INCBIN_U16("graphics/pokemon/silvally_v_fairy/shiny.gbapal");
 #endif //P_FAMILY_TYPE_NULL
 
 #if P_FAMILY_MINIOR
