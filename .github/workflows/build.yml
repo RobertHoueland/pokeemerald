@@ -21,6 +21,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v2
 
+      - name: Install Poryscript
+        run: |
+          curl -fsSL https://github.com/huderlem/poryscript/releases/download/3.5.2/poryscript-linux.zip -o /tmp/poryscript.zip
+          unzip -o /tmp/poryscript.zip -d tools/poryscript
+          chmod +x tools/poryscript/poryscript
+          tools/poryscript/poryscript -v
+
       - name: Install binutils
         run: |
           sudo apt update
