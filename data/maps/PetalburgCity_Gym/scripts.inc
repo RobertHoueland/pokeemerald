@@ -173,13 +173,18 @@ PetalburgCity_Gym_EventScript_Norman::
 	case 6, PetalburgCity_Gym_EventScript_NormanBattle
 	case 7, PetalburgCity_Gym_EventScript_NormanPostBattle
 	case 8, PetalburgCity_Gym_EventScript_NormanRematch
+	@ Wally catches Ralts offscreen; preserve the tutorial's progression effects.
 	msgbox PetalburgCity_Gym_Text_DadYoureHereWithYourPokemon, MSGBOX_DEFAULT
-	closemessage
-	switch VAR_FACING
-	case DIR_SOUTH, PetalburgCity_Gym_EventScript_BeginWallyTutorialSouth
-	case DIR_NORTH, PetalburgCity_Gym_EventScript_BeginWallyTutorialNorth
-	case DIR_WEST, PetalburgCity_Gym_EventScript_BeginWallyTutorialWest
-	case DIR_EAST, PetalburgCity_Gym_EventScript_BeginWallyTutorialEast
+	setflag FLAG_HIDE_PETALBURG_CITY_WALLYS_MOM
+	setflag FLAG_HIDE_PETALBURG_CITY_WALLY
+	setflag FLAG_HIDE_PETALBURG_GYM_WALLY
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	special InitBirchState
+	setvar VAR_PETALBURG_CITY_STATE, 3
+	msgbox PetalburgCity_Gym_Text_DadResearchLog, MSGBOX_DEFAULT
+	setflag FLAG_RESEARCH_LOG
+	setvar VAR_PETALBURG_GYM_STATE, 2
+	release
 	end
 
 PetalburgCity_Gym_EventScript_BeginWallyTutorialSouth::
@@ -1217,31 +1222,21 @@ PetalburgCity_Gym_EventScript_GymStatue::
 	end
 
 PetalburgCity_Gym_Text_DadYoureHereWithYourPokemon:
-	.string "DAD: Hm?\p"
-	.string "Well, if it isn't {PLAYER}!\n"
-	.string "So you're all finished moving in?\p"
-	.string "I'm surprised that you managed to\n"
-	.string "get here by yourself.\p"
-	.string "Oh, I see.\n"
-	.string "You're with your POKéMON.\p"
-	.string "Hm… Then I guess you're going to\n"
-	.string "become a TRAINER like me, {PLAYER}.\p"
-	.string "That's great news!\n"
-	.string "I'll be looking forward to it!$"
+	.string "DAD: {PLAYER}! Your own POKéMON!\n"
+	.string "Your journey's really begun.\p"
+	.string "A boy named WALLY just set off to\n"
+	.string "catch his first POKéMON, too.\p"
+	.string "Earn your first BADGE in RUSTBORO.\n"
+	.string "Challenge me once you have four!$"
 
 PetalburgCity_Gym_Text_DadWait:
 	.string "DAD: {PLAYER}! Wait just a moment!$"
 
 PetalburgCity_Gym_Text_DadResearchLog:
-	.string "I have something for you.\p"
-	.string "PROFESSOR BIRCH has been studying\n"
-	.string "reports of unusual changes in\l"
-	.string "POKéMON apparently…\p"
-	.string "He asked me to give you this\n"
+	.string "BIRCH asked me to give you this\n"
 	.string "RESEARCH LOG.\p"
-	.string "He says you can review your research\n"
-	.string "notes from the START menu.\p"
-	.string "Keep a close eye on that log!$"
+	.string "Open RESEARCH in the START menu\n"
+	.string "to track your POKéMON's mutations!$"
 
 PetalburgCity_Gym_Text_WallyIdLikeAPokemon:
 	.string "Um… I…\n"
