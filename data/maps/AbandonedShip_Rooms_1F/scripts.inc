@@ -1,4 +1,6 @@
 AbandonedShip_Rooms_1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, AbandonedShip_Rescue_Rooms_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, AbandonedShip_Rescue_Rooms_OnLoad
 	.byte 0
 
 AbandonedShip_Rooms_1F_EventScript_Gentleman::

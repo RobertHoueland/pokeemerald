@@ -3,6 +3,11 @@ const struct Fusion *const gFusionTablePointers[NUM_SPECIES] =
 #if P_FUSION_FORMS
 #if P_FAMILY_KYUREM
     [SPECIES_KYUREM] = sKyuremFusionTable,
+    [SPECIES_KYUREM_V] = sKyuremVFusionTable,
+    [SPECIES_KYUREM_V_WHITE] = sKyuremVFusionTable,
+    [SPECIES_KYUREM_V_BLACK] = sKyuremVFusionTable,
+    [SPECIES_RESHIRAM_V] = sKyuremVFusionTable,
+    [SPECIES_ZEKROM_V] = sKyuremVFusionTable,
 #if P_FAMILY_RESHIRAM
     [SPECIES_KYUREM_WHITE] = sKyuremFusionTable,
     [SPECIES_RESHIRAM] = sKyuremFusionTable,

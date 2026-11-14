@@ -1,0 +1,345 @@
+// Abandoned Ship quest - rescue Machop and receive DNA splicers
+
+script AbandonedShip_Rescue_Corridors_OnTransition {
+    setflag(FLAG_HIDE_REUNITED_MACHOP)
+    // Show the worker's Machop next to him after the rescue (including after claiming the reward)
+    if (var(VAR_ABANDONED_SHIP_RESCUE_STATE) >= SHIP_RESCUE_MACHOP_REUNITED) {
+        clearflag(FLAG_HIDE_REUNITED_MACHOP)
+    }
+    end
+}
+
+script AbandonedShip_Rescue_Rooms_OnTransition {
+    setflag(FLAG_HIDE_RESCUE_MACHOP)
+    // Keep Machop in the cabin until the reunion
+    if (var(VAR_ABANDONED_SHIP_RESCUE_STATE) < SHIP_RESCUE_MACHOP_REUNITED) {
+        clearflag(FLAG_HIDE_RESCUE_MACHOP)
+    }
+    end
+}
+
+script AbandonedShip_Rescue_Rooms_OnLoad {
+    // restore the opening and parked chair once it has been pulled
+    if (var(VAR_ABANDONED_SHIP_RESCUE_STATE) >= SHIP_RESCUE_LOOSE_CHAIR_MOVED) {
+        setmetatile(5, 7, METATILE_InsideShip_CabinFloor, FALSE)
+        setmetatile(2, 7, METATILE_InsideShip_RescueChair, TRUE)
+    }
+    end
+}
+
+script AbandonedShip_Rescue_EventScript_Worker {
+    lockall
+    faceplayer
+    if (var(VAR_ABANDONED_SHIP_RESCUE_STATE) >= SHIP_RESCUE_REWARD_RECEIVED) {
+        // completed reward, give hint about dna splicers
+        msgbox(AbandonedShip_Rescue_Text_FusionHint, MSGBOX_DEFAULT)
+    } elif (var(VAR_ABANDONED_SHIP_RESCUE_STATE) >= SHIP_RESCUE_MACHOP_REUNITED) {
+        // reunited, offer reward
+        call(AbandonedShip_Rescue_Reward)
+    } elif (var(VAR_ABANDONED_SHIP_RESCUE_STATE) == SHIP_RESCUE_LOOSE_CHAIR_MOVED) {
+        // opened path, give hint about Machop's fear
+        msgbox(AbandonedShip_Rescue_Text_WorkerMachopHint, MSGBOX_DEFAULT)
+    } else {
+        // first contact, introduce the rescue
+        msgbox(AbandonedShip_Rescue_Text_Opening, MSGBOX_DEFAULT)
+    }
+    release
+    end
+}
+
+script(local) AbandonedShip_Rescue_Reward {
+    checkitem(ITEM_DNA_SPLICERS, 1)
+    if (var(VAR_RESULT) == TRUE) {
+        msgbox(AbandonedShip_Rescue_Text_AlreadyHasSplicers, MSGBOX_DEFAULT)
+        setvar(VAR_ABANDONED_SHIP_RESCUE_STATE, SHIP_RESCUE_REWARD_RECEIVED)
+    } else {
+        msgbox(AbandonedShip_Rescue_Text_OfferSplicers, MSGBOX_DEFAULT)
+        giveitem(ITEM_DNA_SPLICERS, 1)
+        // check for successful give, or else bag is full
+        if (var(VAR_RESULT) == FALSE) {
+            msgbox(AbandonedShip_Rescue_Text_RewardNoRoom, MSGBOX_DEFAULT)
+        } else {
+            setvar(VAR_ABANDONED_SHIP_RESCUE_STATE, SHIP_RESCUE_REWARD_RECEIVED)
+            msgbox(AbandonedShip_Rescue_Text_RewardThanks, MSGBOX_DEFAULT)
+        }
+    }
+    return
+}
+
+script AbandonedShip_Rescue_EventScript_ReunitedMachop {
+    lockall
+    faceplayer
+    playmoncry(SPECIES_MACHOP, CRY_MODE_NORMAL)
+    msgbox(AbandonedShip_Rescue_Text_ReunitedMachop, MSGBOX_DEFAULT)
+    waitmoncry
+    release
+    end
+}
+
+// lower doorway stays jammed
+script AbandonedShip_Rescue_EventScript_JammedPassage {
+    // Once the upper route is open, stop the lower-door clue
+    if (var(VAR_ABANDONED_SHIP_RESCUE_STATE) >= SHIP_RESCUE_LOOSE_CHAIR_MOVED) {
+        end
+    }
+    lockall
+    playse(SE_WALL_HIT)
+    msgbox(AbandonedShip_Rescue_Text_PassageBlocked, MSGBOX_DEFAULT)
+    waitse
+    release
+    end
+}
+
+// Pull the loose end chair aside to open access to Machop
+script AbandonedShip_Rescue_EventScript_LooseChair {
+    lockall
+    if (var(VAR_ABANDONED_SHIP_RESCUE_STATE) >= SHIP_RESCUE_LOOSE_CHAIR_MOVED) {
+        msgbox(AbandonedShip_Rescue_Text_ChairMoved, MSGBOX_DEFAULT)
+    } else {
+        getplayerxy(VAR_0x8004, VAR_0x8005)
+        if (var(VAR_0x8004) != 4 || var(VAR_0x8005) != 7) {
+            // player is not in position to pull chair
+            msgbox(AbandonedShip_Rescue_Text_FirstContact, MSGBOX_DEFAULT)
+        } else {
+            // offer to pull the chair
+            msgbox(AbandonedShip_Rescue_Text_LooseChair, MSGBOX_YESNO)
+            if (var(VAR_RESULT) == YES) {
+                call(AbandonedShip_Rescue_PullChair)
+            }
+        }
+    }
+    release
+    end
+}
+
+script(local) AbandonedShip_Rescue_PullChair {
+    closemessage
+    // move the chair
+    setvar(VAR_0x8006, 5)
+    playse(SE_TRUCK_MOVE)
+    while (var(VAR_0x8006) > 2) {
+        applymovement(OBJ_EVENT_ID_PLAYER, AbandonedShip_Rescue_Movement_PullBack)
+        waitmovement(OBJ_EVENT_ID_PLAYER)
+        setmetatile(VAR_0x8006, 7, METATILE_InsideShip_CabinFloor, FALSE)
+        subvar(VAR_0x8006, 1)
+        setmetatile(VAR_0x8006, 7, METATILE_InsideShip_RescueChair, TRUE)
+        special(DrawWholeMapView)
+    }
+
+    // Stop the looping scrape before waiting for the sound to finish
+    playse(SE_TRUCK_STOP)
+    waitse
+    setvar(VAR_ABANDONED_SHIP_RESCUE_STATE, SHIP_RESCUE_LOOSE_CHAIR_MOVED)
+    msgbox(AbandonedShip_Rescue_Text_ChairMoved, MSGBOX_DEFAULT)
+    return
+}
+
+script AbandonedShip_Rescue_EventScript_MovedChair {
+    lockall
+    if (var(VAR_ABANDONED_SHIP_RESCUE_STATE) >= SHIP_RESCUE_LOOSE_CHAIR_MOVED) {
+        msgbox(AbandonedShip_Rescue_Text_ChairMoved, MSGBOX_DEFAULT)
+    }
+    release
+    end
+}
+
+script AbandonedShip_Rescue_EventScript_Machop {
+    // the cabin Machop should already be hidden after the reunion
+    if (var(VAR_ABANDONED_SHIP_RESCUE_STATE) >= SHIP_RESCUE_MACHOP_REUNITED) {
+        end
+    }
+    lockall
+    faceplayer
+    playmoncry(SPECIES_MACHOP, CRY_MODE_NORMAL)
+    waitmoncry
+    // Do not start the exit scene until the chair has opened Machop's route out
+    if (var(VAR_ABANDONED_SHIP_RESCUE_STATE) < SHIP_RESCUE_LOOSE_CHAIR_MOVED) {
+        msgbox(AbandonedShip_Rescue_Text_FirstContact, MSGBOX_DEFAULT)
+    } else {
+        getplayerxy(VAR_0x8004, VAR_0x8005)
+        // protects the fixed exit choreography if approached from somewhere else
+        if (var(VAR_0x8004) != 6 || var(VAR_0x8005) != 8) {
+            msgbox(AbandonedShip_Rescue_Text_MachopNeedsRoom, MSGBOX_DEFAULT)
+        } else {
+            call(AbandonedShip_Rescue_RescueMachop)
+        }
+    }
+    release
+    end
+}
+
+// clues stop once the player has opened the way to Machop
+script AbandonedShip_Rescue_EventScript_Barricade {
+    if (var(VAR_ABANDONED_SHIP_RESCUE_STATE) >= SHIP_RESCUE_LOOSE_CHAIR_MOVED) {
+        end
+    }
+    lockall
+    playmoncry(SPECIES_MACHOP, CRY_MODE_NORMAL)
+    msgbox(AbandonedShip_Rescue_Text_FirstContact, MSGBOX_DEFAULT)
+    waitmoncry
+    release
+    end
+}
+
+script(local) AbandonedShip_Rescue_RescueMachop {
+    msgbox(AbandonedShip_Rescue_Text_MachopHesitates, MSGBOX_DEFAULT)
+    closemessage
+    applymovement(LOCALID_SHIP_RESCUE_MACHOP, AbandonedShip_Rescue_Movement_Hesitate)
+    waitmovement(LOCALID_SHIP_RESCUE_MACHOP)
+    applymovement(OBJ_EVENT_ID_PLAYER, AbandonedShip_Rescue_Movement_StepAside)
+    waitmovement(OBJ_EVENT_ID_PLAYER)
+    applymovement(LOCALID_SHIP_RESCUE_MACHOP, AbandonedShip_Rescue_Movement_CautiousStep)
+    waitmovement(LOCALID_SHIP_RESCUE_MACHOP)
+    msgbox(AbandonedShip_Rescue_Text_CautiousStep, MSGBOX_DEFAULT)
+    closemessage
+    applymovement(LOCALID_SHIP_RESCUE_MACHOP, AbandonedShip_Rescue_Movement_ReturnToWorker)
+    waitmovement(LOCALID_SHIP_RESCUE_MACHOP)
+    opendoor(4, 1)
+    waitdooranim
+    applymovement(LOCALID_SHIP_RESCUE_MACHOP, AbandonedShip_Rescue_Movement_ExitCabin)
+    waitmovement(LOCALID_SHIP_RESCUE_MACHOP)
+    removeobject(LOCALID_SHIP_RESCUE_MACHOP)
+    closedoor(4, 1)
+    waitdooranim
+
+    setflag(FLAG_HIDE_RESCUE_MACHOP)
+    clearflag(FLAG_HIDE_REUNITED_MACHOP)
+    setvar(VAR_ABANDONED_SHIP_RESCUE_STATE, SHIP_RESCUE_MACHOP_REUNITED)
+    msgbox(AbandonedShip_Rescue_Text_MachopReturned, MSGBOX_DEFAULT)
+    return
+}
+
+movement AbandonedShip_Rescue_Movement_PullBack {
+    face_right
+    lock_facing_direction
+    walk_left
+    unlock_facing_direction
+}
+
+movement AbandonedShip_Rescue_Movement_StepAside {
+    walk_up
+    walk_right
+    face_left
+}
+
+movement AbandonedShip_Rescue_Movement_Hesitate {
+    face_up
+    delay_16
+}
+
+movement AbandonedShip_Rescue_Movement_CautiousStep {
+    walk_slow_up
+    delay_16
+}
+
+// this avoids the chair, bin, uncollected mail item and player
+movement AbandonedShip_Rescue_Movement_ReturnToWorker {
+    walk_up
+    walk_left * 3
+    walk_up * 3
+    walk_right
+    walk_up * 2
+}
+
+movement AbandonedShip_Rescue_Movement_ExitCabin {
+    walk_up
+}
+
+text AbandonedShip_Rescue_Text_Opening {
+    "My MACHOP went ahead of me…\n"
+    "Then I heard the furniture fall.\p"
+    "It's strong, but those creaking floors\n"
+    "scare it half to death.\p"
+    "I can still hear it in the cabins.\n"
+    "I hope it's all right…"
+}
+
+text AbandonedShip_Rescue_Text_FirstContact {
+    "A frightened cry comes from beyond.\p"
+    "The chairs are wedged together."
+}
+
+text AbandonedShip_Rescue_Text_PassageBlocked {
+    "You give the chair a shove.\n"
+    "It won't budge."
+}
+
+text AbandonedShip_Rescue_Text_LooseChair {
+    "The chair rocks against the others.\n"
+    "One of its legs is splintered.\p"
+    "Pull it free?"
+}
+
+text AbandonedShip_Rescue_Text_ChairMoved {
+    "The path is now clear!"
+}
+
+text AbandonedShip_Rescue_Text_MachopHesitates {
+    "MACHOP looks unsure of its footing…\p"
+    "You reassure MACHOP softly.\n"
+    "You'll wait until it's ready."
+}
+
+text AbandonedShip_Rescue_Text_MachopNeedsRoom {
+    "MACHOP flinches at every creak.\n"
+    "It seems afraid to squeeze past you."
+}
+
+text AbandonedShip_Rescue_Text_CautiousStep {
+    "MACHOP takes a cautious step closer."
+}
+
+text AbandonedShip_Rescue_Text_MachopReturned {
+    "MACHOP hurries out of the cabin!"
+}
+
+text AbandonedShip_Rescue_Text_WorkerMachopHint {
+    "You found it? Oh, thank goodness!\p"
+    "It won't set foot on a creaking plank,\n"
+    "no matter how much I coax it."
+}
+
+text AbandonedShip_Rescue_Text_OfferSplicers {
+    "MACHOP! You're safe!\n"
+    "Thank you for helping my partner.\p"
+    "You were so patient with MACHOP.\n"
+    "I'd like you to have something.\p"
+    "Before salvage work, I maintained\n"
+    "POKéMON research equipment.\p"
+    "These are DNA SPLICERS. They join\n"
+    "certain compatible POKéMON together.\p"
+    "They're no use sitting in my tool case.\n"
+    "Please, take them."
+}
+
+text AbandonedShip_Rescue_Text_RewardThanks {
+    "You can use them again to separate\n"
+    "the joined POKéMON, too.\p"
+    "Take good care of your partners.\n"
+    "We won't forget what you did for us!"
+}
+
+text AbandonedShip_Rescue_Text_AlreadyHasSplicers {
+    "Thank you for bringing MACHOP back!\n"
+    "You took such good care of it.\p"
+    "I was going to offer my DNA SPLICERS,\n"
+    "but I see you already have a set!\p"
+    "Then you already have the right tools.\n"
+    "Take good care of your partners!"
+}
+
+text AbandonedShip_Rescue_Text_RewardNoRoom {
+    "You can't carry them right now?\n"
+    "Don't worry. I'll keep them for you.\p"
+    "Come back when you have room."
+}
+
+text AbandonedShip_Rescue_Text_FusionHint {
+    "MACHOP and I are sticking together!\p"
+    "Those DNA SPLICERS let KYUREM-V join\n"
+    "with RESHIRAM-V or ZEKROM-V."
+}
+
+text AbandonedShip_Rescue_Text_ReunitedMachop {
+    "MACHOP: Maa-chop!"
+}

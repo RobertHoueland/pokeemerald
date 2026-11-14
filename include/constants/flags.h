@@ -719,8 +719,8 @@
 #define FLAG_MYRA_PRISM_HINT                 0x2A0
 #define FLAG_RECEIVED_SOLARIZER              0x2A1
 #define FLAG_RECEIVED_LUNARIZER              0x2A2
-#define FLAG_UNUSED_0x2A3  0x2A3 // Unused Flag
-#define FLAG_UNUSED_0x2A4  0x2A4 // Unused Flag
+#define FLAG_HIDE_RESCUE_MACHOP              0x2A3
+#define FLAG_HIDE_REUNITED_MACHOP            0x2A4
 #define FLAG_UNUSED_0x2A5  0x2A5 // Unused Flag
 #define FLAG_UNUSED_0x2A6  0x2A6 // Unused Flag
 #define FLAG_UNUSED_0x2A7  0x2A7 // Unused Flag
