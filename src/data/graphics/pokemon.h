@@ -21824,6 +21824,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
     const u16 gMonPalette_TypeNull[] = INCBIN_U16("graphics/pokemon/type_null/normal.gbapal");
     const u32 gMonBackPic_TypeNull[] = INCBIN_U32("graphics/pokemon/type_null/back.4bpp.smol");
     const u16 gMonShinyPalette_TypeNull[] = INCBIN_U16("graphics/pokemon/type_null/shiny.gbapal");
+    const u32 gMonFrontPic_TypeNullV[] = INCBIN_U32("graphics/pokemon/type_null_v/front.4bpp.smol");
+    const u16 gMonPalette_TypeNullV[] = INCBIN_U16("graphics/pokemon/type_null_v/normal.gbapal");
+    const u32 gMonBackPic_TypeNullV[] = INCBIN_U32("graphics/pokemon/type_null_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_TypeNullV[] = INCBIN_U16("graphics/pokemon/type_null_v/shiny.gbapal");
     const u8 gMonIcon_TypeNull[] = INCBIN_U8("graphics/pokemon/type_null/icon.4bpp");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Type_Null[] = INCBIN_U8("graphics/pokemon/type_null/footprint.1bpp");
@@ -22233,6 +22237,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
     const u16 gMonPalette_TapuKoko[] = INCBIN_U16("graphics/pokemon/tapu_koko/normal.gbapal");
     const u32 gMonBackPic_TapuKoko[] = INCBIN_U32("graphics/pokemon/tapu_koko/back.4bpp.smol");
     const u16 gMonShinyPalette_TapuKoko[] = INCBIN_U16("graphics/pokemon/tapu_koko/shiny.gbapal");
+    const u32 gMonFrontPic_TapuKokoV[] = INCBIN_U32("graphics/pokemon/tapu_koko_v/front.4bpp.smol");
+    const u16 gMonPalette_TapuKokoV[] = INCBIN_U16("graphics/pokemon/tapu_koko_v/normal.gbapal");
+    const u32 gMonBackPic_TapuKokoV[] = INCBIN_U32("graphics/pokemon/tapu_koko_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_TapuKokoV[] = INCBIN_U16("graphics/pokemon/tapu_koko_v/shiny.gbapal");
     const u8 gMonIcon_TapuKoko[] = INCBIN_U8("graphics/pokemon/tapu_koko/icon.4bpp");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_TapuKoko[] = INCBIN_U8("graphics/pokemon/tapu_koko/footprint.1bpp");
@@ -22251,6 +22259,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
     const u16 gMonPalette_TapuLele[] = INCBIN_U16("graphics/pokemon/tapu_lele/normal.gbapal");
     const u32 gMonBackPic_TapuLele[] = INCBIN_U32("graphics/pokemon/tapu_lele/back.4bpp.smol");
     const u16 gMonShinyPalette_TapuLele[] = INCBIN_U16("graphics/pokemon/tapu_lele/shiny.gbapal");
+    const u32 gMonFrontPic_TapuLeleV[] = INCBIN_U32("graphics/pokemon/tapu_lele_v/front.4bpp.smol");
+    const u16 gMonPalette_TapuLeleV[] = INCBIN_U16("graphics/pokemon/tapu_lele_v/normal.gbapal");
+    const u32 gMonBackPic_TapuLeleV[] = INCBIN_U32("graphics/pokemon/tapu_lele_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_TapuLeleV[] = INCBIN_U16("graphics/pokemon/tapu_lele_v/shiny.gbapal");
     const u8 gMonIcon_TapuLele[] = INCBIN_U8("graphics/pokemon/tapu_lele/icon.4bpp");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_TapuLele[] = INCBIN_U8("graphics/pokemon/tapu_lele/footprint.1bpp");
@@ -22269,6 +22281,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
     const u16 gMonPalette_TapuBulu[] = INCBIN_U16("graphics/pokemon/tapu_bulu/normal.gbapal");
     const u32 gMonBackPic_TapuBulu[] = INCBIN_U32("graphics/pokemon/tapu_bulu/back.4bpp.smol");
     const u16 gMonShinyPalette_TapuBulu[] = INCBIN_U16("graphics/pokemon/tapu_bulu/shiny.gbapal");
+    const u32 gMonFrontPic_TapuBuluV[] = INCBIN_U32("graphics/pokemon/tapu_bulu_v/front.4bpp.smol");
+    const u16 gMonPalette_TapuBuluV[] = INCBIN_U16("graphics/pokemon/tapu_bulu_v/normal.gbapal");
+    const u32 gMonBackPic_TapuBuluV[] = INCBIN_U32("graphics/pokemon/tapu_bulu_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_TapuBuluV[] = INCBIN_U16("graphics/pokemon/tapu_bulu_v/shiny.gbapal");
     const u8 gMonIcon_TapuBulu[] = INCBIN_U8("graphics/pokemon/tapu_bulu/icon.4bpp");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_TapuBulu[] = INCBIN_U8("graphics/pokemon/tapu_bulu/footprint.1bpp");
@@ -22287,6 +22303,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
     const u16 gMonPalette_TapuFini[] = INCBIN_U16("graphics/pokemon/tapu_fini/normal.gbapal");
     const u32 gMonBackPic_TapuFini[] = INCBIN_U32("graphics/pokemon/tapu_fini/back.4bpp.smol");
     const u16 gMonShinyPalette_TapuFini[] = INCBIN_U16("graphics/pokemon/tapu_fini/shiny.gbapal");
+    const u32 gMonFrontPic_TapuFiniV[] = INCBIN_U32("graphics/pokemon/tapu_fini_v/front.4bpp.smol");
+    const u16 gMonPalette_TapuFiniV[] = INCBIN_U16("graphics/pokemon/tapu_fini_v/normal.gbapal");
+    const u32 gMonBackPic_TapuFiniV[] = INCBIN_U32("graphics/pokemon/tapu_fini_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_TapuFiniV[] = INCBIN_U16("graphics/pokemon/tapu_fini_v/shiny.gbapal");
     const u8 gMonIcon_TapuFini[] = INCBIN_U8("graphics/pokemon/tapu_fini/icon.4bpp");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_TapuFini[] = INCBIN_U8("graphics/pokemon/tapu_fini/footprint.1bpp");
