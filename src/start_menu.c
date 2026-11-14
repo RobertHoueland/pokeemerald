@@ -73,6 +73,9 @@ enum
     MENU_ACTION_DEXNAV,
 };
 
+// Eight rows with padding and frame (160-pixel screen)
+#define START_MENU_MAX_VISIBLE_ACTIONS 8
+
 // Save status
 enum
 {
@@ -91,6 +94,7 @@ EWRAM_DATA static u8 sStartClockWindowId = 0;
 EWRAM_DATA static u8 sBattlePyramidFloorWindowId = 0;
 EWRAM_DATA static u8 sStartMenuCursorPos = 0;
 EWRAM_DATA static u8 sNumStartMenuActions = 0;
+EWRAM_DATA static u8 sStartMenuScrollOffset = 0;
 EWRAM_DATA static u8 sCurrentStartMenuActions[10] = {0};
 EWRAM_DATA static s8 sInitStartMenuData[2] = {0};
 
@@ -274,6 +278,10 @@ static void ShowSafariBallsWindow(void);
 static void ShowPyramidFloorWindow(void);
 static void RemoveExtraStartMenuWindows(void);
 static bool32 PrintStartMenuActions(s8 *pIndex, u32 count);
+static u8 GetStartMenuVisibleActions(void);
+static void UpdateStartMenuScrollOffset(void);
+static void DrawStartMenuScrollArrows(void);
+static void MoveStartMenuCursor(s8 delta);
 static bool32 InitStartMenuStep(void);
 static void InitStartMenu(void);
 static void CreateStartMenuTask(TaskFunc followupFunc);
@@ -563,24 +571,84 @@ static void RemoveExtraStartMenuWindows(void)
     RemoveWindow(sStartClockWindowId);
 }
 
+static u8 GetStartMenuVisibleActions(void)
+{
+    if (sNumStartMenuActions > START_MENU_MAX_VISIBLE_ACTIONS)
+        return START_MENU_MAX_VISIBLE_ACTIONS;
+    return sNumStartMenuActions;
+}
+
+static void UpdateStartMenuScrollOffset(void)
+{
+    if (sStartMenuCursorPos < sStartMenuScrollOffset)
+        sStartMenuScrollOffset = sStartMenuCursorPos;
+    else if (sStartMenuCursorPos >= sStartMenuScrollOffset + GetStartMenuVisibleActions())
+        sStartMenuScrollOffset = sStartMenuCursorPos - GetStartMenuVisibleActions() + 1;
+}
+
+static void DrawStartMenuScrollArrows(void)
+{
+    u8 i;
+    u8 windowId = GetStartMenuWindowId();
+    u16 height = GetWindowAttribute(windowId, WINDOW_HEIGHT) * 8;
+
+    // show up/down arrow for more options
+    for (i = 0; i < 4; i++)
+    {
+        if (sStartMenuScrollOffset != 0)
+            FillWindowPixelRect(windowId, PIXEL_FILL(2), 27 - i, 2 + i, 1 + i * 2, 1);
+        if (sStartMenuScrollOffset + GetStartMenuVisibleActions() < sNumStartMenuActions)
+            FillWindowPixelRect(windowId, PIXEL_FILL(2), 24 + i, height - 6 + i, 7 - i * 2, 1);
+    }
+}
+
+static void MoveStartMenuCursor(s8 delta)
+{
+    u8 oldOffset = sStartMenuScrollOffset;
+    s8 index = 0;
+    s16 newPos = sStartMenuCursorPos + delta;
+
+    if (newPos < 0)
+        newPos = sNumStartMenuActions - 1;
+    else if (newPos >= sNumStartMenuActions)
+        newPos = 0;
+    sStartMenuCursorPos = newPos;
+    UpdateStartMenuScrollOffset();
+
+    if (oldOffset == sStartMenuScrollOffset)
+    {
+        Menu_MoveCursor(delta);
+    }
+    else
+    {
+        FillWindowPixelBuffer(GetStartMenuWindowId(), PIXEL_FILL(1));
+        PrintStartMenuActions(&index, GetStartMenuVisibleActions());
+        DrawStartMenuScrollArrows();
+        InitMenuNormal(GetStartMenuWindowId(), FONT_NORMAL, 0, 9, 16, GetStartMenuVisibleActions(), sStartMenuCursorPos - sStartMenuScrollOffset);
+        CopyWindowToVram(GetStartMenuWindowId(), COPYWIN_GFX);
+    }
+}
+
 static bool32 PrintStartMenuActions(s8 *pIndex, u32 count)
 {
     s8 index = *pIndex;
 
     do
     {
-        if (sStartMenuItems[sCurrentStartMenuActions[index]].func.u8_void == StartMenuPlayerNameCallback)
+        u8 action = sCurrentStartMenuActions[index + sStartMenuScrollOffset];
+
+        if (sStartMenuItems[action].func.u8_void == StartMenuPlayerNameCallback)
         {
-            PrintPlayerNameOnWindow(GetStartMenuWindowId(), sStartMenuItems[sCurrentStartMenuActions[index]].text, 8, (index << 4) + 9);
+            PrintPlayerNameOnWindow(GetStartMenuWindowId(), sStartMenuItems[action].text, 8, (index << 4) + 9);
         }
         else
         {
-            StringExpandPlaceholders(gStringVar4, sStartMenuItems[sCurrentStartMenuActions[index]].text);
+            StringExpandPlaceholders(gStringVar4, sStartMenuItems[action].text);
             AddTextPrinterParameterized(GetStartMenuWindowId(), FONT_NORMAL, gStringVar4, 8, (index << 4) + 9, TEXT_SKIP_DRAW, NULL);
         }
 
         index++;
-        if (index >= sNumStartMenuActions)
+        if (index >= GetStartMenuVisibleActions())
         {
             *pIndex = index;
             return TRUE;
@@ -605,11 +673,15 @@ static bool32 InitStartMenuStep(void)
         break;
     case 1:
         BuildStartMenuActions();
+        if (sStartMenuCursorPos >= sNumStartMenuActions)
+            sStartMenuCursorPos = 0;
+        sStartMenuScrollOffset = 0;
+        UpdateStartMenuScrollOffset();
         sInitStartMenuData[0]++;
         break;
     case 2:
         LoadMessageBoxAndBorderGfx();
-        DrawStdWindowFrame(AddStartMenuWindow(sNumStartMenuActions), FALSE);
+        DrawStdWindowFrame(AddStartMenuWindow(GetStartMenuVisibleActions()), FALSE);
         sInitStartMenuData[1] = 0;
         sInitStartMenuData[0]++;
         break;
@@ -629,7 +701,8 @@ static bool32 InitStartMenuStep(void)
             sInitStartMenuData[0]++;
         break;
     case 6:
-        sStartMenuCursorPos = InitMenuNormal(GetStartMenuWindowId(), FONT_NORMAL, 0, 9, 16, sNumStartMenuActions, sStartMenuCursorPos);
+        DrawStartMenuScrollArrows();
+        InitMenuNormal(GetStartMenuWindowId(), FONT_NORMAL, 0, 9, 16, GetStartMenuVisibleActions(), sStartMenuCursorPos - sStartMenuScrollOffset);
         CopyWindowToVram(GetStartMenuWindowId(), COPYWIN_MAP);
         return TRUE;
     }
@@ -716,13 +789,13 @@ static bool8 HandleStartMenuInput(void)
     if (JOY_NEW(DPAD_UP))
     {
         PlaySE(SE_SELECT);
-        sStartMenuCursorPos = Menu_MoveCursor(-1);
+        MoveStartMenuCursor(-1);
     }
 
     if (JOY_NEW(DPAD_DOWN))
     {
         PlaySE(SE_SELECT);
-        sStartMenuCursorPos = Menu_MoveCursor(1);
+        MoveStartMenuCursor(1);
     }
 
     if (JOY_NEW(A_BUTTON))
