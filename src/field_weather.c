@@ -1,8 +1,12 @@
 #include "global.h"
 #include "constants/songs.h"
+#include "constants/field_effects.h"
 #include "constants/weather.h"
+#include "constants/maps.h"
 #include "constants/rgb.h"
 #include "util.h"
+#include "bg.h"
+#include "malloc.h"
 #include "decompress.h"
 #include "event_object_movement.h"
 #include "field_weather.h"
@@ -38,10 +42,18 @@ struct WeatherCallbacks
     bool8 (*finish)(void);
 };
 
-// This file's functions.
+static bool32 IsGroundEffectPalette(u16 tag)
+{
+    return tag == FLDEFF_PAL_TAG_GENERAL_1 || tag == FLDEFF_PAL_TAG_SHADY_GRASS;
+}
+
 static bool8 LightenSpritePaletteInFog(u8);
+static void ApplyGroundEffectFog(u8 spritePaletteIndex);
+static void ApplyFogToPalette(u8 paletteIndex, u16 colorMask);
+static void UpdateCanopyPalettes(bool32 applyFog);
 static void UpdateWeatherColorMap(void);
 static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex);
+static void ApplyColorMapInternal(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex, bool32 applyGroundFog);
 static void ApplyColorMapWithBlend(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex, u8 blendCoeff, u32 blendColor);
 static void ApplyDroughtColorMapWithBlend(s8 colorMapIndex, u8 blendCoeff, u32 blendColor);
 static void ApplyFogBlend(u8 blendCoeff, u32 blendColor);
@@ -58,8 +70,163 @@ static u8 None_Finish(void);
 
 EWRAM_DATA struct Weather gWeather = {0};
 EWRAM_DATA static u8 ALIGNED(2) sFieldEffectPaletteColorMapTypes[32] = {0};
+// FadeScreen saves colors without fog, so we add fog back at each fade step
+// Battle transitions and Sweet Scent already include fog and need no extra tint.
+EWRAM_DATA static bool8 sFogFadeHasRawInputs = FALSE;
 
 static const u8 *sPaletteColorMapTypes;
+
+// Give Shady Forest's foreground separate colors so adding fog to tree tops
+// does not also change the ground and water that share their original palettes.
+static const struct
+{
+    u8 source;
+    u8 dest;
+    u16 colorMask;
+    u16 fogMask;
+} sCanopyPalettePairs[] =
+{
+    // Trees from palettes 6 and 12 fit together in palette 1. Palette 5 holds ferns
+    // and roof details; palettes 0 and 2 hold lamps, dead trees, and house trim.
+    // Backdrop color, water (4), trash (3), and menus (13-15) unchanged.
+    {6, 1, 0x01E0, 0x01E0},
+    {12, 1, 0x001E, 0x001E},
+    {8, 5, 0xFFFE, 0xFFFE},
+    {9, 2, 0xFFFE, 0xFFFE},
+    {10, 0, 0x2D7E, 0x2D7E},
+    {7, 0, 0x3180, 0x5280},
+};
+
+// Copy the four dead-tree-top tiles (metatile 0x20E) into unused video memory.
+// Move color 8 to 9 and color 13 to 14 so they can share palette 0 with lamps
+// without replacing the lamp colors.
+static const u16 sDeadTreeTopTiles[] = {0x286, 0x287, 0x296, 0x297};
+#define DEAD_TREE_TOP_FIRST_TILE (NUM_TILES_TOTAL - ARRAY_COUNT(sDeadTreeTopTiles))
+EWRAM_DATA static u16 ALIGNED(4) sDeadTreeTopGraphics[ARRAY_COUNT(sDeadTreeTopTiles) * TILE_SIZE_4BPP / sizeof(u16)] = {0};
+
+static u8 RemapDeadTreeColor(u8 color)
+{
+    if (color == 8)
+        return 9;
+    if (color == 13)
+        return 14;
+    return color;
+}
+
+static bool32 HasFogCanopyPalettes(void)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SHADY_FOREST)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SHADY_FOREST);
+}
+
+u16 Weather_GetFogCanopyTile(u16 tile)
+{
+    u32 i;
+    if (HasFogCanopyPalettes())
+    {
+        if (tile >> 12 == 7)
+        {
+            for (i = 0; i < ARRAY_COUNT(sDeadTreeTopTiles); i++)
+            {
+                if ((tile & 0x3FF) == sDeadTreeTopTiles[i])
+                    return (tile & 0x0C00) | (DEAD_TREE_TOP_FIRST_TILE + i);
+            }
+            // leave other artwork using palette 7 unchanged
+            return tile;
+        }
+        for (i = 0; i < ARRAY_COUNT(sCanopyPalettePairs); i++)
+        {
+            if (tile >> 12 == sCanopyPalettePairs[i].source)
+                return (tile & 0x0FFF) | (sCanopyPalettePairs[i].dest << 12);
+        }
+    }
+    return tile;
+}
+
+void Weather_LoadFogCanopyTiles(void)
+{
+    u32 tile, word, nibble;
+    void *buffer = NULL;
+    const u16 *graphics;
+    if (!HasFogCanopyPalettes())
+        return;
+    if (gMapHeader.mapLayout->secondaryTileset->isCompressed)
+    {
+        buffer = malloc_and_decompress(gMapHeader.mapLayout->secondaryTileset->tiles, NULL);
+        if (buffer == NULL)
+            return;
+        graphics = buffer;
+    }
+    else
+    {
+        graphics = (const u16 *)gMapHeader.mapLayout->secondaryTileset->tiles;
+    }
+    for (tile = 0; tile < ARRAY_COUNT(sDeadTreeTopTiles); tile++)
+    {
+        const u16 *source = graphics + (sDeadTreeTopTiles[tile] - NUM_TILES_IN_PRIMARY) * TILE_SIZE_4BPP / sizeof(u16);
+        u16 *dest = sDeadTreeTopGraphics + tile * TILE_SIZE_4BPP / sizeof(u16);
+        for (word = 0; word < TILE_SIZE_4BPP / sizeof(u16); word++)
+        {
+            u16 pixels = source[word];
+            u16 packed = 0;
+            for (nibble = 0; nibble < 4; nibble++)
+                packed |= RemapDeadTreeColor((pixels >> (nibble * 4)) & 15) << (nibble * 4);
+            dest[word] = packed;
+        }
+    }
+    Free(buffer);
+    // The tileset may not be in video memory yet, so build copies from its
+    // original graphics and upload them after the tileset. Keep their pixel
+    // buffer alive until the upload finishes.
+    LoadBgTiles(2, sDeadTreeTopGraphics, sizeof(sDeadTreeTopGraphics), DEAD_TREE_TOP_FIRST_TILE);
+}
+
+void Weather_LoadCanopyPalettes(bool8 skipFaded)
+{
+    u32 i;
+    if (!HasFogCanopyPalettes())
+        return;
+    for (i = 0; i < ARRAY_COUNT(sCanopyPalettePairs); i++)
+    {
+        u32 source = PLTT_ID(sCanopyPalettePairs[i].source);
+        u32 dest = PLTT_ID(sCanopyPalettePairs[i].dest);
+        u32 color;
+        for (color = 0; color < 16; color++)
+        {
+            if (!(sCanopyPalettePairs[i].colorMask & (1 << color)))
+                continue;
+            u32 destColor = sCanopyPalettePairs[i].source == 7 ? RemapDeadTreeColor(color) : color;
+            gPlttBufferUnfaded[dest + destColor] = gPlttBufferUnfaded[source + color];
+            if (!skipFaded)
+                gPlttBufferFaded[dest + destColor] = gPlttBufferFaded[source + color];
+        }
+    }
+}
+
+static void UpdateCanopyPalettes(bool32 applyFog)
+{
+    u32 i;
+    if (!HasFogCanopyPalettes())
+        return;
+    for (i = 0; i < ARRAY_COUNT(sCanopyPalettePairs); i++)
+    {
+        u32 source = PLTT_ID(sCanopyPalettePairs[i].source);
+        u32 dest = sCanopyPalettePairs[i].dest;
+        u32 color;
+        // Start from colors with weather, time, and screen fades already applied,
+        // but no fog. Only replace this artwork's colors in the shared palette.
+        for (color = 0; color < 16; color++)
+        {
+            if (sCanopyPalettePairs[i].colorMask & (1 << color))
+            {
+                u32 destColor = sCanopyPalettePairs[i].source == 7 ? RemapDeadTreeColor(color) : color;
+                gPlttBufferFaded[PLTT_ID(dest) + destColor] = gPlttBufferFaded[source + color];
+            }
+        }
+        if (applyFog)
+            ApplyFogToPalette(dest, sCanopyPalettePairs[i].fogMask);
+    }
+}
 
 static const u8 sDarkenedContrastColorMaps[NUM_WEATHER_COLOR_MAPS][32] =
 {
@@ -107,8 +274,7 @@ static const u8 sContrastColorMaps[NUM_WEATHER_COLOR_MAPS][32] =
     {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31}
 };
 
-// The drought weather effect uses a precalculated color lookup table. Presumably this
-// is because the underlying color shift calculation is slow.
+// Drought uses precomputed colors instead of calculating the tint each frame
 static const u16 sDroughtWeatherColors[][0x1000] = {
     INCBIN_U16("graphics/weather/drought/colors_0.bin"),
     INCBIN_U16("graphics/weather/drought/colors_1.bin"),
@@ -118,10 +284,7 @@ static const u16 sDroughtWeatherColors[][0x1000] = {
     INCBIN_U16("graphics/weather/drought/colors_5.bin"),
 };
 
-// This is a pointer to gWeather. All code in this file accesses gWeather directly,
-// while code in other field weather files accesses gWeather through this pointer.
-// This is likely the result of compiler optimization, since using the pointer in
-// this file produces the same result as accessing gWeather directly.
+// Shared weather state used by the weather handlers
 struct Weather *const gWeatherPtr = &gWeather;
 
 static const struct WeatherCallbacks sWeatherFuncs[] =
@@ -151,8 +314,7 @@ void (*const gWeatherPalStateFuncs[])(void) =
     [WEATHER_PAL_STATE_IDLE]              = DoNothing,
 };
 
-// This table specifies which of the color maps should be
-// applied to each of the background and sprite palettes.
+// Choose how weather changes each background and sprite palette.
 static const u8 ALIGNED(2) sBasePaletteColorMapTypes[32] =
 {
     // background palettes
@@ -201,6 +363,7 @@ void StartWeather(void)
         CpuCopy32(gFogPalette, &gPlttBufferUnfaded[OBJ_PLTT_ID(index)], PLTT_SIZE_4BPP);
 
         sPaletteColorMapTypes = sBasePaletteColorMapTypes;
+        sFogFadeHasRawInputs = FALSE;
 
         gWeatherPtr->contrastColorMapSpritePalIndex = index;
         gWeatherPtr->weatherPicSpritePalIndex = 0xFF; // defer allocation until needed
@@ -277,8 +440,7 @@ void SetCurrentAndNextWeatherNoDelay(u8 weather)
 
 static void Task_WeatherInit(u8 taskId)
 {
-    // Waits until it's ok to initialize weather.
-    // When the screen fades in, this is set to TRUE.
+    // Wait until the screen fade allows weather to start
     if (gWeatherPtr->readyForInit)
     {
         UpdateCameraPanning();
@@ -289,12 +451,14 @@ static void Task_WeatherInit(u8 taskId)
 
 static void Task_WeatherMain(u8 taskId)
 {
+    bool32 hadHorizontalFog = gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL;
+
     if (gWeatherPtr->currWeather != gWeatherPtr->nextWeather)
     {
         if (!sWeatherFuncs[gWeatherPtr->currWeather].finish()
             && gWeatherPtr->palProcessingState != WEATHER_PAL_STATE_SCREEN_FADING_OUT)
         {
-            // Finished cleaning up previous weather. Now transition to next weather.
+            // old weather has finished, start the new weather
             sWeatherFuncs[gWeatherPtr->nextWeather].initVars();
             gWeatherPtr->colorMapStepCounter = 0;
             gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_CHANGING_WEATHER;
@@ -309,6 +473,22 @@ static void Task_WeatherMain(u8 taskId)
     }
 
     gWeatherPalStateFuncs[gWeatherPtr->palProcessingState]();
+
+    // The GBA cannot blend fog sprites over grass sprites, so tint the grass
+    // colors ourselves as fog and time change. Screen fades handle this
+    // separately; do not overwrite their colors here.
+    if ((hadHorizontalFog || gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL)
+     && (gWeatherPtr->palProcessingState == WEATHER_PAL_STATE_IDLE
+      || gWeatherPtr->palProcessingState == WEATHER_PAL_STATE_CHANGING_WEATHER))
+    {
+        u32 slot;
+        UpdateCanopyPalettes(TRUE);
+        for (slot = 0; slot < 16; slot++)
+        {
+            if (IsGroundEffectPalette(GetSpritePaletteTagByPaletteNum(slot)))
+                UpdateSpritePaletteWithWeather(slot, FALSE);
+        }
+    }
 }
 
 static void None_Init(void)
@@ -328,8 +508,7 @@ static u8 None_Finish(void)
     return 0;
 }
 
-// When the weather is changing, it gradually updates the palettes
-// towards the desired color map.
+// Gradually change the colors to match the new weather
 static void UpdateWeatherColorMap(void)
 {
     if (gWeatherPtr->palProcessingState != WEATHER_PAL_STATE_SCREEN_FADING_OUT)
@@ -447,10 +626,16 @@ static void DoNothing(void)
 
 static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
 {
+    ApplyColorMapInternal(startPalIndex, numPalettes, colorMapIndex, TRUE);
+}
+
+static void ApplyColorMapInternal(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex, bool32 applyGroundFog)
+{
     u16 curPalIndex;
     u16 palOffset;
     const u8 *colorMap;
     u32 i;
+    u32 endPalIndex = startPalIndex + numPalettes;
 
     if (colorMapIndex > 0)
     {
@@ -463,7 +648,7 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
         colorMapIndex--;
         palOffset = PLTT_ID(startPalIndex);
         UpdateAltBgPalettes(palettes & PALETTES_BG);
-        // Thunder gamma-shift looks bad on night-blended palettes, so ignore time blending in some situations
+        // Strong lightning flashes look wrong with night colors, so skip the time tint.
         if (colorMapIndex <= 3 && MapHasNaturalLight(gMapHeader.mapType))
             UpdatePalettesWithTime(palettes);
         else
@@ -471,10 +656,10 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
         numPalettes += startPalIndex;
         curPalIndex = startPalIndex;
 
-        // Loop through the specified palette range and apply necessary color maps.
+        // Apply the weather colors to each selected palette
         while (curPalIndex < numPalettes)
         {
-            // don't blend special palettes immune to blending
+            // Leave palettes that are marked as immune to weather tinting unchanged
             if (sPaletteColorMapTypes[curPalIndex] == COLOR_MAP_NONE ||
                 (curPalIndex >= 16 && IS_BLEND_IMMUNE_TAG(GetSpritePaletteTagByPaletteNum(curPalIndex - 16))))
             {
@@ -506,7 +691,7 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
     }
     else if (colorMapIndex < 0)
     {
-        // A negative gammIndex value means that the blending will come from the special Drought weather's palette tables.
+        // Negative color map indices select the drought color tables.
         colorMapIndex = -colorMapIndex - 1;
         palOffset = PLTT_ID(startPalIndex);
         numPalettes += startPalIndex;
@@ -536,14 +721,31 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
     {
         if (MapHasNaturalLight(gMapHeader.mapType))
         {
-            // Time-blend
-            u32 palettes = ((1 << numPalettes) - 1) << startPalIndex;
+            // Apply time of day tint
+            u32 palettes = numPalettes == 32 ? PALETTES_ALL : ((1u << numPalettes) - 1) << startPalIndex;
             UpdateAltBgPalettes(palettes & PALETTES_BG);
             UpdatePalettesWithTime(palettes);
         }
         else
         {
             CpuFastCopy(&gPlttBufferUnfaded[PLTT_ID(startPalIndex)], &gPlttBufferFaded[PLTT_ID(startPalIndex)], numPalettes * PLTT_SIZE_4BPP);
+        }
+    }
+
+    // Update foreground colors when the background colors change
+    if (applyGroundFog && startPalIndex < NUM_PALS_TOTAL)
+        UpdateCanopyPalettes(TRUE);
+
+    // These colors can change after the weather update. Add fog back now so
+    // the grass does not briefly appear without it.
+    if (applyGroundFog && gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL)
+    {
+        u32 slot;
+        for (slot = 0; slot < 16; slot++)
+        {
+            if (slot + 16 >= startPalIndex && slot + 16 < endPalIndex
+             && IsGroundEffectPalette(GetSpritePaletteTagByPaletteNum(slot)))
+                ApplyGroundEffectFog(slot);
         }
     }
 }
@@ -657,28 +859,35 @@ static void ApplyDroughtColorMapWithBlend(s8 colorMapIndex, u8 blendCoeff, u32 b
     }
 }
 
-// This is only called during fade-in/fade-out in fog
-// blendCoeff & blendColor are the *fade* colors, not fog colors
+// Handle screen fades during horizontal fog.
+// blendCoeff and blendColor control the screen fade, not the fog.
 static void ApplyFogBlend(u8 blendCoeff, u32 blendColor)
 {
     u32 curPalIndex;
     u16 fogCoeff = min((gTimeOfDay + 1) * 4, 12);
 
-    // First blend all palettes with time
+    // Start with current time of day colors
     UpdateAltBgPalettes(PALETTES_BG);
     CpuFastCopy(gPlttBufferUnfaded, gPlttBufferFaded, PLTT_BUFFER_SIZE * 2);
     UpdatePalettesWithTime(PALETTES_ALL);
-    // Then blend tile palettes [0, 12] faded->faded with fadeIn color
+    // Apply the screen fade to the map colors
     BlendPalettesFine(PALETTES_MAP, gPlttBufferFaded, gPlttBufferFaded, blendCoeff, blendColor);
 
-    // Do fog blending on marked sprite palettes
+    // Add fog to sprites marked for the regular fog tint
     for (curPalIndex = 16; curPalIndex < 32; curPalIndex++)
     {
         if (LightenSpritePaletteInFog(curPalIndex))
             BlendPalettesFine(1, gPlttBufferFaded + PLTT_ID(curPalIndex), gPlttBufferFaded + PLTT_ID(curPalIndex), fogCoeff, RGB(28, 31, 28));
     }
-    // Finally blend all sprite palettes faded->faded with fadeIn color
+    // Fade both the fog and map colors before combining them, just as the GBA does
+    // (prevents fog from appearing too dark when the screen is fading out)
     BlendPalettesFine(PALETTES_OBJECTS, gPlttBufferFaded, gPlttBufferFaded, blendCoeff, blendColor);
+    UpdateCanopyPalettes(TRUE);
+    for (curPalIndex = 0; curPalIndex < 16; curPalIndex++)
+    {
+        if (IsGroundEffectPalette(GetSpritePaletteTagByPaletteNum(curPalIndex)))
+            ApplyGroundEffectFog(curPalIndex);
+    }
 }
 
 static void MarkFogSpritePalToLighten(u8 paletteIndex)
@@ -694,8 +903,14 @@ static bool8 LightenSpritePaletteInFog(u8 paletteIndex)
 {
     u32 i;
 
-    if (paletteIndex >= 16 && IS_BLEND_IMMUNE_TAG(GetSpritePaletteTagByPaletteNum(paletteIndex - 16)))
-        return FALSE;
+    if (paletteIndex >= 16)
+    {
+        u16 tag = GetSpritePaletteTagByPaletteNum(paletteIndex - 16);
+        // Grass uses its own fog calculation, not the regular white tint.
+        // Also ignore old tint requests if the palette slot has been reused.
+        if (IsGroundEffectPalette(tag) || IS_BLEND_IMMUNE_TAG(tag))
+            return FALSE;
+    }
 
     for (i = 0; i < gWeatherPtr->lightenedFogSpritePalsCount; i++)
     {
@@ -756,6 +971,7 @@ void FadeScreen(u8 mode, s8 delay)
         return;
     }
 
+    sFogFadeHasRawInputs = FALSE;
     switch (gWeatherPtr->currWeather)
     {
     case WEATHER_RAIN:
@@ -773,12 +989,33 @@ void FadeScreen(u8 mode, s8 delay)
 
     if (fadeOut)
     {
-        // Note: Copying faded -> unfaded like this works fine, except if the screen is faded back in
-        // without transitioning to a different screen
-        // For cases like that, use fadescreenswapbuffers
+        // Save the current screen colors for fading out
+        if (gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL)
+        {
+            u32 slot;
+            UpdateCanopyPalettes(FALSE);
+            // Save the grass colors without fog. Each fade step will fade the
+            // grass and fog separately, then combine them.
+            for (slot = 0; slot < 16; slot++)
+            {
+                if (IsGroundEffectPalette(GetSpritePaletteTagByPaletteNum(slot)))
+                    ApplyColorMapInternal(slot + 16, 1, gWeatherPtr->colorMapIndex, FALSE);
+            }
+        }
         CpuFastCopy(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_BUFFER_SIZE * 2);
+        if (gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL)
+        {
+            u32 slot;
+            UpdateCanopyPalettes(TRUE);
+            for (slot = 0; slot < 16; slot++)
+            {
+                if (IsGroundEffectPalette(GetSpritePaletteTagByPaletteNum(slot)))
+                    ApplyGroundEffectFog(slot);
+            }
+        }
 
-        BeginNormalPaletteFade(PALETTES_ALL, delay, 0, 16, fadeColor);
+        if (BeginNormalPaletteFade(PALETTES_ALL, delay, 0, 16, fadeColor))
+            sFogFadeHasRawInputs = gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL;
         gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_SCREEN_FADING_OUT;
     }
     else
@@ -787,7 +1024,8 @@ void FadeScreen(u8 mode, s8 delay)
         UpdateTimeOfDay();
         if (useWeatherPal)
         {
-            gWeatherPtr->fadeScreenCounter = 0; // Triggers gamma-shift-based fade-in
+            // Start weather specific screen fade
+            gWeatherPtr->fadeScreenCounter = 0;
         }
         else if (MapHasNaturalLight(gMapHeader.mapType))
         {
@@ -807,13 +1045,47 @@ void FadeScreen(u8 mode, s8 delay)
     }
 }
 
-// fades screen using BLDY
-// Note: This enables blending in all windows;
-// These bits may need to be disabled later
-// (i.e if blending lighting effects using WINOBJ)
+void UpdateWeatherPaletteFade(void)
+{
+    bool32 wasObjUpdate = gPaletteFade.objPaletteToggle;
+    // Save the selected palettes before the final sprite fade step clears them
+    u32 selectedPalettes = gPaletteFadeSelectedPalettes;
+    UpdatePaletteFade();
+
+    if (!gPaletteFade.active)
+        sFogFadeHasRawInputs = FALSE;
+    // Only FadeScreen needs fog added back
+    // Other fades already saved fogged colors so leave them alone
+    if (!sFogFadeHasRawInputs
+     || gWeatherPtr->palProcessingState != WEATHER_PAL_STATE_SCREEN_FADING_OUT
+     || gWeatherPtr->currWeather != WEATHER_FOG_HORIZONTAL)
+        return;
+
+    // Refresh foreground fog when either map colors or fog sprite colors change.
+    // Always start from the source colors so fog cannot build up over time.
+    if (wasObjUpdate != gPaletteFade.objPaletteToggle)
+        UpdateCanopyPalettes(TRUE);
+
+    // Only add fog to grass palettes that actually changed in this fade step.
+    // Untouched palettes already have fog and must not receive it again.
+    if (wasObjUpdate && !gPaletteFade.objPaletteToggle)
+    {
+        u32 slot;
+        for (slot = 0; slot < 16; slot++)
+        {
+            if ((selectedPalettes & (1u << (slot + 16)))
+             && IsGroundEffectPalette(GetSpritePaletteTagByPaletteNum(slot)))
+                ApplyGroundEffectFog(slot);
+        }
+    }
+}
+
+// Fade the screen using the GBA brightness register (BLDY).
+// This enables blending in every window
 void FadeScreenHardware(u32 mode, s32 delay)
 {
     u32 bldCnt = GetGpuReg(REG_OFFSET_BLDCNT) & BLDCNT_TGT2_ALL;
+    sFogFadeHasRawInputs = FALSE;
     bldCnt |= BLDCNT_TGT1_ALL;
     // enable blend in all windows
     SetGpuRegBits(REG_OFFSET_WININ, WININ_WIN0_CLR | WININ_WIN1_CLR);
@@ -841,17 +1113,76 @@ bool8 IsWeatherNotFadingIn(void)
     return (gWeatherPtr->palProcessingState != WEATHER_PAL_STATE_SCREEN_FADING_IN);
 }
 
+static void ApplyGroundEffectFog(u8 spritePaletteIndex)
+{
+    ApplyFogToPalette(spritePaletteIndex + 16, 0xFFFF);
+}
+
+static void ApplyFogToPalette(u8 paletteIndex, u16 colorMask)
+{
+    // Number of pixels using each color in the 4096-pixel fog image.
+    // A shared palette cannot show the moving fog texture, so use its average
+    // color. Use the same fog/ground blend strengths and brightness limit as
+    // the GBA, rather than simply making the ground whiter.
+    static const u16 sFogPixelCounts[16] =
+    {
+        0, 0, 0, 0, 86, 863, 463, 306, 283, 0, 0, 0, 798, 663, 545, 89,
+    };
+    u32 fogSlot;
+    u32 r = 0, g = 0, b = 0;
+    u32 eva, evb;
+    u32 i;
+    u16 *ground = &gPlttBufferFaded[PLTT_ID(paletteIndex)];
+
+    if (gWeatherPtr->currWeather != WEATHER_FOG_HORIZONTAL || !gWeatherPtr->fogHSpritesCreated)
+        return;
+    fogSlot = IndexOfSpritePaletteTag(PALTAG_WEATHER);
+    if (fogSlot >= 16)
+        return;
+
+    for (i = 0; i < 16; i++)
+    {
+        u16 color = gPlttBufferFaded[OBJ_PLTT_ID(fogSlot) + i];
+        r += (color & 31) * sFogPixelCounts[i];
+        g += ((color >> 5) & 31) * sFogPixelCounts[i];
+        b += ((color >> 10) & 31) * sFogPixelCounts[i];
+    }
+    eva = min(gWeatherPtr->currBlendEVA, 16);
+    evb = min(gWeatherPtr->currBlendEVB, 16);
+    // Delay rounding until the final blend to keep the brightness accurate.
+    r = (r * eva) >> 12;
+    g = (g * eva) >> 12;
+    b = (b * eva) >> 12;
+    for (i = 0; i < 16; i++)
+    {
+        u16 color;
+        if (!(colorMask & (1 << i)))
+            continue;
+        color = ground[i];
+        u32 outR = min(31, (r + (color & 31) * evb) >> 4);
+        u32 outG = min(31, (g + ((color >> 5) & 31) * evb) >> 4);
+        u32 outB = min(31, (b + ((color >> 10) & 31) * evb) >> 4);
+        ground[i] = RGB(outR, outG, outB);
+    }
+}
+
 void UpdateSpritePaletteWithWeather(u8 spritePaletteIndex, bool8 allowFog)
 {
     u16 paletteIndex = 16 + spritePaletteIndex;
     u16 i;
+
+    bool32 isGroundEffect = IsGroundEffectPalette(GetSpritePaletteTagByPaletteNum(spritePaletteIndex));
+
+    // Grass uses the fog blend calculation instead of the regular white tint.
+    if (isGroundEffect)
+        allowFog = FALSE;
 
     switch (gWeatherPtr->palProcessingState)
     {
     case WEATHER_PAL_STATE_SCREEN_FADING_IN:
         if (gWeatherPtr->fadeInFirstFrame)
         {
-            if (gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL)
+            if (gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL && allowFog)
                 MarkFogSpritePalToLighten(paletteIndex);
             paletteIndex = PLTT_ID(paletteIndex);
             for (i = 0; i < 16; i++)
@@ -875,20 +1206,25 @@ void UpdateSpritePaletteWithWeather(u8 spritePaletteIndex, bool8 allowFog)
         }
         else
         {
-            // In horizontal fog, only specific palettes should be fog-blended
+            // Only tint sprites that allow fog
             if (allowFog)
             {
-                i = min((gTimeOfDay + 1) * 4, 12); // fog coeff, highest in day and lowest at night
+                i = min((gTimeOfDay + 1) * 4, 12); // Stronger fog during day, weaker at night
                 paletteIndex = PLTT_ID(paletteIndex);
-                // First blend with time
+                // Apply time of day tint first
                 CpuFastCopy(gPlttBufferUnfaded + paletteIndex, gPlttBufferFaded + paletteIndex, PLTT_SIZE_4BPP);
                 UpdateSpritePaletteWithTime(spritePaletteIndex);
-                // Then blend faded->faded with fog coeff
+                // Add the fog tint to those colors
                 BlendPalettesFine(1, gPlttBufferFaded + paletteIndex, gPlttBufferFaded + paletteIndex, i, RGB(28, 31, 28));
+            }
+            else if (isGroundEffect)
+            {
+                // Start from the original colors, apply weather and time,
+                // then add fog. Do not tint colors that already include fog.
+                ApplyColorMap(paletteIndex, 1, gWeatherPtr->colorMapIndex);
             }
             else
             {
-                // Otherwise, just time-blend the palette
                 UpdateSpritePaletteWithTime(spritePaletteIndex);
             }
         }
@@ -997,7 +1333,7 @@ void Weather_SetBlendCoeffs(u8 eva, u8 evb)
     gWeatherPtr->targetBlendEVA = eva;
     gWeatherPtr->targetBlendEVB = evb;
 
-    // don't update BLDALPHA if a hardware fade is on-screen
+    // Do not change blend strengths while a hardware screen fade is active.
     if ((GetGpuReg(REG_OFFSET_BLDCNT) & BLDCNT_EFFECT_EFF_MASK) < BLDCNT_EFFECT_LIGHTEN)
         SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(eva, evb));
 }
@@ -1022,7 +1358,7 @@ bool8 Weather_UpdateBlend(void)
         gWeatherPtr->blendFrameCounter = 0;
         gWeatherPtr->blendUpdateCounter++;
 
-        // Update currBlendEVA and currBlendEVB on alternate frames
+        // Adjust one blend strength at a time, alternating between the two.
         if (gWeatherPtr->blendUpdateCounter & 1)
         {
             if (gWeatherPtr->currBlendEVA < gWeatherPtr->targetBlendEVA)
@@ -1048,7 +1384,7 @@ bool8 Weather_UpdateBlend(void)
     return FALSE;
 }
 
-// Uses the same numbering scheme as the coord events
+// Convert a map's coordinate-event weather value to a weather type.
 static void UNUSED SetFieldWeather(u8 weather)
 {
     switch (weather)
@@ -1141,11 +1477,13 @@ u8 IsWeatherChangeComplete(void)
 
 void SetWeatherScreenFadeOut(void)
 {
+    sFogFadeHasRawInputs = FALSE;
     gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_SCREEN_FADING_OUT;
 }
 
 void SetWeatherPalStateIdle(void)
 {
+    sFogFadeHasRawInputs = FALSE;
     gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_IDLE;
 }
 
@@ -1153,7 +1491,7 @@ const u8 *SetPaletteColorMapType(u8 paletteIndex, enum ColorMapType colorMapType
 {
     if (sPaletteColorMapTypes[paletteIndex] == colorMapType)
         return sPaletteColorMapTypes;
-    // setup field effect color map
+    // Copy the default settings before changing a field effect palette
     if (sPaletteColorMapTypes != sFieldEffectPaletteColorMapTypes)
     {
         CpuCopy16(sBasePaletteColorMapTypes, sFieldEffectPaletteColorMapTypes, 32);

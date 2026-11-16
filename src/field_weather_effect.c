@@ -2,6 +2,7 @@
 #include "battle_anim.h"
 #include "event_object_movement.h"
 #include "fieldmap.h"
+#include "field_climate.h"
 #include "field_weather.h"
 #include "overworld.h"
 #include "random.h"
@@ -17,6 +18,8 @@
 #include "palette.h"
 
 EWRAM_DATA static u8 sCurrentAbnormalWeather = 0;
+EWRAM_DATA static bool8 sMapWeatherPending = FALSE;
+EWRAM_DATA static u8 sWeatherBeforeMapEntry = WEATHER_NONE;
 
 const u16 gCloudsWeatherPalette[] = INCBIN_U16("graphics/weather/cloud.gbapal");
 const u16 gSandstormWeatherPalette[] = INCBIN_U16("graphics/weather/sandstorm.gbapal");
@@ -2528,7 +2531,8 @@ void SetSavedWeather(u32 weather)
 {
     u8 oldWeather = gSaveBlock1Ptr->weather;
     gSaveBlock1Ptr->weather = TranslateWeatherNum(weather);
-    UpdateRainCounter(gSaveBlock1Ptr->weather, oldWeather);
+    if (!sMapWeatherPending)
+        UpdateRainCounter(gSaveBlock1Ptr->weather, oldWeather);
 }
 
 u8 GetSavedWeather(void)
@@ -2538,9 +2542,22 @@ u8 GetSavedWeather(void)
 
 void SetSavedWeatherFromCurrMapHeader(void)
 {
-    u8 oldWeather = gSaveBlock1Ptr->weather;
-    gSaveBlock1Ptr->weather = TranslateWeatherNum(gMapHeader.weather);
-    UpdateRainCounter(gSaveBlock1Ptr->weather, oldWeather);
+    // Begin map weather selection
+    if (!sMapWeatherPending)
+        sWeatherBeforeMapEntry = gSaveBlock1Ptr->weather;
+    sMapWeatherPending = TRUE;
+    gSaveBlock1Ptr->weather = TranslateWeatherNum(FieldClimate_GetWeather(gMapHeader.weather));
+}
+
+void FinishMapWeather(void)
+{
+    // Transition scripts may replace a seasonal shower with story weather before
+    // it is ever displayed. Count only the final selection, not that intermediate rain.
+    if (sMapWeatherPending)
+    {
+        UpdateRainCounter(gSaveBlock1Ptr->weather, sWeatherBeforeMapEntry);
+        sMapWeatherPending = FALSE;
+    }
 }
 
 void SetWeather(u32 weather)
@@ -2558,6 +2575,8 @@ void SetWeather_Unused(u32 weather)
 void DoCurrentWeather(void)
 {
     u8 weather = GetSavedWeather();
+
+    FinishMapWeather();
 
     if (weather == WEATHER_ABNORMAL)
     {
@@ -2577,6 +2596,8 @@ void DoCurrentWeather(void)
 void ResumePausedWeather(void)
 {
     u8 weather = GetSavedWeather();
+
+    FinishMapWeather();
 
     if (weather == WEATHER_ABNORMAL)
     {
@@ -2612,6 +2633,10 @@ static const u8 sWeatherCycleRoute123[WEATHER_CYCLE_LENGTH] =
 
 static u8 TranslateWeatherNum(u8 weather)
 {
+    // Coordinate events must use the same seasonal default as map entry. Other
+    // explicit script weather (including legendary/abnormal weather) wins.
+    if (weather == WEATHER_ROUTE119_CYCLE || weather == WEATHER_ROUTE123_CYCLE)
+        weather = FieldClimate_GetWeather(weather);
     switch (weather)
     {
     case WEATHER_NONE:               return WEATHER_NONE;

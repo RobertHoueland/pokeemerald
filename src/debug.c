@@ -25,6 +25,7 @@
 #include "field_message_box.h"
 #include "field_screen_effect.h"
 #include "field_weather.h"
+#include "field_climate.h"
 #include "follower_npc.h"
 #include "international_string_util.h"
 #include "item.h"
@@ -257,6 +258,7 @@ static void DebugAction_Util_Warp_SelectMap(u8 taskId);
 static void DebugAction_Util_Warp_SelectWarp(u8 taskId);
 static void DebugAction_Util_Weather(u8 taskId);
 static void DebugAction_Util_Weather_SelectId(u8 taskId);
+static void DebugAction_Util_Climate(u8 taskId);
 static void DebugAction_Util_WatchCredits(u8 taskId);
 static void DebugAction_Util_CheatStart(u8 taskId);
 
@@ -537,11 +539,29 @@ static const struct DebugMenuOption sDebugMenu_Actions_FollowerNPCMenu[] =
     { NULL }
 };
 
+enum DebugClimateChoice
+{
+    DEBUG_CLIMATE_AUTO,
+    DEBUG_CLIMATE_WET,
+    DEBUG_CLIMATE_MIST,
+    DEBUG_CLIMATE_DRY,
+};
+
+static const struct DebugMenuOption sDebugMenu_Actions_Climate[] =
+{
+    [DEBUG_CLIMATE_AUTO] = { COMPOUND_STRING("Automatic (clock)"), DebugAction_Util_Climate },
+    [DEBUG_CLIMATE_WET]  = { COMPOUND_STRING("Wet (day 1)"),       DebugAction_Util_Climate },
+    [DEBUG_CLIMATE_MIST] = { COMPOUND_STRING("Wet / mist (day 3)"), DebugAction_Util_Climate },
+    [DEBUG_CLIMATE_DRY]  = { COMPOUND_STRING("Dry (day 1)"),       DebugAction_Util_Climate },
+    { NULL }
+};
+
 static const struct DebugMenuOption sDebugMenu_Actions_Utilities[] =
 {
     { COMPOUND_STRING("Fly to map…"),       DebugAction_Util_Fly },
     { COMPOUND_STRING("Warp to map warp…"), DebugAction_Util_Warp_Warp },
     { COMPOUND_STRING("Set weather…"),      DebugAction_Util_Weather },
+    { COMPOUND_STRING("Map climate…"),      DebugAction_OpenSubMenu, sDebugMenu_Actions_Climate },
     { COMPOUND_STRING("Font Test…"),        DebugAction_ExecuteScript, Debug_EventScript_FontTest },
     { COMPOUND_STRING("Time Functions…"),   DebugAction_OpenSubMenu, sDebugMenu_Actions_TimeMenu, },
     { COMPOUND_STRING("Watch credits…"),    DebugAction_Util_WatchCredits },
@@ -1547,6 +1567,30 @@ static void DebugAction_Util_Weather_SelectId(u8 taskId)
         PlaySE(SE_SELECT);
         DebugAction_DestroyExtraWindow(taskId);
     }
+}
+
+static void DebugAction_Util_Climate(u8 taskId)
+{
+    u32 input = ListMenu_ProcessInput(gTasks[taskId].tMenuTaskId);
+    s8 day = FIELD_CLIMATE_DAY_AUTO;
+
+    switch (input)
+    {
+    case DEBUG_CLIMATE_WET:
+        day = 0;
+        break;
+    case DEBUG_CLIMATE_MIST:
+        day = 2;
+        break;
+    case DEBUG_CLIMATE_DRY:
+        day = 7;
+        break;
+    }
+
+    // RAM only override
+    FieldClimate_SetDebugDay(day);
+    Debug_DestroyMenu_Full(taskId);
+    SetMainCallback2(CB2_LoadMap);
 }
 
 static void DebugAction_Util_WatchCredits(u8 taskId)

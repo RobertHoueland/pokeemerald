@@ -4,6 +4,7 @@
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
+#include "field_climate.h"
 #include "field_control_avatar.h"
 #include "field_effect.h"
 #include "field_effect_helpers.h"
@@ -809,6 +810,7 @@ void FieldEffectScript_LoadFadedPalette(u8 **script)
     u32 paletteSlot = LoadSpritePalette(palette);
     (*script) += 4;
     SetPaletteColorMapType(paletteSlot + 16, T1_READ_8(*script));
+    FieldClimate_ApplyGrassPalette(paletteSlot);
     UpdateSpritePaletteWithWeather(paletteSlot, TRUE);
     (*script)++;
 }

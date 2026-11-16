@@ -675,6 +675,9 @@ $(FLDEFFGFXDIR)/ash_puff.4bpp: %.4bpp: %.png
 $(FLDEFFGFXDIR)/long_grass.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 2 -mheight 2
 
+$(FLDEFFGFXDIR)/shady_long_grass_top.4bpp $(FLDEFFGFXDIR)/shady_long_grass_middle.4bpp $(FLDEFFGFXDIR)/shady_long_grass_root.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 2 -mheight 2
+
 $(FLDEFFGFXDIR)/mountain_disguise.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 2 -mheight 4
 

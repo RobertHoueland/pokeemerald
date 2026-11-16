@@ -154,7 +154,7 @@ gFieldEffectScript_JumpSmallSplash::
 	field_eff_end
 
 gFieldEffectScript_LongGrass::
-	field_eff_loadfadedpal_callnative gSpritePalette_GeneralFieldEffect1, FldEff_LongGrass
+	field_eff_callnative FldEff_LongGrass
 	field_eff_end
 
 gFieldEffectScript_JumpLongGrass::

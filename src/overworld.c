@@ -12,6 +12,7 @@
 #include "event_scripts.h"
 #include "fake_rtc.h"
 #include "field_camera.h"
+#include "field_climate.h"
 #include "field_control_avatar.h"
 #include "field_effect.h"
 #include "field_effect_helpers.h"
@@ -866,16 +867,22 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
         MapResetTrainerRematches(mapGroup, mapNum);
 
     DoTimeBasedEvents();
+    FieldClimate_RefreshDay();
     SetSavedWeatherFromCurrMapHeader();
     ChooseAmbientCrySpecies();
     SetDefaultFlashLevel();
     Overworld_ClearSavedMusic();
     RunOnTransitionMapScript();
+    FinishMapWeather();
     InitMap();
     CopySecondaryTilesetToVramUsingHeap(gMapHeader.mapLayout);
+    // seamless connections can change climate profiles without reloading the primary
+    // so reload both
+    LoadPrimaryTilesetPalette(gMapHeader.mapLayout, TRUE);
     LoadSecondaryTilesetPalette(gMapHeader.mapLayout, TRUE); // skip copying to Faded, gamma shift will take care of it
 
-    ApplyWeatherColorMapToPals(NUM_PALS_IN_PRIMARY, NUM_PALS_TOTAL - NUM_PALS_IN_PRIMARY); // palettes [6,12]
+    ApplyWeatherColorMapToPals(0, NUM_PALS_TOTAL);
+    FieldClimate_RefreshGrassPalette();
 
     InitSecondaryTilesetAnimation();
     UpdateLocationHistoryForRoamer();
@@ -933,6 +940,7 @@ static void LoadMapFromWarp(bool32 a1)
 
     if (a1 != TRUE)
         DoTimeBasedEvents();
+    FieldClimate_RefreshDay();
     SetSavedWeatherFromCurrMapHeader();
     ChooseAmbientCrySpecies();
     if (isOutdoors)
@@ -940,6 +948,7 @@ static void LoadMapFromWarp(bool32 a1)
     SetDefaultFlashLevel();
     Overworld_ClearSavedMusic();
     RunOnTransitionMapScript();
+    FinishMapWeather();
     UpdateLocationHistoryForRoamer();
     MoveAllRoamersToOtherLocationSets();
     gChainFishingDexNavStreak = 0;
@@ -1722,7 +1731,7 @@ static void OverworldBasic(void)
     CameraUpdate();
     UpdateCameraPanning();
     BuildOamBuffer();
-    UpdatePaletteFade();
+    UpdateWeatherPaletteFade();
     UpdateTilesetAnimations();
     DoScheduledBgTilemapCopiesToVram();
     // Every minute if no palette fade is active, update TOD blending as needed
@@ -2003,6 +2012,9 @@ void CB2_ContinueSavedGame(void)
 
     UnfreezeObjectEvents();
     DoTimeBasedEvents();
+    // Refresh foliage for today's climate but retain saved weather until the
+    // next map/weather transition (it may be a story or coordinate-zone override)
+    FieldClimate_RefreshDay();
     UpdateMiscOverworldStates();
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
         InitBattlePyramidMap(TRUE);

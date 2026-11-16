@@ -9831,6 +9831,24 @@ static void SetObjectEventSpriteOamTableForLongGrass(struct ObjectEvent *objEven
     if (objEvent->disableCoveringGroundEffects)
         return;
 
+    // shady forest grass
+    if (IsShadyGrassAt(objEvent->currentCoords.x, objEvent->currentCoords.y)
+     || IsShadyGrassAt(objEvent->previousCoords.x, objEvent->previousCoords.y))
+    {
+        // Keep the head/body in front of the two tile plant, but let the blades
+        // cover the bottom eight pixels of walking players.
+        // Only mask while both feet positions are in the grass,
+        // not when entering/leaving ground below it.
+        const struct ObjectEventGraphicsInfo *graphics = GetObjectEventGraphicsInfo(objEvent->graphicsId);
+        if (IsShadyGrassAt(objEvent->currentCoords.x, objEvent->currentCoords.y)
+         && IsShadyGrassAt(objEvent->previousCoords.x, objEvent->previousCoords.y)
+         && ElevationToPriority(objEvent->previousElevation) == 2
+         && graphics->width == 16 && graphics->height == 32)
+            // sOamTables_16x32[3]: only the bottom eight pixels use the rear priority.
+            sprite->subspriteTableNum = 3;
+        return;
+    }
+
     if (!MetatileBehavior_IsLongGrass(objEvent->currentMetatileBehavior))
         return;
 

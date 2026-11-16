@@ -4,6 +4,7 @@
 #include "field_camera.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
+#include "field_weather.h"
 #include "event_object_movement.h"
 #include "gpu_regs.h"
 #include "menu.h"
@@ -11,6 +12,7 @@
 #include "rotating_gate.h"
 #include "sprite.h"
 #include "text.h"
+#include "constants/maps.h"
 
 //EWRAM_DATA bool8 gUnusedBikeCameraAheadPanback = FALSE;   //  Old EWRAM variable that was never set to anything other than false
 
@@ -304,6 +306,15 @@ static void DrawMetatile(s32 metatileLayerType, const u16 *tiles, u16 offset)
         gOverworldTilemapBuffer_Bg1[offset + 0x21] = tiles[7];
         break;
     }
+    // Only BG1 foliage gets dedicated software-fog palettes
+    // BG2/BG3 retain their original colors for the textured, priority-2 hardware fog
+    if (metatileLayerType != METATILE_LAYER_TYPE_COVERED)
+    {
+        gOverworldTilemapBuffer_Bg1[offset] = Weather_GetFogCanopyTile(gOverworldTilemapBuffer_Bg1[offset]);
+        gOverworldTilemapBuffer_Bg1[offset + 1] = Weather_GetFogCanopyTile(gOverworldTilemapBuffer_Bg1[offset + 1]);
+        gOverworldTilemapBuffer_Bg1[offset + 0x20] = Weather_GetFogCanopyTile(gOverworldTilemapBuffer_Bg1[offset + 0x20]);
+        gOverworldTilemapBuffer_Bg1[offset + 0x21] = Weather_GetFogCanopyTile(gOverworldTilemapBuffer_Bg1[offset + 0x21]);
+    }
     ScheduleBgCopyTilemapToVram(1);
     ScheduleBgCopyTilemapToVram(2);
     ScheduleBgCopyTilemapToVram(3);
@@ -412,12 +423,19 @@ void CameraUpdate(void)
 
     if (deltaX != 0 || deltaY != 0)
     {
-        CameraMove(deltaX, deltaY);
+        u16 oldMap = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+        bool32 mapChanged = CameraMove(deltaX, deltaY);
+        u16 newMap = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
         UpdateObjectEventsForCameraUpdate(deltaX, deltaY);
         RotatingGatePuzzleCameraUpdate(deltaX, deltaY);
         SetBerryTreesSeen();
         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
-        RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+        // Refresh retained tiles and as incoming slices when crossing shady forest boundaries,
+        // and after advancing the tile origin
+        if (mapChanged && (oldMap == MAP_SHADY_FOREST || newMap == MAP_SHADY_FOREST))
+            DrawWholeMapView();
+        else
+            RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
     }
 
     AddCameraPixelOffset(&sFieldCameraOffset, movementSpeedX, movementSpeedY);

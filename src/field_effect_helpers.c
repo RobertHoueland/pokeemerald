@@ -1,6 +1,7 @@
 #include "global.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
+#include "field_climate.h"
 #include "field_effect.h"
 #include "field_effect_helpers.h"
 #include "field_weather.h"
@@ -13,6 +14,8 @@
 #include "trig.h"
 #include "constants/event_objects.h"
 #include "constants/field_effects.h"
+#include "constants/maps.h"
+#include "constants/metatile_labels.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
@@ -529,13 +532,69 @@ u8 FindTallGrassFieldEffectSpriteId(u8 localId, u8 mapNum, u8 mapGroup, s16 x, s
     return MAX_SPRITES;
 }
 
+extern const struct SpritePalette gSpritePalette_GeneralFieldEffect1;
+extern const struct SpritePalette gSpritePalette_ShadyGrass;
+extern const struct SpriteTemplate gFieldEffectObjectTemplate_ShadyGrassTop;
+extern const struct SpriteTemplate gFieldEffectObjectTemplate_ShadyGrassMiddle;
+extern const struct SpriteTemplate gFieldEffectObjectTemplate_ShadyGrassRoot;
+
+bool32 IsShadyGrassAt(s16 x, s16 y)
+{
+    // shady forest is the only map that uses these special metatiles
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_SHADY_FOREST)
+     || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_SHADY_FOREST))
+        return FALSE;
+
+    switch (MapGridGetMetatileIdAt(x, y))
+    {
+    case METATILE_ShadyForest_LongGrass_Top:
+    case METATILE_ShadyForest_LongGrass_Middle:
+    case METATILE_ShadyForest_LongGrass_Root:
+        return TRUE;
+    }
+    return FALSE;
+}
+
 u32 FldEff_LongGrass(void)
 {
     u8 spriteId;
+    u32 paletteSlot;
+    const struct SpriteTemplate *template = gFieldEffectObjectTemplatePointers[FLDEFFOBJ_LONG_GRASS];
+    const struct SpritePalette *palette = &gSpritePalette_GeneralFieldEffect1;
     s16 x = gFieldEffectArguments[0];
     s16 y = gFieldEffectArguments[1];
+
+    if (IsShadyGrassAt(x, y))
+    {
+        switch (MapGridGetMetatileIdAt(x, y))
+        {
+        case METATILE_ShadyForest_LongGrass_Top:
+            template = &gFieldEffectObjectTemplate_ShadyGrassTop;
+            break;
+        case METATILE_ShadyForest_LongGrass_Middle:
+            template = &gFieldEffectObjectTemplate_ShadyGrassMiddle;
+            break;
+        case METATILE_ShadyForest_LongGrass_Root:
+            template = &gFieldEffectObjectTemplate_ShadyGrassRoot;
+            break;
+        }
+        if (template->paletteTag == FLDEFF_PAL_TAG_SHADY_GRASS)
+            palette = &gSpritePalette_ShadyGrass;
+    }
+
+    // Load only the palette this variant needs
+    paletteSlot = LoadSpritePalette(palette);
+    if (paletteSlot >= 16)
+    {
+        FieldEffectActiveListRemove(FLDEFF_LONG_GRASS);
+        return 0;
+    }
+    SetPaletteColorMapType(paletteSlot + 16, COLOR_MAP_DARK_CONTRAST);
+    if (palette == &gSpritePalette_GeneralFieldEffect1)
+        FieldClimate_ApplyGrassPalette(paletteSlot);
+    UpdateSpritePaletteWithWeather(paletteSlot, TRUE);
     SetSpritePosToOffsetMapCoords(&x, &y, 8, 8);
-    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_LONG_GRASS], x, y, 0);
+    spriteId = CreateSpriteAtEnd(template, x, y, 0);
     if (spriteId != MAX_SPRITES)
     {
         struct Sprite *sprite = &gSprites[spriteId];
@@ -550,6 +609,11 @@ u32 FldEff_LongGrass(void)
 
         if (gFieldEffectArguments[7])
             SeekSpriteAnim(sprite, 6); // Skip to end of anim
+    }
+    else
+    {
+        FieldEffectFreePaletteIfUnused(paletteSlot);
+        FieldEffectActiveListRemove(FLDEFF_LONG_GRASS);
     }
     return 0;
 }
@@ -588,6 +652,15 @@ void UpdateLongGrassFieldEffect(struct Sprite *sprite)
 
         UpdateObjectEventSpriteInvisibility(sprite, FALSE);
         UpdateGrassFieldEffectSubpriority(sprite, sprite->sElevation, 0);
+        if (GetSpritePaletteTagByPaletteNum(sprite->oam.paletteNum) == FLDEFF_PAL_TAG_SHADY_GRASS)
+        {
+            // The custom animation follows the full plant
+            // Keep it behind its actor, including the previous tile's
+            // exit rustle, so blades/restoration pixels cannot hide their body.
+            struct Sprite *actor = &gSprites[objectEvent->spriteId];
+            if (sprite->subpriority <= actor->subpriority && actor->subpriority < 255)
+                sprite->subpriority = actor->subpriority + 1;
+        }
     }
 }
 

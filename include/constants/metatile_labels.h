@@ -781,6 +781,11 @@
 #define METATILE_Underwater_FloorShadow  0x228
 #define METATILE_Underwater_RockWall     0x21E
 
+// gTileset_ShadyForest
+#define METATILE_ShadyForest_LongGrass_Top     0x244
+#define METATILE_ShadyForest_LongGrass_Middle  0x247
+#define METATILE_ShadyForest_LongGrass_Root    0x24C
+
 // Other
 #define METATILE_RSMossdeepGym_RedArrow_Down   0x205
 #define METATILE_RSMossdeepGym_RedArrow_Left   0x20C

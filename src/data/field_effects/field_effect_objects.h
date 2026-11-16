@@ -741,6 +741,38 @@ const struct SpriteTemplate gFieldEffectObjectTemplate_LongGrass = {
     .callback = UpdateLongGrassFieldEffect,
 };
 
+// special tall grass for shady forest
+static const u8 sShadyGrassTop[] = INCBIN_U8("graphics/field_effects/pics/shady_long_grass_top.4bpp");
+static const u8 sShadyGrassMiddle[] = INCBIN_U8("graphics/field_effects/pics/shady_long_grass_middle.4bpp");
+static const u8 sShadyGrassRoot[] = INCBIN_U8("graphics/field_effects/pics/shady_long_grass_root.4bpp");
+static const u16 sShadyGrassPalette[] = INCBIN_U16("graphics/field_effects/palettes/shady_long_grass.gbapal");
+const struct SpritePalette gSpritePalette_ShadyGrass = {sShadyGrassPalette, FLDEFF_PAL_TAG_SHADY_GRASS};
+
+#define SHADY_GRASS_FRAMES(pic) { \
+    overworld_frame(pic, 2, 2, 0), \
+    overworld_frame(pic, 2, 2, 1), \
+    overworld_frame(pic, 2, 2, 2), \
+    overworld_frame(pic, 2, 2, 3), \
+}
+static const struct SpriteFrameImage sPicTable_ShadyGrassTop[] = SHADY_GRASS_FRAMES(sShadyGrassTop);
+static const struct SpriteFrameImage sPicTable_ShadyGrassMiddle[] = SHADY_GRASS_FRAMES(sShadyGrassMiddle);
+static const struct SpriteFrameImage sPicTable_ShadyGrassRoot[] = SHADY_GRASS_FRAMES(sShadyGrassRoot);
+#undef SHADY_GRASS_FRAMES
+
+#define SHADY_GRASS_TEMPLATE(images_) { \
+    .tileTag = TAG_NONE, \
+    .paletteTag = FLDEFF_PAL_TAG_SHADY_GRASS, \
+    .oam = &gObjectEventBaseOam_16x16, \
+    .anims = sAnimTable_LongGrass, \
+    .images = images_, \
+    .affineAnims = gDummySpriteAffineAnimTable, \
+    .callback = UpdateLongGrassFieldEffect, \
+}
+const struct SpriteTemplate gFieldEffectObjectTemplate_ShadyGrassTop = SHADY_GRASS_TEMPLATE(sPicTable_ShadyGrassTop);
+const struct SpriteTemplate gFieldEffectObjectTemplate_ShadyGrassMiddle = SHADY_GRASS_TEMPLATE(sPicTable_ShadyGrassMiddle);
+const struct SpriteTemplate gFieldEffectObjectTemplate_ShadyGrassRoot = SHADY_GRASS_TEMPLATE(sPicTable_ShadyGrassRoot);
+#undef SHADY_GRASS_TEMPLATE
+
 static const struct SpriteFrameImage sPicTable_JumpLongGrass[] = {
     overworld_frame(gFieldEffectObjectPic_JumpLongGrass, 2, 2, 0),
     overworld_frame(gFieldEffectObjectPic_JumpLongGrass, 2, 2, 1),

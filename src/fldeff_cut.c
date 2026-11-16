@@ -5,6 +5,7 @@
 #include "faraway_island.h"
 #include "field_camera.h"
 #include "field_effect.h"
+#include "field_effect_helpers.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
 #include "fldeff.h"
@@ -22,6 +23,7 @@
 #include "constants/field_effects.h"
 #include "constants/songs.h"
 #include "constants/metatile_labels.h"
+#include "constants/metatile_behaviors.h"
 
 extern struct MapPosition gPlayerFacingPosition;
 
@@ -134,7 +136,15 @@ static const struct SpriteTemplate sSpriteTemplate_CutGrass =
     .callback = CutGrassSpriteCallback1,
 };
 
-// code
+// Shady Forest's custom grass don't have cut metatile variants. Treat them
+// as ordinary ground for Cut only. Other long grass is unchanged.
+static u8 GetCutGrassBehaviorAt(s16 x, s16 y)
+{
+    if (IsShadyGrassAt(x, y))
+        return MB_NORMAL;
+    return MapGridGetMetatileBehaviorAt(x, y);
+}
+
 bool32 SetUpFieldMove_Cut(void)
 {
     s16 x, y;
@@ -183,7 +193,7 @@ bool32 SetUpFieldMove_Cut(void)
                 x = j - 1 + gPlayerFacingPosition.x;
                 if (MapGridGetElevationAt(x, y) == gPlayerFacingPosition.elevation)
                 {
-                    tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
+                    tileBehavior = GetCutGrassBehaviorAt(x, y);
                     if (MetatileBehavior_IsPokeGrass(tileBehavior) == TRUE
                     || MetatileBehavior_IsAshGrass(tileBehavior) == TRUE)
                     {
@@ -246,7 +256,7 @@ bool32 SetUpFieldMove_Cut(void)
                     if (MapGridGetElevationAt(x, y) == gPlayerFacingPosition.elevation)
                     {
                         u8 tileArrayId = ((sHyperCutStruct[i].y * 5) + 12) + (sHyperCutStruct[i].x);
-                        tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
+                        tileBehavior = GetCutGrassBehaviorAt(x, y);
                         if (MetatileBehavior_IsPokeGrass(tileBehavior) == TRUE
                         || MetatileBehavior_IsAshGrass(tileBehavior) == TRUE)
                         {
