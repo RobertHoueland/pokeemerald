@@ -8,6 +8,7 @@ void FieldClimate_SetDebugDay(s8 day);
 
 void FieldClimate_RefreshDay(void);
 u8 FieldClimate_GetWeather(u8 weather);
+bool8 FieldClimate_UsesCoastalMist(void);
 void FieldClimate_ApplyTilesetPalette(u16 offset, u16 count, bool8 skipFaded);
 void FieldClimate_ApplyGrassPalette(u32 paletteSlot);
 void FieldClimate_RefreshGrassPalette(void);

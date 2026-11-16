@@ -16,6 +16,8 @@
 #include "trig.h"
 #include "gpu_regs.h"
 #include "palette.h"
+#include "dma3.h"
+#include "data/field_weather/coastal_mist.h"
 
 EWRAM_DATA static u8 sCurrentAbnormalWeather = 0;
 EWRAM_DATA static bool8 sMapWeatherPending = FALSE;
@@ -25,6 +27,9 @@ const u16 gCloudsWeatherPalette[] = INCBIN_U16("graphics/weather/cloud.gbapal");
 const u16 gSandstormWeatherPalette[] = INCBIN_U16("graphics/weather/sandstorm.gbapal");
 const u8 gWeatherFogDiagonalTiles[] = INCBIN_U8("graphics/weather/fog_diagonal.4bpp");
 const u8 gWeatherFogHorizontalTiles[] = INCBIN_U8("graphics/weather/fog_horizontal.4bpp");
+static const u8 sCoastalMistTiles[] = INCBIN_U8("graphics/weather/coastal_mist.4bpp");
+static const u16 sCoastalMistPalette[] = INCBIN_U16("graphics/weather/coastal_mist.gbapal");
+STATIC_ASSERT(sizeof(sCoastalMistTiles) == sizeof(gWeatherFogHorizontalTiles), CoastalMistMustFitFogTiles)
 const u8 gWeatherCloudTiles[] = INCBIN_U8("graphics/weather/cloud.4bpp");
 const u8 gWeatherSnow1Tiles[] = INCBIN_U8("graphics/weather/snow0.4bpp");
 const u8 gWeatherSnow2Tiles[] = INCBIN_U8("graphics/weather/snow1.4bpp");
@@ -1267,6 +1272,90 @@ static void UpdateThunderSound(void)
 
 static const u16 sUnusedData[] = {0, 6, 6, 12, 18, 42, 300, 300};
 
+static const u16 sForestFogPixelCounts[16] =
+{
+    0, 0, 0, 0, 86, 863, 463, 306, 283, 0, 0, 0, 798, 663, 545, 89,
+};
+
+static const struct FogVisualStyle sForestFog =
+{
+    .tiles = gWeatherFogHorizontalTiles,
+    .palette = gFogPalette,
+    .pixelCounts = sForestFogPixelCounts,
+    .blendEVA = 12,
+    .blendEVB = 8,
+    .scrollDelay = 3,
+    .scrollStep = 1,
+    .spriteTintCoeff = 12,
+    .spriteTintColor = RGB(28, 31, 28),
+};
+
+static const struct FogVisualStyle sCoastalMist =
+{
+    .tiles = sCoastalMistTiles,
+    .palette = sCoastalMistPalette,
+    .pixelCounts = sCoastalMistPixelCounts,
+    .blendEVA = 4,
+    .blendEVB = 16,
+    .scrollDelay = 2,
+    .scrollStep = 1,
+    .spriteTintCoeff = 3,
+    .spriteTintColor = RGB(25, 29, 31),
+};
+
+EWRAM_DATA static const struct FogVisualStyle *sFogVisualStyle = NULL;
+
+const struct FogVisualStyle *Weather_GetFogVisualStyle(void)
+{
+    return sFogVisualStyle != NULL ? sFogVisualStyle : &sForestFog;
+}
+
+void Weather_ResetFogVisualStyle(void)
+{
+    sFogVisualStyle = &sForestFog;
+}
+
+static const struct FogVisualStyle *GetMapFogVisualStyle(void)
+{
+    // Underwater effects share this renderer but must keep their original visuals.
+    if (gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL && FieldClimate_UsesCoastalMist())
+        return &sCoastalMist;
+    return &sForestFog;
+}
+
+static void LoadFogVisualPalette(void)
+{
+    u32 slot = IndexOfSpritePaletteTag(PALTAG_WEATHER);
+    if (slot >= 16)
+        return;
+    // The weather palette also holds shadow color 9, don't replace it
+    LoadPalette(Weather_GetFogVisualStyle()->palette, OBJ_PLTT_ID(slot), 9 * sizeof(u16));
+    LoadPalette(Weather_GetFogVisualStyle()->palette + 10, OBJ_PLTT_ID(slot) + 10, 6 * sizeof(u16));
+    UpdateSpritePaletteWithWeather(slot, FALSE);
+}
+
+void Weather_SyncFogVisualStyle(u8 weather)
+{
+    const struct FogVisualStyle *style;
+    u16 tileStart;
+    // Keep the outgoing style until its fog has finished fading away
+    if (weather != WEATHER_FOG_HORIZONTAL || gWeatherPtr->currWeather != WEATHER_FOG_HORIZONTAL ||
+       !gWeatherPtr->fogHSpritesCreated)
+        return;
+    style = GetMapFogVisualStyle();
+    if (style == Weather_GetFogVisualStyle())
+        return;
+    sFogVisualStyle = style;
+    tileStart = GetSpriteTileStartByTag(GFXTAG_FOG_H);
+    // Fog can survive a map connection, replace its existing tiles
+    if (tileStart != 0xFFFF)
+        RequestDma3Copy(style->tiles, (void *)(OBJ_VRAM0 + tileStart * TILE_SIZE_4BPP), sizeof(gWeatherFogHorizontalTiles), 1);
+    LoadFogVisualPalette();
+    Weather_SetBlendCoeffs(style->blendEVA, style->blendEVB);
+    // Full ground brightness would turn gray cast shadows into bright patches
+    gWeatherPtr->noShadows = style == &sCoastalMist;
+}
+
 static const struct OamData sOamData_FogH =
 {
     .y = 0,
@@ -1390,7 +1479,7 @@ void FogHorizontal_InitVars(void)
         gWeatherPtr->fogHScrollPosX = 0;
         Weather_SetBlendCoeffs(0, 16);
     }
-    gWeatherPtr->noShadows = FALSE;
+    gWeatherPtr->noShadows = gWeatherPtr->fogHSpritesCreated && Weather_GetFogVisualStyle() == &sCoastalMist;
 }
 
 void FogHorizontal_InitAll(void)
@@ -1402,11 +1491,12 @@ void FogHorizontal_InitAll(void)
 
 void FogHorizontal_Main(void)
 {
+    const struct FogVisualStyle *style = Weather_GetFogVisualStyle();
     gWeatherPtr->fogHScrollPosX = (gSpriteCoordOffsetX - gWeatherPtr->fogHScrollOffset) & 0xFF;
-    if (++gWeatherPtr->fogHScrollCounter > 3)
+    if (++gWeatherPtr->fogHScrollCounter > style->scrollDelay)
     {
         gWeatherPtr->fogHScrollCounter = 0;
-        gWeatherPtr->fogHScrollOffset++;
+        gWeatherPtr->fogHScrollOffset += style->scrollStep;
     }
     switch (gWeatherPtr->initStep)
     {
@@ -1414,7 +1504,8 @@ void FogHorizontal_Main(void)
         CreateFogHorizontalSprites();
         if (gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL)
         {
-            Weather_SetTargetBlendCoeffs(12, 8, 3);
+            style = Weather_GetFogVisualStyle();
+            Weather_SetTargetBlendCoeffs(style->blendEVA, style->blendEVB, 3);
             UpdateShadowColor(RGB_GRAY);
         }
         else
@@ -1435,11 +1526,12 @@ void FogHorizontal_Main(void)
 
 bool8 FogHorizontal_Finish(void)
 {
+    const struct FogVisualStyle *style = Weather_GetFogVisualStyle();
     gWeatherPtr->fogHScrollPosX = (gSpriteCoordOffsetX - gWeatherPtr->fogHScrollOffset) & 0xFF;
-    if (++gWeatherPtr->fogHScrollCounter > 3)
+    if (++gWeatherPtr->fogHScrollCounter > style->scrollDelay)
     {
         gWeatherPtr->fogHScrollCounter = 0;
-        gWeatherPtr->fogHScrollOffset++;
+        gWeatherPtr->fogHScrollOffset += style->scrollStep;
     }
 
     switch (gWeatherPtr->finishStep)
@@ -1454,6 +1546,13 @@ bool8 FogHorizontal_Finish(void)
         break;
     case 2:
         DestroyFogHorizontalSprites();
+        // Snow, ash, and diagonal fog share this palette. Restore their normal
+        // colors only after the outgoing sea mist is no longer visible.
+        if (Weather_GetFogVisualStyle() == &sCoastalMist)
+        {
+            Weather_ResetFogVisualStyle();
+            LoadFogVisualPalette();
+        }
         gWeatherPtr->finishStep++;
         break;
     default:
@@ -1485,11 +1584,13 @@ static void CreateFogHorizontalSprites(void)
     if (!gWeatherPtr->fogHSpritesCreated)
     {
         struct SpriteSheet fogHorizontalSpriteSheet = {
-            .data = gWeatherFogHorizontalTiles,
             .size = sizeof(gWeatherFogHorizontalTiles),
             .tag = GFXTAG_FOG_H,
         };
+        sFogVisualStyle = GetMapFogVisualStyle();
+        fogHorizontalSpriteSheet.data = Weather_GetFogVisualStyle()->tiles;
         LoadSpriteSheet(&fogHorizontalSpriteSheet);
+        LoadFogVisualPalette();
         for (i = 0; i < NUM_FOG_HORIZONTAL_SPRITES; i++)
         {
             spriteId = CreateSpriteAtEnd(&sFogHorizontalSpriteTemplate, 0, 0, 0xFF);
@@ -1509,6 +1610,9 @@ static void CreateFogHorizontalSprites(void)
 
         gWeatherPtr->fogHSpritesCreated = TRUE;
     }
+    // Underwater bubbles reuse this renderer but set their own shadow policy.
+    if (gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL)
+        gWeatherPtr->noShadows = Weather_GetFogVisualStyle() == &sCoastalMist;
 }
 
 static void DestroyFogHorizontalSprites(void)

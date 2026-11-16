@@ -26,35 +26,35 @@ struct ClimateMap
 {
     u16 map;
     u8 profile;
+    bool8 coastalMist;
 };
 
-// Opt in specific maps
-// Route 111 (desert), 112/113, Lavaridge, Jagged Pass, Mt. Chimney,
-// islands, Safari/Frontier, and other custom quest areas have their own climate profiles.
+// Opt in specific maps that don't have their own authored weather/palettes
+// third argument true applies coastal mist on day 3 of wet week
 static const struct ClimateMap sClimateMaps[] =
 {
     {MAP_LITTLEROOT_TOWN, CLIMATE_GRASSLAND},
     {MAP_OLDALE_TOWN, CLIMATE_GRASSLAND},
     {MAP_PETALBURG_CITY, CLIMATE_GRASSLAND},
     {MAP_RUSTBORO_CITY, CLIMATE_GRASSLAND},
-    {MAP_DEWFORD_TOWN, CLIMATE_GRASSLAND},
-    {MAP_SLATEPORT_CITY, CLIMATE_GRASSLAND},
+    {MAP_DEWFORD_TOWN, CLIMATE_GRASSLAND, TRUE},
+    {MAP_SLATEPORT_CITY, CLIMATE_GRASSLAND, TRUE},
     {MAP_MAUVILLE_CITY, CLIMATE_GRASSLAND},
     {MAP_VERDANTURF_TOWN, CLIMATE_GRASSLAND},
     {MAP_FALLARBOR_TOWN, CLIMATE_SCRUB},
     {MAP_FORTREE_CITY, CLIMATE_WOODLAND},
-    {MAP_LILYCOVE_CITY, CLIMATE_GRASSLAND},
-    {MAP_MOSSDEEP_CITY, CLIMATE_GRASSLAND},
+    {MAP_LILYCOVE_CITY, CLIMATE_GRASSLAND, TRUE},
+    {MAP_MOSSDEEP_CITY, CLIMATE_GRASSLAND, TRUE},
     {MAP_ROUTE101, CLIMATE_GRASSLAND},
     {MAP_ROUTE102, CLIMATE_GRASSLAND},
     {MAP_ROUTE103, CLIMATE_GRASSLAND},
-    {MAP_ROUTE104, CLIMATE_GRASSLAND},
-    {MAP_ROUTE110, CLIMATE_GRASSLAND},
+    {MAP_ROUTE104, CLIMATE_GRASSLAND, TRUE},
+    {MAP_ROUTE110, CLIMATE_GRASSLAND, TRUE},
     {MAP_ROUTE114, CLIMATE_SCRUB},
-    {MAP_ROUTE115, CLIMATE_SCRUB},
+    {MAP_ROUTE115, CLIMATE_SCRUB, TRUE},
     {MAP_ROUTE116, CLIMATE_GRASSLAND},
     {MAP_ROUTE117, CLIMATE_GRASSLAND},
-    {MAP_ROUTE118, CLIMATE_GRASSLAND},
+    {MAP_ROUTE118, CLIMATE_GRASSLAND, TRUE},
     {MAP_ROUTE119, CLIMATE_WOODLAND},
     {MAP_ROUTE120, CLIMATE_WOODLAND},
     {MAP_ROUTE121, CLIMATE_WOODLAND},
@@ -68,7 +68,7 @@ EWRAM_DATA static u8 sDebugClimateDayPlusOne = 0; // zero means automatic, other
 
 extern const struct SpritePalette gSpritePalette_GeneralFieldEffect1;
 
-static enum ClimateProfile GetClimateProfile(void)
+static const struct ClimateMap *GetClimateMap(void)
 {
     u32 i;
     u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
@@ -77,7 +77,7 @@ static enum ClimateProfile GetClimateProfile(void)
      || gMapHeader.mapLayout->primaryTileset->palettes != gTilesetPalettes_General)
         // the map has its own palettes
     {
-        return CLIMATE_AUTHORED;
+        return NULL;
     }
 
     for (i = 0; i < ARRAY_COUNT(sClimateMaps); i++)
@@ -85,10 +85,23 @@ static enum ClimateProfile GetClimateProfile(void)
         if (sClimateMaps[i].map == map)
         {
             // in the climate map list, use the selected profile
-            return sClimateMaps[i].profile;
+            return &sClimateMaps[i];
         }
     }
-    return CLIMATE_AUTHORED;
+    return NULL;
+}
+
+static enum ClimateProfile GetClimateProfile(void)
+{
+    const struct ClimateMap *map = GetClimateMap();
+    return map != NULL ? map->profile : CLIMATE_AUTHORED;
+}
+
+bool8 FieldClimate_UsesCoastalMist(void)
+{
+    // Check if a map is eligible for coastal mist
+    const struct ClimateMap *map = GetClimateMap();
+    return map != NULL && map->coastalMist;
 }
 
 void FieldClimate_SetDebugDay(s8 day)
@@ -124,6 +137,10 @@ u8 FieldClimate_GetWeather(u8 weather)
      && weather != WEATHER_ROUTE119_CYCLE && weather != WEATHER_ROUTE123_CYCLE
      && !(profile == CLIMATE_FOREST && weather == WEATHER_SHADE))
         return weather;
+
+    // One sea mist day per wet week
+    if (wet && day == 2 && FieldClimate_UsesCoastalMist())
+        return WEATHER_FOG_HORIZONTAL;
 
     if (profile == CLIMATE_FOREST)
         return wet && day % 2 == 0 ? WEATHER_FOG_HORIZONTAL : WEATHER_SHADE;

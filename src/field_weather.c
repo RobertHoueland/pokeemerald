@@ -364,6 +364,7 @@ void StartWeather(void)
 
         sPaletteColorMapTypes = sBasePaletteColorMapTypes;
         sFogFadeHasRawInputs = FALSE;
+        Weather_ResetFogVisualStyle();
 
         gWeatherPtr->contrastColorMapSpritePalIndex = index;
         gWeatherPtr->weatherPicSpritePalIndex = 0xFF; // defer allocation until needed
@@ -389,6 +390,7 @@ void StartWeather(void)
 
 void SetNextWeather(u8 weather)
 {
+    Weather_SyncFogVisualStyle(weather);
     if (weather != WEATHER_RAIN && weather != WEATHER_RAIN_THUNDERSTORM && weather != WEATHER_DOWNPOUR)
     {
         PlayRainStoppingSoundEffect();
@@ -864,7 +866,8 @@ static void ApplyDroughtColorMapWithBlend(s8 colorMapIndex, u8 blendCoeff, u32 b
 static void ApplyFogBlend(u8 blendCoeff, u32 blendColor)
 {
     u32 curPalIndex;
-    u16 fogCoeff = min((gTimeOfDay + 1) * 4, 12);
+    const struct FogVisualStyle *style = Weather_GetFogVisualStyle();
+    u16 fogCoeff = min((gTimeOfDay + 1) * 4, 12) * style->spriteTintCoeff / 12;
 
     // Start with current time of day colors
     UpdateAltBgPalettes(PALETTES_BG);
@@ -877,7 +880,7 @@ static void ApplyFogBlend(u8 blendCoeff, u32 blendColor)
     for (curPalIndex = 16; curPalIndex < 32; curPalIndex++)
     {
         if (LightenSpritePaletteInFog(curPalIndex))
-            BlendPalettesFine(1, gPlttBufferFaded + PLTT_ID(curPalIndex), gPlttBufferFaded + PLTT_ID(curPalIndex), fogCoeff, RGB(28, 31, 28));
+            BlendPalettesFine(1, gPlttBufferFaded + PLTT_ID(curPalIndex), gPlttBufferFaded + PLTT_ID(curPalIndex), fogCoeff, style->spriteTintColor);
     }
     // Fade both the fog and map colors before combining them, just as the GBA does
     // (prevents fog from appearing too dark when the screen is fading out)
@@ -1120,14 +1123,11 @@ static void ApplyGroundEffectFog(u8 spritePaletteIndex)
 
 static void ApplyFogToPalette(u8 paletteIndex, u16 colorMask)
 {
-    // Number of pixels using each color in the 4096-pixel fog image.
-    // A shared palette cannot show the moving fog texture, so use its average
-    // color. Use the same fog/ground blend strengths and brightness limit as
-    // the GBA, rather than simply making the ground whiter.
-    static const u16 sFogPixelCounts[16] =
-    {
-        0, 0, 0, 0, 86, 863, 463, 306, 283, 0, 0, 0, 798, 663, 545, 89,
-    };
+    // A shared grass palette cannot reproduce the moving fog texture, so
+    // approximate its average blend, including clear gaps as unchanged scenery.
+    // Each texture's pixel counts must total 4096 (64x64)
+    // the >> 12 shifts divide the weighted color sums by that total
+    const u16 *pixelCounts = Weather_GetFogVisualStyle()->pixelCounts;
     u32 fogSlot;
     u32 r = 0, g = 0, b = 0;
     u32 eva, evb;
@@ -1140,15 +1140,42 @@ static void ApplyFogToPalette(u8 paletteIndex, u16 colorMask)
     if (fogSlot >= 16)
         return;
 
+    eva = min(gWeatherPtr->currBlendEVA, 16);
+    evb = min(gWeatherPtr->currBlendEVB, 16);
+    if (pixelCounts[0] != 0)
+    {
+        // Clear parts of sea mist show unchanged scenery, not a darker blend.
+        // Include both clear gaps and visible wisps in the average brightness.
+        u32 sample;
+        for (i = 0; i < 16; i++)
+        {
+            u16 color;
+            if (!(colorMask & (1 << i)))
+                continue;
+            color = ground[i];
+            r = (color & 31) * pixelCounts[0];
+            g = ((color >> 5) & 31) * pixelCounts[0];
+            b = ((color >> 10) & 31) * pixelCounts[0];
+            for (sample = 1; sample < 16; sample++)
+            {
+                u16 fog = gPlttBufferFaded[OBJ_PLTT_ID(fogSlot) + sample];
+                r += min(31, (((fog & 31) * eva + (color & 31) * evb) >> 4)) * pixelCounts[sample];
+                g += min(31, ((((fog >> 5) & 31) * eva + ((color >> 5) & 31) * evb) >> 4)) * pixelCounts[sample];
+                b += min(31, ((((fog >> 10) & 31) * eva + ((color >> 10) & 31) * evb) >> 4)) * pixelCounts[sample];
+            }
+            ground[i] = RGB(r >> 12, g >> 12, b >> 12);
+        }
+        return;
+    }
+
+    // Keep the original calculation for the solid forest fog texture.
     for (i = 0; i < 16; i++)
     {
         u16 color = gPlttBufferFaded[OBJ_PLTT_ID(fogSlot) + i];
-        r += (color & 31) * sFogPixelCounts[i];
-        g += ((color >> 5) & 31) * sFogPixelCounts[i];
-        b += ((color >> 10) & 31) * sFogPixelCounts[i];
+        r += (color & 31) * pixelCounts[i];
+        g += ((color >> 5) & 31) * pixelCounts[i];
+        b += ((color >> 10) & 31) * pixelCounts[i];
     }
-    eva = min(gWeatherPtr->currBlendEVA, 16);
-    evb = min(gWeatherPtr->currBlendEVB, 16);
     // Delay rounding until the final blend to keep the brightness accurate.
     r = (r * eva) >> 12;
     g = (g * eva) >> 12;
@@ -1209,13 +1236,14 @@ void UpdateSpritePaletteWithWeather(u8 spritePaletteIndex, bool8 allowFog)
             // Only tint sprites that allow fog
             if (allowFog)
             {
-                i = min((gTimeOfDay + 1) * 4, 12); // Stronger fog during day, weaker at night
+                const struct FogVisualStyle *style = Weather_GetFogVisualStyle();
+                i = min((gTimeOfDay + 1) * 4, 12) * style->spriteTintCoeff / 12;
                 paletteIndex = PLTT_ID(paletteIndex);
                 // Apply time of day tint first
                 CpuFastCopy(gPlttBufferUnfaded + paletteIndex, gPlttBufferFaded + paletteIndex, PLTT_SIZE_4BPP);
                 UpdateSpritePaletteWithTime(spritePaletteIndex);
                 // Add the fog tint to those colors
-                BlendPalettesFine(1, gPlttBufferFaded + paletteIndex, gPlttBufferFaded + paletteIndex, i, RGB(28, 31, 28));
+                BlendPalettesFine(1, gPlttBufferFaded + paletteIndex, gPlttBufferFaded + paletteIndex, i, style->spriteTintColor);
             }
             else if (isGroundEffect)
             {

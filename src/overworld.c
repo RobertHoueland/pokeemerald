@@ -874,6 +874,9 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     Overworld_ClearSavedMusic();
     RunOnTransitionMapScript();
     FinishMapWeather();
+    // Fog sprites can survive a connection. Match their style before rebuilding
+    // the destination map's colors, including grass fog shading.
+    Weather_SyncFogVisualStyle(GetSavedWeather());
     InitMap();
     CopySecondaryTilesetToVramUsingHeap(gMapHeader.mapLayout);
     // seamless connections can change climate profiles without reloading the primary

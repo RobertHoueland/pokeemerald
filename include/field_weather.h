@@ -21,6 +21,19 @@ enum {
 
 #define NUM_WEATHER_COLOR_MAPS 19
 
+struct FogVisualStyle
+{
+    const u8 *tiles;
+    const u16 *palette;
+    const u16 *pixelCounts;
+    u8 blendEVA;
+    u8 blendEVB;
+    u8 scrollDelay;
+    u8 scrollStep;
+    u8 spriteTintCoeff;
+    u16 spriteTintColor;
+};
+
 struct Weather
 {
     union
@@ -140,6 +153,10 @@ extern const u16 gFogPalette[];
 
 // field_weather_effect.c
 extern const u8 gWeatherFogHorizontalTiles[];
+
+const struct FogVisualStyle *Weather_GetFogVisualStyle(void);
+void Weather_ResetFogVisualStyle(void);
+void Weather_SyncFogVisualStyle(u8 weather);
 
 void StartWeather(void);
 void SetNextWeather(u8 weather);
