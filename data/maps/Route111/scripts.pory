@@ -805,6 +805,18 @@ MetArchaeologist:
 	end
 
 Archaeologist_FoundFirstClue:
+	// Recover the tablet if the fossil event destroyed its original location.
+	if (var(VAR_MIRAGE_TOWER_STATE) >= 2 && flag(FLAG_ARCHAEOLOGIST_FOUND_FIRST_CLUE) && !flag(FLAG_ARCHAEOLOGIST_FOUND_SECOND_CLUE)) {
+		msgbox(format("A youngster recovered a tablet from the fallen tower.\p"
+					  "He left it with me. Could this be our next clue?"))
+		giveitem(ITEM_BOLT_TABLET)
+		if (var(VAR_RESULT) == FALSE) {
+			msgbox(gText_TooBadBagIsFull)
+			releaseall
+			end
+		}
+		setflag(FLAG_ARCHAEOLOGIST_FOUND_SECOND_CLUE)
+	}
 	checkitem(ITEM_BOLT_TABLET, 1)
 	if (var(VAR_RESULT) == TRUE || flag(FLAG_ARCHAEOLOGIST_GAVE_BOLT_TABLET)) {
 		// Done with second tablet
@@ -884,6 +896,7 @@ Archaeologist_ThirdClue:
 
 Archaeologist_FoundThirdClue:
 	goto_if_set(FLAG_ARCHAEOLOGIST_FOUND_ALL_CLUES, Archaeologist_FoundAllClues)
+	goto_if_set(FLAG_ARCHAEOLOGIST_GAVE_EARTH_TABLET, Archaeologist_GiveRevealGlass)
 
 	// Just found third tablet
 	msgbox(Route111_Text_ArchaeologistEarthTabletFound)
@@ -899,7 +912,13 @@ Archaeologist_FoundThirdClue:
 	delay(16)
 	msgbox(Route111_Text_ArchaeologistRevealGlassExplanation)
 
+Archaeologist_GiveRevealGlass:
 	giveitem(ITEM_REVEAL_GLASS)
+	if (var(VAR_RESULT) == FALSE) {
+		msgbox(gText_TooBadBagIsFull)
+		releaseall
+		end
+	}
 	setflag(FLAG_ARCHAEOLOGIST_FOUND_ALL_CLUES)
 	msgbox(Route111_Text_ArchaeologistFinalAdvice)
 	releaseall
@@ -960,7 +979,11 @@ script Route111_Sign_FirstClue {
 		playse(SE_M_SAND_ATTACK)
 		waitse
     	giveitem(ITEM_WIND_TABLET)
-		setflag(FLAG_CHECKED_ROUTE_111_ROCK)
+		if (var(VAR_RESULT) == TRUE) {
+			setflag(FLAG_CHECKED_ROUTE_111_ROCK)
+		} else {
+			msgbox(gText_TooBadBagIsFull)
+		}
 	}
 	releaseall
 	end

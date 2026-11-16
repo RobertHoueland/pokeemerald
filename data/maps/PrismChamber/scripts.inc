@@ -21,6 +21,7 @@ PrismChamber_EventScript_HasSolgaleo::
 	goto_if_set FLAG_RECEIVED_SOLARIZER, PrismChamber_EventScript_SolarizerAlreadyGiven
 	msgbox PrismChamber_Text_RohdeSolgaleo, MSGBOX_DEFAULT
 	giveitem ITEM_N_SOLARIZER
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_SOLARIZER
 	release
 	end
@@ -34,6 +35,7 @@ PrismChamber_EventScript_HasLunala::
 	goto_if_set FLAG_RECEIVED_LUNARIZER, PrismChamber_EventScript_LunarizerAlreadyGiven
 	msgbox PrismChamber_Text_RohdeLunala, MSGBOX_DEFAULT
 	giveitem ITEM_N_LUNARIZER
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_LUNARIZER
 	release
 	end

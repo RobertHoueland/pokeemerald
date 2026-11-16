@@ -208,31 +208,33 @@ Met_DrParker:
 # 217 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	delay 8
 # 219 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	call RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview
+# 221 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_set FLAG_150_MUTATIONS, RustboroCity_DevonCorp_4F_EventScript_DrParker_10
 RustboroCity_DevonCorp_4F_EventScript_DrParker_8:
-# 226 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 228 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_set FLAG_SYS_GAME_CLEAR, RustboroCity_DevonCorp_4F_EventScript_DrParker_15
 RustboroCity_DevonCorp_4F_EventScript_DrParker_13:
-# 231 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 233 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	checkitem ITEM_UNSTABLE_DNA, 1
-# 232 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 234 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq RustboroCity_DevonCorp_4F_EventScript_DrParker_19
 RustboroCity_DevonCorp_4F_EventScript_DrParker_18:
-# 237 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 239 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_set FLAG_SYS_GAME_CLEAR, RustboroCity_DevonCorp_4F_EventScript_DrParker_22
-# 240 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 242 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	msgbox RustboroCity_DevonCorp_4F_Text_DrParkerReturnWithDna
 RustboroCity_DevonCorp_4F_EventScript_DrParker_21:
-# 242 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	delay 8
-# 243 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-FirstMeet_DrParker:
 # 244 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	msgbox RustboroCity_DevonCorp_4F_EventScript_DrParker_Text_1
-# 245 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	delay 8
+# 245 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+FirstMeet_DrParker:
 # 246 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	msgbox RustboroCity_DevonCorp_4F_EventScript_DrParker_Text_1
+# 247 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	delay 8
+# 248 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectRegion
 	return
 
@@ -251,1842 +253,1846 @@ RustboroCity_DevonCorp_4F_EventScript_DrParker_5:
 	goto RustboroCity_DevonCorp_4F_EventScript_DrParker_4
 
 RustboroCity_DevonCorp_4F_EventScript_DrParker_9:
-# 220 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	msgbox RustboroCity_DevonCorp_4F_Text_DrParkerOldFriend
-# 221 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	setflag FLAG_DR_PARKER_TALKED_AFTER_150
 # 222 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	msgbox RustboroCity_DevonCorp_4F_Text_DrParkerOldFriend
+# 223 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	setflag FLAG_DR_PARKER_TALKED_AFTER_150
+# 224 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	releaseall
 	end
 
 RustboroCity_DevonCorp_4F_EventScript_DrParker_10:
-# 219 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 221 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_DR_PARKER_TALKED_AFTER_150, RustboroCity_DevonCorp_4F_EventScript_DrParker_9
 	goto RustboroCity_DevonCorp_4F_EventScript_DrParker_8
 
 RustboroCity_DevonCorp_4F_EventScript_DrParker_14:
-# 227 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 229 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	msgbox RustboroCity_DevonCorp_4F_Text_DrParkerPostgameDnaOrigin
-# 228 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 230 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_CHAMPION_DNA_REVEAL
 	goto RustboroCity_DevonCorp_4F_EventScript_DrParker_13
 
 RustboroCity_DevonCorp_4F_EventScript_DrParker_15:
-# 226 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 228 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_CHAMPION_DNA_REVEAL, RustboroCity_DevonCorp_4F_EventScript_DrParker_14
 	goto RustboroCity_DevonCorp_4F_EventScript_DrParker_13
 
 RustboroCity_DevonCorp_4F_EventScript_DrParker_19:
-# 234 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 236 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_DrParkerEnd
 	goto RustboroCity_DevonCorp_4F_EventScript_DrParker_18
 
 RustboroCity_DevonCorp_4F_EventScript_DrParker_22:
-# 238 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 240 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	msgbox RustboroCity_DevonCorp_4F_Text_DrParkerReturnWithDnaPostgame
 	goto RustboroCity_DevonCorp_4F_EventScript_DrParker_21
 
 
 RustboroCity_DevonCorp_4F_EventScript_SelectRegion::
-# 250 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 252 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	message RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_0
-# 251 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 253 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_1, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_2, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_3, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_4, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_5, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_6, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_7, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_8
-# 262 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 264 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	closemessage
-# 263 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 265 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_REGION_CHOICES - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectRegion_2
 RustboroCity_DevonCorp_4F_EventScript_SelectRegion_1:
-# 268 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	message RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_9
-# 269 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	switch VAR_RESULT
 # 270 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	case REGION_CHOICE_KANTO, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_5
+	message RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_9
+# 271 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	switch VAR_RESULT
 # 272 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	case REGION_CHOICE_JOHTO, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_6
+	case REGION_CHOICE_KANTO, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_5
 # 274 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	case REGION_CHOICE_HOENN, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_7
+	case REGION_CHOICE_JOHTO, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_6
 # 276 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	case REGION_CHOICE_SINNOH, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_8
+	case REGION_CHOICE_HOENN, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_7
 # 278 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	case REGION_CHOICE_UNOVA, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_9
+	case REGION_CHOICE_SINNOH, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_8
 # 280 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	case REGION_CHOICE_KALOS, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_10
+	case REGION_CHOICE_UNOVA, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_9
 # 282 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	case REGION_CHOICE_KALOS, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_10
+# 284 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case REGION_CHOICE_ALOLA, RustboroCity_DevonCorp_4F_EventScript_SelectRegion_11
-# 289 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 291 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectRegion
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_SelectRegion_2:
-# 265 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 267 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_DrParkerEnd
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectRegion_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectRegion_5:
-# 271 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 273 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectKanto
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_SelectRegion_6:
-# 273 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 275 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectJohto
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_SelectRegion_7:
-# 275 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 277 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectHoenn
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_SelectRegion_8:
-# 277 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 279 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_SelectRegion_9:
-# 279 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 281 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectUnova
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_SelectRegion_10:
-# 281 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 283 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectKalos
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_SelectRegion_11:
-# 283 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 285 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectAlola
 	return
 
 
 RustboroCity_DevonCorp_4F_EventScript_SelectKanto::
-# 294 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 296 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	multichoice 0, 0, MULTI_MINI_LEGEND_KANTO, FALSE
-# 295 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
 # 297 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 299 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	switch VAR_RESULT
-# 298 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 300 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case KANTO_CHOICE_MEWTWO, RustboroCity_DevonCorp_4F_EventScript_SelectKanto_3
-# 308 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 310 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case KANTO_CHOICE_BIRDS, RustboroCity_DevonCorp_4F_EventScript_SelectKanto_4
-# 319 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 321 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectRegion
 RustboroCity_DevonCorp_4F_EventScript_SelectKanto_1:
-# 322 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 324 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	copyvar VAR_TEMP_1, VAR_RESULT
-# 323 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 325 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_OfferShiny
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_SelectKanto_3:
-# 299 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	goto_if_set FLAG_OBTAINED_MEWTWO_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
-# 300 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoice 0, 0, MULTI_MINI_LEGEND_MEWTWO, FALSE
 # 301 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
+	goto_if_set FLAG_OBTAINED_MEWTWO_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
+# 302 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoice 0, 0, MULTI_MINI_LEGEND_MEWTWO, FALSE
 # 303 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 305 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_CHOICES_MEWTWO - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectKanto_7
 RustboroCity_DevonCorp_4F_EventScript_SelectKanto_6:
-# 306 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 308 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	addvar VAR_RESULT, OFFSET_MEWTWO
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectKanto_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectKanto_4:
-# 309 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	goto_if_set FLAG_OBTAINED_BIRD_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
-# 310 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoice 0, 0, MULTI_MINI_LEGEND_BIRDS, FALSE
 # 311 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
+	goto_if_set FLAG_OBTAINED_BIRD_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
+# 312 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoice 0, 0, MULTI_MINI_LEGEND_BIRDS, FALSE
 # 313 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 315 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_CHOICES_BIRDS - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectKanto_10
 RustboroCity_DevonCorp_4F_EventScript_SelectKanto_9:
-# 316 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 318 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	addvar VAR_RESULT, OFFSET_BIRDS
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectKanto_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectKanto_7:
-# 304 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 306 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectKanto
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectKanto_6
 
 RustboroCity_DevonCorp_4F_EventScript_SelectKanto_10:
-# 314 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 316 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectKanto
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectKanto_9
 
 
 RustboroCity_DevonCorp_4F_EventScript_SelectJohto::
-# 327 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 329 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	multichoice 0, 0, MULTI_MINI_LEGEND_JOHTO, FALSE
-# 328 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
 # 330 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 332 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	switch VAR_RESULT
-# 331 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 333 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case JOHTO_CHOICE_BEASTS, RustboroCity_DevonCorp_4F_EventScript_SelectJohto_3
-# 341 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 343 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case JOHTO_CHOICE_TOWER, RustboroCity_DevonCorp_4F_EventScript_SelectJohto_4
-# 352 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 354 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectRegion
 RustboroCity_DevonCorp_4F_EventScript_SelectJohto_1:
-# 355 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 357 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	copyvar VAR_TEMP_1, VAR_RESULT
-# 356 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 358 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_OfferShiny
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_SelectJohto_3:
-# 332 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	goto_if_set FLAG_OBTAINED_BEASTS_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
-# 333 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoice 0, 0, MULTI_MINI_LEGEND_BEASTS, FALSE
 # 334 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
+	goto_if_set FLAG_OBTAINED_BEASTS_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
+# 335 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoice 0, 0, MULTI_MINI_LEGEND_BEASTS, FALSE
 # 336 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 338 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_CHOICES_BEASTS - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectJohto_7
 RustboroCity_DevonCorp_4F_EventScript_SelectJohto_6:
-# 339 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 341 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	addvar VAR_RESULT, OFFSET_BEASTS
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectJohto_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectJohto_4:
-# 342 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	goto_if_set FLAG_OBTAINED_TOWER_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
-# 343 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoice 0, 0, MULTI_MINI_LEGEND_TOWER, FALSE
 # 344 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
+	goto_if_set FLAG_OBTAINED_TOWER_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
+# 345 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoice 0, 0, MULTI_MINI_LEGEND_TOWER, FALSE
 # 346 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 348 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_CHOICES_TOWER - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectJohto_10
 RustboroCity_DevonCorp_4F_EventScript_SelectJohto_9:
-# 349 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 351 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	addvar VAR_RESULT, OFFSET_TOWER
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectJohto_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectJohto_7:
-# 337 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 339 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectJohto
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectJohto_6
 
 RustboroCity_DevonCorp_4F_EventScript_SelectJohto_10:
-# 347 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 349 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectJohto
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectJohto_9
 
 
 RustboroCity_DevonCorp_4F_EventScript_SelectHoenn::
-# 360 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 362 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	multichoice 0, 0, MULTI_MINI_LEGEND_HOENN, FALSE
-# 361 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
 # 363 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 365 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	switch VAR_RESULT
-# 364 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 366 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case HOENN_CHOICE_REGIS, RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_3
-# 374 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 376 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case HOENN_CHOICE_EON, RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_4
-# 384 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 386 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case HOENN_CHOICE_WEATHER, RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_5
-# 395 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 397 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectRegion
 RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_1:
-# 398 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 400 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	copyvar VAR_TEMP_1, VAR_RESULT
-# 399 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 401 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_OfferShiny
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_3:
-# 365 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	goto_if_set FLAG_OBTAINED_REGI_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
-# 366 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoice 0, 0, MULTI_MINI_LEGEND_REGI, FALSE
 # 367 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
+	goto_if_set FLAG_OBTAINED_REGI_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
+# 368 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoice 0, 0, MULTI_MINI_LEGEND_REGI, FALSE
 # 369 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 371 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_CHOICES_REGIS - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_8
 RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_7:
-# 372 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 374 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	addvar VAR_RESULT, OFFSET_REGIS
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_4:
-# 375 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	goto_if_set FLAG_OBTAINED_EON_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
-# 376 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoice 0, 0, MULTI_MINI_LEGEND_EON, FALSE
 # 377 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
+	goto_if_set FLAG_OBTAINED_EON_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
+# 378 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoice 0, 0, MULTI_MINI_LEGEND_EON, FALSE
 # 379 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 381 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_CHOICES_EON - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_11
 RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_10:
-# 382 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 384 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	addvar VAR_RESULT, OFFSET_EON
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_5:
-# 385 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	goto_if_set FLAG_OBTAINED_WEATHER_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
-# 386 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoice 0, 0, MULTI_MINI_LEGEND_WEATHER, FALSE
 # 387 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
+	goto_if_set FLAG_OBTAINED_WEATHER_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
+# 388 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoice 0, 0, MULTI_MINI_LEGEND_WEATHER, FALSE
 # 389 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 391 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_CHOICES_WEATHER - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_14
 RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_13:
-# 392 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 394 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	addvar VAR_RESULT, OFFSET_WEATHER
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_8:
-# 370 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 372 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectHoenn
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_7
 
 RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_11:
-# 380 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 382 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectHoenn
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_10
 
 RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_14:
-# 390 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 392 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectHoenn
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectHoenn_13
 
 
 RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh::
-# 403 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 405 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	multichoice 0, 0, MULTI_MINI_LEGEND_SINNOH, FALSE
-# 404 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
 # 406 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 408 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	switch VAR_RESULT
-# 407 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 409 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case SINNOH_CHOICE_LAKE, RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_3
-# 417 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 419 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case SINNOH_CHOICE_MYTH, RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_4
-# 427 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 429 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case SINNOH_CHOICE_GIRATINA, RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_5
-# 437 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 439 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case SINNOH_CHOICE_RELIC, RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_6
-# 448 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 450 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectRegion
 RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_1:
-# 451 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 453 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	copyvar VAR_TEMP_1, VAR_RESULT
-# 452 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 454 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_OfferShiny
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_3:
-# 408 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	goto_if_set FLAG_OBTAINED_LAKE_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
-# 409 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoice 0, 0, MULTI_MINI_LEGEND_LAKE, FALSE
 # 410 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
+	goto_if_set FLAG_OBTAINED_LAKE_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
+# 411 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoice 0, 0, MULTI_MINI_LEGEND_LAKE, FALSE
 # 412 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 414 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_CHOICES_LAKE - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_9
 RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_8:
-# 415 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 417 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	addvar VAR_RESULT, OFFSET_LAKE
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_4:
-# 418 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	goto_if_set FLAG_OBTAINED_MYTH_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
-# 419 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoice 0, 0, MULTI_MINI_LEGEND_MYTH, FALSE
 # 420 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
+	goto_if_set FLAG_OBTAINED_MYTH_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
+# 421 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoice 0, 0, MULTI_MINI_LEGEND_MYTH, FALSE
 # 422 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 424 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_CHOICES_MYTH - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_12
 RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_11:
-# 425 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 427 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	addvar VAR_RESULT, OFFSET_MYTH
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_5:
-# 428 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	goto_if_set FLAG_OBTAINED_GIRATINA_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
-# 429 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoice 0, 0, MULTI_MINI_LEGEND_GIRATINA, FALSE
 # 430 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
+	goto_if_set FLAG_OBTAINED_GIRATINA_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
+# 431 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoice 0, 0, MULTI_MINI_LEGEND_GIRATINA, FALSE
 # 432 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 434 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_CHOICES_GIRATINA - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_15
 RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_14:
-# 435 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 437 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	addvar VAR_RESULT, OFFSET_GIRATINA
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_6:
-# 438 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	goto_if_set FLAG_OBTAINED_RELIC_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
-# 439 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoice 0, 0, MULTI_MINI_LEGEND_RELIC, FALSE
 # 440 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
+	goto_if_set FLAG_OBTAINED_RELIC_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
+# 441 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoice 0, 0, MULTI_MINI_LEGEND_RELIC, FALSE
 # 442 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 444 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_CHOICES_RELIC - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_18
 RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_17:
-# 445 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 447 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	addvar VAR_RESULT, OFFSET_RELIC
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_9:
-# 413 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 415 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_8
 
 RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_12:
-# 423 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 425 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_11
 
 RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_15:
-# 433 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 435 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_14
 
 RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_18:
-# 443 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 445 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectSinnoh_17
 
 
 RustboroCity_DevonCorp_4F_EventScript_SelectUnova::
-# 456 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 458 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	multichoice 0, 0, MULTI_MINI_LEGEND_UNOVA, FALSE
-# 457 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
 # 459 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 461 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	switch VAR_RESULT
-# 460 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 462 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case UNOVA_CHOICE_SWORDS, RustboroCity_DevonCorp_4F_EventScript_SelectUnova_3
-# 470 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 472 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case UNOVA_CHOICE_FORCES, RustboroCity_DevonCorp_4F_EventScript_SelectUnova_4
-# 480 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 482 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case UNOVA_CHOICE_TAO, RustboroCity_DevonCorp_4F_EventScript_SelectUnova_5
-# 490 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 492 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case UNOVA_CHOICE_KYUREM, RustboroCity_DevonCorp_4F_EventScript_SelectUnova_6
-# 501 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 503 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectRegion
 RustboroCity_DevonCorp_4F_EventScript_SelectUnova_1:
-# 504 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 506 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	copyvar VAR_TEMP_1, VAR_RESULT
-# 505 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 507 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_OfferShiny
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_SelectUnova_3:
-# 461 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	goto_if_set FLAG_OBTAINED_SWORDS_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
-# 462 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoice 0, 0, MULTI_MINI_LEGEND_SWORDS, FALSE
 # 463 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
+	goto_if_set FLAG_OBTAINED_SWORDS_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
+# 464 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoice 0, 0, MULTI_MINI_LEGEND_SWORDS, FALSE
 # 465 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 467 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_CHOICES_SWORDS - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectUnova_9
 RustboroCity_DevonCorp_4F_EventScript_SelectUnova_8:
-# 468 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 470 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	addvar VAR_RESULT, OFFSET_SWORDS
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectUnova_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectUnova_4:
-# 471 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	goto_if_set FLAG_OBTAINED_FORCES_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
-# 472 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoice 0, 0, MULTI_MINI_LEGEND_FORCES, FALSE
 # 473 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
+	goto_if_set FLAG_OBTAINED_FORCES_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
+# 474 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoice 0, 0, MULTI_MINI_LEGEND_FORCES, FALSE
 # 475 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 477 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_CHOICES_FORCES - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectUnova_12
 RustboroCity_DevonCorp_4F_EventScript_SelectUnova_11:
-# 478 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 480 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	addvar VAR_RESULT, OFFSET_FORCES
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectUnova_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectUnova_5:
-# 481 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	goto_if_set FLAG_OBTAINED_TAO_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
-# 482 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoice 0, 0, MULTI_MINI_LEGEND_TAO, FALSE
 # 483 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
+	goto_if_set FLAG_OBTAINED_TAO_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
+# 484 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoice 0, 0, MULTI_MINI_LEGEND_TAO, FALSE
 # 485 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 487 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_CHOICES_TAO - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectUnova_15
 RustboroCity_DevonCorp_4F_EventScript_SelectUnova_14:
-# 488 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 490 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	addvar VAR_RESULT, OFFSET_TAO
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectUnova_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectUnova_6:
-# 491 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	goto_if_set FLAG_OBTAINED_KYUREM_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
-# 492 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoice 0, 0, MULTI_MINI_LEGEND_KYUREM, FALSE
 # 493 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
+	goto_if_set FLAG_OBTAINED_KYUREM_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
+# 494 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoice 0, 0, MULTI_MINI_LEGEND_KYUREM, FALSE
 # 495 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 497 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_CHOICES_KYUREM - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectUnova_18
 RustboroCity_DevonCorp_4F_EventScript_SelectUnova_17:
-# 498 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 500 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	addvar VAR_RESULT, OFFSET_KYUREM
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectUnova_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectUnova_9:
-# 466 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 468 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectUnova
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectUnova_8
 
 RustboroCity_DevonCorp_4F_EventScript_SelectUnova_12:
-# 476 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 478 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectUnova
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectUnova_11
 
 RustboroCity_DevonCorp_4F_EventScript_SelectUnova_15:
-# 486 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 488 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectUnova
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectUnova_14
 
 RustboroCity_DevonCorp_4F_EventScript_SelectUnova_18:
-# 496 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 498 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectUnova
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectUnova_17
 
 
 RustboroCity_DevonCorp_4F_EventScript_SelectKalos::
-# 509 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 511 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	multichoice 0, 0, MULTI_MINI_LEGEND_KALOS, FALSE
-# 510 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
 # 512 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 514 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	switch VAR_RESULT
-# 513 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 515 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case KALOS_CHOICE_AURA, RustboroCity_DevonCorp_4F_EventScript_SelectKalos_3
-# 524 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 526 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectRegion
 RustboroCity_DevonCorp_4F_EventScript_SelectKalos_1:
-# 527 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 529 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	copyvar VAR_TEMP_1, VAR_RESULT
-# 528 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 530 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_OfferShiny
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_SelectKalos_3:
-# 514 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	goto_if_set FLAG_OBTAINED_AURA_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
-# 515 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoice 0, 0, MULTI_MINI_LEGEND_AURA, FALSE
 # 516 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
+	goto_if_set FLAG_OBTAINED_AURA_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
+# 517 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoice 0, 0, MULTI_MINI_LEGEND_AURA, FALSE
 # 518 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 520 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_CHOICES_AURA - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectKalos_6
 RustboroCity_DevonCorp_4F_EventScript_SelectKalos_5:
-# 521 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 523 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	addvar VAR_RESULT, OFFSET_AURA
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectKalos_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectKalos_6:
-# 519 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 521 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectKalos
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectKalos_5
 
 
 RustboroCity_DevonCorp_4F_EventScript_SelectAlola::
-# 532 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 534 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	multichoice 0, 0, MULTI_MINI_LEGEND_ALOLA, FALSE
-# 533 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
 # 535 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 537 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	switch VAR_RESULT
-# 536 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 538 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case ALOLA_CHOICE_TAPUS, RustboroCity_DevonCorp_4F_EventScript_SelectAlola_3
-# 546 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 548 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case ALOLA_CHOICE_TYPENULL, RustboroCity_DevonCorp_4F_EventScript_SelectAlola_4
-# 556 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 558 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case ALOLA_CHOICE_COSMOG, RustboroCity_DevonCorp_4F_EventScript_SelectAlola_5
-# 566 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 568 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case ALOLA_CHOICE_NECROZMA, RustboroCity_DevonCorp_4F_EventScript_SelectAlola_6
-# 577 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 579 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectRegion
 RustboroCity_DevonCorp_4F_EventScript_SelectAlola_1:
-# 580 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 582 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	copyvar VAR_TEMP_1, VAR_RESULT
-# 581 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 583 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_OfferShiny
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_SelectAlola_3:
-# 537 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	goto_if_set FLAG_OBTAINED_TAPUS_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
-# 538 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoice 0, 0, MULTI_MINI_LEGEND_TAPUS, FALSE
 # 539 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
+	goto_if_set FLAG_OBTAINED_TAPUS_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
+# 540 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoice 0, 0, MULTI_MINI_LEGEND_TAPUS, FALSE
 # 541 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 543 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_CHOICES_TAPUS - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectAlola_9
 RustboroCity_DevonCorp_4F_EventScript_SelectAlola_8:
-# 544 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 546 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	addvar VAR_RESULT, OFFSET_TAPUS
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectAlola_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectAlola_4:
-# 547 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	goto_if_set FLAG_OBTAINED_TYPENULL_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
-# 548 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoice 0, 0, MULTI_MINI_LEGEND_TYPENULL, FALSE
 # 549 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
+	goto_if_set FLAG_OBTAINED_TYPENULL_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
+# 550 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoice 0, 0, MULTI_MINI_LEGEND_TYPENULL, FALSE
 # 551 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 553 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_CHOICES_TYPENULL - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectAlola_12
 RustboroCity_DevonCorp_4F_EventScript_SelectAlola_11:
-# 554 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 556 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	addvar VAR_RESULT, OFFSET_TYPENULL
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectAlola_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectAlola_5:
-# 557 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	goto_if_set FLAG_OBTAINED_COSMOG_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
-# 558 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoice 0, 0, MULTI_MINI_LEGEND_COSMOG, FALSE
 # 559 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
+	goto_if_set FLAG_OBTAINED_COSMOG_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
+# 560 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoice 0, 0, MULTI_MINI_LEGEND_COSMOG, FALSE
 # 561 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 563 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_CHOICES_COSMOG - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectAlola_15
 RustboroCity_DevonCorp_4F_EventScript_SelectAlola_14:
-# 564 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 566 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	addvar VAR_RESULT, OFFSET_COSMOG
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectAlola_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectAlola_6:
-# 567 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	goto_if_set FLAG_OBTAINED_NECROZMA_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
-# 568 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoice 0, 0, MULTI_MINI_LEGEND_NECROZMA, FALSE
 # 569 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
+	goto_if_set FLAG_OBTAINED_NECROZMA_LINE, RustboroCity_DevonCorp_4F_EventScript_HasMon
+# 570 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoice 0, 0, MULTI_MINI_LEGEND_NECROZMA, FALSE
 # 571 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	closemessage
+# 573 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, NUM_CHOICES_NECROZMA - 1
 	goto_if_gt RustboroCity_DevonCorp_4F_EventScript_SelectAlola_18
 RustboroCity_DevonCorp_4F_EventScript_SelectAlola_17:
-# 574 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 576 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	addvar VAR_RESULT, OFFSET_NECROZMA
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectAlola_1
 
 RustboroCity_DevonCorp_4F_EventScript_SelectAlola_9:
-# 542 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 544 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectAlola
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectAlola_8
 
 RustboroCity_DevonCorp_4F_EventScript_SelectAlola_12:
-# 552 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 554 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectAlola
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectAlola_11
 
 RustboroCity_DevonCorp_4F_EventScript_SelectAlola_15:
-# 562 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 564 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectAlola
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectAlola_14
 
 RustboroCity_DevonCorp_4F_EventScript_SelectAlola_18:
-# 572 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 574 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectAlola
 	goto RustboroCity_DevonCorp_4F_EventScript_SelectAlola_17
 
 
 RustboroCity_DevonCorp_4F_EventScript_OfferShiny::
-# 585 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	setvar VAR_TEMP_2, 0
-# 586 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	msgbox RustboroCity_DevonCorp_4F_EventScript_OfferShiny_Text_0
 # 587 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	delay 12
+	setvar VAR_TEMP_2, 0
 # 588 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	showmoneybox 0, 0
+	msgbox RustboroCity_DevonCorp_4F_EventScript_OfferShiny_Text_0
 # 589 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	msgbox RustboroCity_DevonCorp_4F_Text_ShinyOffer
+	delay 12
 # 590 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	delay 8
+	showmoneybox 0, 0
 # 591 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
+	msgbox RustboroCity_DevonCorp_4F_Text_ShinyOffer
+# 592 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	delay 8
 # 593 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
+# 595 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq RustboroCity_DevonCorp_4F_EventScript_OfferShiny_2
-# 614 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 613 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	hidemoneybox
-# 615 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 614 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	msgbox RustboroCity_DevonCorp_4F_EventScript_OfferShiny_Text_2
 RustboroCity_DevonCorp_4F_EventScript_OfferShiny_1:
-# 619 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	setvar VAR_0x8004, ITEM_UNSTABLE_DNA
-# 620 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	call Common_EventScript_PlayerHandedOverTheItem
-# 622 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 618 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_OfferShiny_2:
-# 595 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	checkmoney 50000
 # 597 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	checkmoney 50000
+# 599 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq RustboroCity_DevonCorp_4F_EventScript_OfferShiny_5
-# 606 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 605 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	hidemoneybox
-# 607 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 606 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	msgbox RustboroCity_DevonCorp_4F_Text_ShinyNoMoney
-# 608 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 607 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_RESULT, 0
-# 609 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 608 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	releaseall
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_OfferShiny_5:
-# 598 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	removemoney 50000
-# 599 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	playse SE_SHOP
-# 600 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	waitse
 # 601 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	delay 8
-# 602 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	hidemoneybox
-# 603 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 602 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_2, 1
-# 604 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 603 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	msgbox RustboroCity_DevonCorp_4F_EventScript_OfferShiny_Text_1
 	goto RustboroCity_DevonCorp_4F_EventScript_OfferShiny_1
 
 
 RustboroCity_DevonCorp_4F_EventScript_DrParkerEnd::
-# 626 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 622 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	msgbox RustboroCity_DevonCorp_4F_EventScript_DrParkerEnd_Text_0
-# 627 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 623 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_RESULT, 0
-# 628 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 624 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	releaseall
 	return
 
 
 RustboroCity_DevonCorp_4F_EventScript_HasMon::
-# 632 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 628 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	msgbox RustboroCity_DevonCorp_4F_Text_HasMonLine
-# 633 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 629 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_RESULT, 0
-# 634 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 630 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	releaseall
 	return
 
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary::
-# 638 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 634 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	switch VAR_TEMP_1
-# 644 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 640 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 0, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_3
-# 652 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 648 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 1, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_4
-# 660 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 656 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 2, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_5
-# 668 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 664 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 3, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_6
-# 676 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 672 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 4, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_7
-# 684 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 680 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 5, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_8
-# 692 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 688 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 6, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_9
-# 700 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 696 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 7, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_10
-# 708 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 704 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 8, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_11
-# 716 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 712 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 9, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_12
-# 724 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 720 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 10, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_13
-# 732 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 728 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 11, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_14
-# 740 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 736 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 12, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_15
-# 748 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 744 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 13, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_16
-# 756 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 752 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 14, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_17
-# 764 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 760 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 15, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_18
-# 772 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 768 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 16, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_19
-# 780 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 776 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 17, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_20
-# 788 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 784 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 18, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_21
-# 796 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 792 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 19, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_22
-# 804 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 800 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 20, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_23
-# 812 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 808 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 21, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_24
-# 820 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 816 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 22, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_25
-# 828 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 824 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 23, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_26
-# 836 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 832 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 24, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_27
-# 844 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 840 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 25, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_28
-# 852 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 848 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 26, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_29
-# 860 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 856 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 27, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_30
-# 868 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 864 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 28, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_31
-# 876 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 872 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 29, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_32
-# 884 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 880 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 30, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_33
-# 892 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 888 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 31, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_34
-# 900 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 896 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 32, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_35
-# 908 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 904 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 33, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_36
-# 916 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 912 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 34, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_37
-# 924 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 920 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 35, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_38
-# 932 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 928 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 36, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_39
-# 940 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 936 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 37, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_40
-# 948 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 944 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 38, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_41
-# 956 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 952 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 39, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_42
-# 964 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 960 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 40, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_43
-# 972 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 968 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 41, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_44
-# 980 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 976 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 42, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_45
-# 988 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 984 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 43, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_46
-# 996 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 992 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	case 44, RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_47
-# 1006 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1002 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto RustboroCity_DevonCorp_4F_EventScript_DrParkerEnd
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1:
-# 1010 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1006 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_ne RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_50
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_49:
-# 1035 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1041 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_GIVEN_TO_PARTY
 	goto_if_eq RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_188
-# 1042 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1048 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_GIVEN_TO_PC
 	goto_if_eq RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_189
-# 1050 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1056 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto Common_EventScript_NoMoreRoomForPokemon
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_187:
-# 1053 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1059 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	call RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview
-# 1055 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1061 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	msgbox RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_Text_2
-# 1056 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1062 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	delay 8
-# 1057 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1063 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_RESULT, 0
-# 1058 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1064 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	releaseall
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_3:
-# 645 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 641 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_MEWTWO_V
-# 646 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 642 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_MEWTWO_V
-# 647 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 643 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_MEWTWO_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 648 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 644 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_53
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_52:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_4:
-# 653 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 649 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_ARTICUNO_V
-# 654 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 650 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_ARTICUNO_V
-# 655 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 651 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_ARTICUNO_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 656 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 652 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_56
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_55:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_5:
-# 661 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 657 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_ZAPDOS_V
-# 662 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 658 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_ZAPDOS_V
-# 663 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 659 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_ZAPDOS_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 664 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 660 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_59
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_58:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_6:
-# 669 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 665 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_MOLTRES_V
-# 670 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 666 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_MOLTRES_V
-# 671 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 667 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_MOLTRES_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 672 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 668 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_62
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_61:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_7:
-# 677 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 673 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_RAIKOU_V
-# 678 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 674 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_RAIKOU_V
-# 679 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 675 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_RAIKOU_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 680 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 676 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_65
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_64:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_8:
-# 685 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 681 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_ENTEI_V
-# 686 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 682 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_ENTEI_V
-# 687 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 683 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_ENTEI_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 688 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 684 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_68
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_67:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_9:
-# 693 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 689 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_SUICUNE_V
-# 694 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 690 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_SUICUNE_V
-# 695 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 691 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_SUICUNE_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 696 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 692 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_71
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_70:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_10:
-# 701 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 697 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_LUGIA_V
-# 702 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 698 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_LUGIA_V
-# 703 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 699 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_LUGIA_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 704 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 700 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_74
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_73:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_11:
-# 709 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 705 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_HO_OH_V
-# 710 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 706 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_HO_OH_V
-# 711 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 707 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_HO_OH_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 712 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 708 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_77
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_76:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_12:
-# 717 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 713 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_REGIROCK_V
-# 718 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 714 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_REGIROCK_V
-# 719 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 715 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_REGIROCK_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 720 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 716 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_80
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_79:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_13:
-# 725 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 721 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_REGICE_V
-# 726 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 722 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_REGICE_V
-# 727 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 723 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_REGICE_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 728 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 724 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_83
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_82:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_14:
-# 733 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 729 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_REGISTEEL_V
-# 734 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 730 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_REGISTEEL_V
-# 735 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 731 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_REGISTEEL_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 736 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 732 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_86
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_85:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_15:
-# 741 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 737 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_LATIAS_V
-# 742 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 738 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_LATIAS_V
-# 743 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 739 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_LATIAS_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 744 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 740 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_89
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_88:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_16:
-# 749 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 745 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_LATIOS_V
-# 750 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 746 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_LATIOS_V
-# 751 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 747 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_LATIOS_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 752 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 748 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_92
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_91:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_17:
-# 757 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 753 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_KYOGRE_V
-# 758 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 754 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_KYOGRE_V
-# 759 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 755 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_KYOGRE_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 760 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 756 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_95
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_94:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_18:
-# 765 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 761 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_GROUDON_V
-# 766 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 762 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_GROUDON_V
-# 767 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 763 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_GROUDON_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 768 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 764 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_98
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_97:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_19:
-# 773 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 769 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_RAYQUAZA_V
-# 774 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 770 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_RAYQUAZA_V
-# 775 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 771 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_RAYQUAZA_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 776 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 772 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_101
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_100:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_20:
-# 781 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 777 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_UXIE_V
-# 782 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 778 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_UXIE_V
-# 783 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 779 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_UXIE_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 784 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 780 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_104
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_103:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_21:
-# 789 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 785 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_MESPRIT_V
-# 790 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 786 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_MESPRIT_V
-# 791 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 787 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_MESPRIT_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 792 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 788 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_107
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_106:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_22:
-# 797 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 793 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_AZELF_V
-# 798 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 794 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_AZELF_V
-# 799 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 795 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_AZELF_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 800 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 796 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_110
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_109:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_23:
-# 805 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 801 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_DIALGA_V
-# 806 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 802 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_DIALGA_V
-# 807 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 803 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_DIALGA_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 808 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 804 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_113
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_112:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_24:
-# 813 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 809 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_PALKIA_V
-# 814 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 810 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_PALKIA_V
-# 815 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 811 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_PALKIA_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 816 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 812 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_116
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_115:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_25:
-# 821 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 817 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_GIRATINA_V_ALTERED
-# 822 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 818 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_GIRATINA_V_ALTERED
-# 823 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 819 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_GIRATINA_V_ALTERED, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 824 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 820 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_119
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_118:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_26:
-# 829 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 825 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_HEATRAN_V
-# 830 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 826 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_HEATRAN_V
-# 831 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 827 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_HEATRAN_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 832 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 828 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_122
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_121:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_27:
-# 837 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 833 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_REGIGIGAS_V
-# 838 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 834 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_REGIGIGAS_V
-# 839 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 835 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_REGIGIGAS_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 840 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 836 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_125
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_124:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_28:
-# 845 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 841 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_CRESSELIA_V
-# 846 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 842 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_CRESSELIA_V
-# 847 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 843 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_CRESSELIA_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 848 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 844 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_128
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_127:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_29:
-# 853 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 849 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_COBALION_V
-# 854 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 850 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_COBALION_V
-# 855 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 851 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_COBALION_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 856 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 852 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_131
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_130:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_30:
-# 861 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 857 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_TERRAKION_V
-# 862 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 858 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_TERRAKION_V
-# 863 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 859 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_TERRAKION_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 864 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 860 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_134
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_133:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_31:
-# 869 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 865 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_VIRIZION_V
-# 870 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 866 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_VIRIZION_V
-# 871 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 867 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_VIRIZION_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 872 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 868 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_137
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_136:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_32:
-# 877 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 873 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_TORNADUS_V_INCARNATE
-# 878 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 874 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_TORNADUS_V_INCARNATE
-# 879 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 875 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_TORNADUS_V_INCARNATE, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 880 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 876 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_140
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_139:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_33:
-# 885 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 881 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_THUNDURUS_V_INCARNATE
-# 886 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 882 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_THUNDURUS_V_INCARNATE
-# 887 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 883 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_THUNDURUS_V_INCARNATE, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 888 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 884 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_143
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_142:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_34:
-# 893 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 889 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_LANDORUS_V_INCARNATE
-# 894 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 890 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_LANDORUS_V_INCARNATE
-# 895 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 891 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_LANDORUS_V_INCARNATE, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 896 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 892 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_146
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_145:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_35:
-# 901 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 897 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_RESHIRAM_V
-# 902 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 898 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_RESHIRAM_V
-# 903 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 899 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_RESHIRAM_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 904 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 900 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_149
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_148:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_36:
-# 909 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 905 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_ZEKROM_V
-# 910 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 906 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_ZEKROM_V
-# 911 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 907 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_ZEKROM_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 912 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 908 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_152
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_151:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_37:
-# 917 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 913 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_KYUREM_V
-# 918 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 914 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_KYUREM_V
-# 919 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 915 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_KYUREM_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 920 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 916 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_155
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_154:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_38:
-# 925 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 921 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_XERNEAS_V_NEUTRAL
-# 926 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 922 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_XERNEAS_V_NEUTRAL
-# 927 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 923 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_XERNEAS_V_NEUTRAL, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 928 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 924 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_158
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_157:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_39:
-# 933 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 929 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_YVELTAL_V
-# 934 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 930 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_YVELTAL_V
-# 935 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 931 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_YVELTAL_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 936 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 932 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_161
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_160:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_40:
-# 941 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 937 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_ZYGARDE_V
-# 942 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 938 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_ZYGARDE_V
-# 943 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 939 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_ZYGARDE_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 944 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 940 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_164
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_163:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_41:
-# 949 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 945 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_TAPU_KOKO_V
-# 950 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 946 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_TAPU_KOKO_V
-# 951 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 947 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_TAPU_KOKO_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 952 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 948 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_167
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_166:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_42:
-# 957 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 953 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_TAPU_LELE_V
-# 958 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 954 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_TAPU_LELE_V
-# 959 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 955 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_TAPU_LELE_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 960 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 956 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_170
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_169:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_43:
-# 965 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 961 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_TAPU_BULU_V
-# 966 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 962 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_TAPU_BULU_V
-# 967 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 963 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_TAPU_BULU_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 968 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 964 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_173
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_172:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_44:
-# 973 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 969 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_TAPU_FINI_V
-# 974 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 970 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_TAPU_FINI_V
-# 975 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 971 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_TAPU_FINI_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 976 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 972 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_176
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_175:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_45:
-# 981 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 977 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_TYPE_NULL_V
-# 982 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 978 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_TYPE_NULL_V
-# 983 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 979 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_TYPE_NULL_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 984 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 980 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_179
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_178:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_46:
-# 989 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 985 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_COSMOG_V
-# 990 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 986 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_COSMOG_V
-# 991 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 987 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_COSMOG_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 992 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 988 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_182
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_181:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_47:
-# 997 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 993 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	bufferspeciesname STR_VAR_1, SPECIES_NECROZMA_V
-# 998 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 994 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_NECROZMA_V
-# 999 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 995 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	givemon SPECIES_NECROZMA_V, 5, ITEM_NONE, ITEM_BEAST_BALL
-# 1000 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 996 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, MON_CANT_GIVE
 	goto_if_lt RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_185
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_184:
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_1
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_50:
-# 1012 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1007 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	copyvar VAR_TEMP_3, VAR_RESULT
+# 1009 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	callnative Script_RegisterProtoLegend
-# 1015 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1012 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_TEMP_2, 1
 	goto_if_eq RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_194
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_193:
 # 1020 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	playmoncry VAR_TEMP_TRANSFERRED_SPECIES, CRY_MODE_ENCOUNTER
+	setvar VAR_0x8004, ITEM_UNSTABLE_DNA
 # 1021 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	fadescreenspeed FADE_TO_BLACK, 1
+	call Common_EventScript_PlayerHandedOverTheItem
 # 1022 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	delay 12
+	bufferspeciesname STR_VAR_1, VAR_TEMP_TRANSFERRED_SPECIES
 # 1023 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	msgbox RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_Text_0
-# 1024 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	delay 8
-# 1025 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	fadescreenspeed FADE_FROM_BLACK, 1
+	copyvar VAR_RESULT, VAR_TEMP_3
 # 1026 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	waitmoncry
+	playmoncry VAR_TEMP_TRANSFERRED_SPECIES, CRY_MODE_ENCOUNTER
+# 1027 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	fadescreenspeed FADE_TO_BLACK, 1
 # 1028 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	playfanfare MUS_OBTAIN_ITEM
+	delay 12
 # 1029 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	message RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_Text_1
+	msgbox RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_Text_0
 # 1030 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	waitmessage
+	delay 8
 # 1031 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	waitfanfare
+	fadescreenspeed FADE_FROM_BLACK, 1
 # 1032 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	waitmoncry
+# 1034 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	playfanfare MUS_OBTAIN_ITEM
+# 1035 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	message RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_Text_1
+# 1036 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	waitmessage
+# 1037 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	waitfanfare
+# 1038 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	delay 8
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_49
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_53:
-# 649 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 645 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_MEWTWO_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_52
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_56:
-# 657 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 653 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_BIRD_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_55
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_59:
-# 665 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 661 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_BIRD_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_58
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_62:
-# 673 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 669 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_BIRD_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_61
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_65:
-# 681 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 677 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_BEASTS_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_64
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_68:
-# 689 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 685 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_BEASTS_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_67
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_71:
-# 697 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 693 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_BEASTS_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_70
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_74:
-# 705 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 701 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_TOWER_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_73
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_77:
-# 713 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 709 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_TOWER_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_76
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_80:
-# 721 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 717 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_REGI_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_79
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_83:
-# 729 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 725 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_REGI_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_82
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_86:
-# 737 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 733 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_REGI_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_85
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_89:
-# 745 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 741 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_EON_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_88
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_92:
-# 753 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 749 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_EON_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_91
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_95:
-# 761 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 757 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_WEATHER_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_94
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_98:
-# 769 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 765 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_WEATHER_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_97
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_101:
-# 777 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 773 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_WEATHER_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_100
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_104:
-# 785 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 781 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_LAKE_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_103
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_107:
-# 793 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 789 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_LAKE_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_106
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_110:
-# 801 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 797 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_LAKE_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_109
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_113:
-# 809 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 805 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_MYTH_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_112
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_116:
-# 817 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 813 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_MYTH_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_115
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_119:
-# 825 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 821 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_GIRATINA_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_118
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_122:
-# 833 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 829 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_RELIC_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_121
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_125:
-# 841 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 837 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_RELIC_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_124
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_128:
-# 849 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 845 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_RELIC_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_127
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_131:
-# 857 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 853 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_SWORDS_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_130
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_134:
-# 865 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 861 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_SWORDS_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_133
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_137:
-# 873 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 869 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_SWORDS_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_136
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_140:
-# 881 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 877 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_FORCES_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_139
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_143:
-# 889 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 885 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_FORCES_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_142
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_146:
-# 897 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 893 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_FORCES_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_145
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_149:
-# 905 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 901 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_TAO_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_148
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_152:
-# 913 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 909 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_TAO_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_151
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_155:
-# 921 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 917 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_KYUREM_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_154
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_158:
-# 929 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 925 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_AURA_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_157
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_161:
-# 937 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 933 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_AURA_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_160
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_164:
-# 945 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 941 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_AURA_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_163
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_167:
-# 953 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 949 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_TAPUS_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_166
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_170:
-# 961 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 957 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_TAPUS_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_169
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_173:
-# 969 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 965 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_TAPUS_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_172
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_176:
-# 977 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 973 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_TAPUS_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_175
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_179:
-# 985 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 981 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_TYPENULL_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_178
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_182:
-# 993 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 989 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_COSMOG_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_181
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_185:
-# 1001 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 997 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_OBTAINED_NECROZMA_LINE
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_184
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_188:
-# 1036 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1042 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
-# 1037 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1043 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_197
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_196:
-# 1041 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1047 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	closemessage
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_187
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_189:
-# 1043 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1049 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
-# 1044 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1050 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_200
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_199:
-# 1047 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1053 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	closemessage
-# 1048 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1054 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	call Common_EventScript_TransferredToPC
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_187
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_194:
-# 1016 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1013 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	callnative Script_SetLastGiftMonShiny
+# 1014 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	removemoney 50000
+# 1015 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	playse SE_SHOP
+# 1016 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	waitse
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_193
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_197:
-# 1038 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1044 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	call Common_EventScript_GetGiftMonPartySlot
-# 1039 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1045 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	call Common_EventScript_NameReceivedPartyMon
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_196
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_200:
-# 1045 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1051 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	call Common_EventScript_NameReceivedBoxMon
 	goto RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_199
 
 
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview::
-# 1063 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1069 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_SYS_GAME_CLEAR, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_2
-# 1067 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1073 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_set FLAG_MET_PROCTOR_DEVON_CORP, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_5
-# 1071 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1077 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_OBTAINED_MEWTWO_LINE, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_9
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_7:
-# 1074 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1080 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_OBTAINED_BEASTS_LINE, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_14
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_12:
-# 1077 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1083 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_OBTAINED_REGI_LINE, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_19
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_17:
-# 1080 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1086 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_OBTAINED_LAKE_LINE, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_26
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_24:
-# 1083 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1089 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_OBTAINED_SWORDS_LINE, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_35
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_33:
-# 1086 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1092 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_OBTAINED_AURA_LINE, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_43
-# 1089 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1095 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_OBTAINED_TYPENULL_LINE, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_47
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_45:
-# 1093 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	closemessage
-# 1094 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	GetDirectionToFace VAR_TEMP_0, LOCALID_DR_PARKER, OBJ_EVENT_ID_PLAYER
-# 1095 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	clearflag FLAG_HIDE_PROCTOR_NIMA
-# 1096 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	addobject LOCALID_DEVON_PROCTOR_NIMA
-# 1097 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	delay 16
-# 1098 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	playse SE_PIN
 # 1099 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	waitse
+	closemessage
+# 1100 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	GetDirectionToFace VAR_TEMP_0, LOCALID_DR_PARKER, OBJ_EVENT_ID_PLAYER
+# 1101 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	clearflag FLAG_HIDE_PROCTOR_NIMA
+# 1102 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	addobject LOCALID_DEVON_PROCTOR_NIMA
 # 1103 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	delay 16
+# 1104 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	playse SE_PIN
+# 1105 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	waitse
+# 1109 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_TEMP_0, DIR_EAST
 	goto_if_eq RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_55
-# 1106 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1112 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	applymovement LOCALID_DEVON_PROCTOR_NIMA, DevonCorp4F_Movement_ProctorNimaEnter
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_54:
-# 1108 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	waitmovement 0
-# 1110 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	msgbox RustboroCity_DevonCorp_4F_Text_ProctorNimaDevonCheckpoint1
-# 1111 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	playse SE_PIN
-# 1112 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	applymovement LOCALID_DEVON_PROCTOR_NIMA, Common_Movement_ExclamationMark
-# 1113 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	waitmovement 0
 # 1114 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	waitse
-# 1115 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	msgbox RustboroCity_DevonCorp_4F_Text_ProctorNimaDevonCheckpoint2
+	waitmovement 0
+# 1116 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	msgbox RustboroCity_DevonCorp_4F_Text_ProctorNimaDevonCheckpoint1
 # 1117 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	playse SE_PIN
+# 1118 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	applymovement LOCALID_DEVON_PROCTOR_NIMA, Common_Movement_ExclamationMark
+# 1119 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	waitmovement 0
+# 1120 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	waitse
+# 1121 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	msgbox RustboroCity_DevonCorp_4F_Text_ProctorNimaDevonCheckpoint2
+# 1123 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	compare VAR_TEMP_0, DIR_EAST
 	goto_if_eq RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_59
-# 1120 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1126 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	applymovement LOCALID_DEVON_PROCTOR_NIMA, DevonCorp4F_Movement_ProctorNimaExit
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_58:
-# 1122 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1128 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	waitmovement 0
-# 1124 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1130 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_MYRA_MYTHICAL_PATH_UNLOCKED
-# 1125 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1131 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_MET_PROCTOR_DEVON_CORP
-# 1126 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1132 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	setflag FLAG_HIDE_PROCTOR_NIMA
-# 1127 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1133 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	removeobject LOCALID_DEVON_PROCTOR_NIMA
-# 1129 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1135 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	releaseall
 	end
 
@@ -2100,7 +2106,7 @@ RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_8:
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_9:
-# 1071 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1077 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_OBTAINED_BIRD_LINE, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_8
 	goto RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_7
 
@@ -2108,7 +2114,7 @@ RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_13:
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_14:
-# 1074 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1080 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_OBTAINED_TOWER_LINE, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_13
 	goto RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_12
 
@@ -2116,12 +2122,12 @@ RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_18:
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_19:
-# 1077 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1083 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_OBTAINED_EON_LINE, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_21
 	goto RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_17
 
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_21:
-# 1077 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1083 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_OBTAINED_WEATHER_LINE, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_18
 	goto RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_17
 
@@ -2129,17 +2135,17 @@ RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_25:
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_26:
-# 1080 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1086 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_OBTAINED_MYTH_LINE, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_28
 	goto RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_24
 
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_28:
-# 1080 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1086 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_OBTAINED_RELIC_LINE, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_30
 	goto RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_24
 
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_30:
-# 1080 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1086 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_OBTAINED_GIRATINA_LINE, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_25
 	goto RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_24
 
@@ -2147,17 +2153,17 @@ RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_34:
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_35:
-# 1083 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1089 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_OBTAINED_FORCES_LINE, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_37
 	goto RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_33
 
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_37:
-# 1083 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1089 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_OBTAINED_TAO_LINE, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_39
 	goto RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_33
 
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_39:
-# 1083 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1089 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_OBTAINED_KYUREM_LINE, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_34
 	goto RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_33
 
@@ -2168,67 +2174,67 @@ RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_46:
 	return
 
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_47:
-# 1089 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1095 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_OBTAINED_TAPUS_LINE, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_49
 	goto RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_45
 
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_49:
-# 1089 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1095 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_OBTAINED_COSMOG_LINE, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_51
 	goto RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_45
 
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_51:
-# 1089 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1095 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	goto_if_unset FLAG_OBTAINED_NECROZMA_LINE, RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_46
 	goto RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_45
 
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_55:
-# 1104 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1110 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	applymovement LOCALID_DEVON_PROCTOR_NIMA, DevonCorp4F_Movement_ProctorNimaEnter_PlayerRight
 	goto RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_54
 
 RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_59:
-# 1118 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1124 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	applymovement LOCALID_DEVON_PROCTOR_NIMA, DevonCorp4F_Movement_ProctorNimaExit_PlayerRight
 	goto RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview_58
 
 
 RustboroCity_DevonCorp_4F_EventScript_TableProtoLegends::
-# 1134 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	lockall
-# 1135 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	msgbox RustboroCity_DevonCorp_4F_Text_TableProtoLegends, MSGBOX_SIGN
-# 1136 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	releaseall
-	return
-
-
-RustboroCity_DevonCorp_4F_EventScript_MonitorMutations::
 # 1140 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	lockall
 # 1141 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	msgbox RustboroCity_DevonCorp_4F_Text_MonitorMutations, MSGBOX_SIGN
+	msgbox RustboroCity_DevonCorp_4F_Text_TableProtoLegends, MSGBOX_SIGN
 # 1142 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	releaseall
 	return
 
 
-RustboroCity_DevonCorp_4F_EventScript_DisplayGeneticLines::
+RustboroCity_DevonCorp_4F_EventScript_MonitorMutations::
 # 1146 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	lockall
 # 1147 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	msgbox RustboroCity_DevonCorp_4F_Text_DisplayGeneticLines, MSGBOX_SIGN
+	msgbox RustboroCity_DevonCorp_4F_Text_MonitorMutations, MSGBOX_SIGN
 # 1148 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	releaseall
 	return
 
 
-RustboroCity_DevonCorp_4F_EventScript_DisplayExperiment::
+RustboroCity_DevonCorp_4F_EventScript_DisplayGeneticLines::
 # 1152 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	lockall
 # 1153 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
-	msgbox RustboroCity_DevonCorp_4F_Text_DisplayExperiment, MSGBOX_SIGN
+	msgbox RustboroCity_DevonCorp_4F_Text_DisplayGeneticLines, MSGBOX_SIGN
 # 1154 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	releaseall
+	return
+
+
+RustboroCity_DevonCorp_4F_EventScript_DisplayExperiment::
+# 1158 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	lockall
+# 1159 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+	msgbox RustboroCity_DevonCorp_4F_Text_DisplayExperiment, MSGBOX_SIGN
+# 1160 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	releaseall
 	return
 
@@ -2238,80 +2244,80 @@ RustboroCity_DevonCorp_4F_EventScript_DrParker_Text_0:
 	.string "Come on… so close…$"
 
 RustboroCity_DevonCorp_4F_EventScript_DrParker_Text_1:
-# 244 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 246 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	.string "Please, accept a Proto-Legend as a\n"
 	.string "thank you for the DNA sample.$"
 
 RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_0:
-# 250 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 252 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	.string "From which region would you like\nyour Proto-Legend to be based?$"
 
 RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_1:
-# 252 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 254 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	.string "KANTO$"
 
 RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_2:
-# 253 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 255 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	.string "JOHTO$"
 
 RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_3:
-# 254 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 256 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	.string "HOENN$"
 
 RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_4:
-# 255 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 257 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	.string "SINNOH$"
 
 RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_5:
-# 256 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 258 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	.string "UNOVA$"
 
 RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_6:
-# 257 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 259 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	.string "KALOS$"
 
 RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_7:
-# 258 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 260 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	.string "ALOLA$"
 
 RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_8:
-# 261 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 263 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	.string "{COLOR GREEN}EXIT$"
 
 RustboroCity_DevonCorp_4F_EventScript_SelectRegion_Text_9:
-# 268 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 270 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	.string "And which genetic line are you\ninterested in?$"
 
 RustboroCity_DevonCorp_4F_EventScript_OfferShiny_Text_0:
-# 586 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 588 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	.string "Oh, I almost forgot!$"
 
 RustboroCity_DevonCorp_4F_EventScript_OfferShiny_Text_1:
-# 604 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 603 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	.string "Excellent! I'll prepare a special\n"
 	.string "variant for you.$"
 
 RustboroCity_DevonCorp_4F_EventScript_OfferShiny_Text_2:
-# 615 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 614 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	.string "OK, I'll get to work…$"
 
 RustboroCity_DevonCorp_4F_EventScript_DrParkerEnd_Text_0:
-# 626 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 622 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	.string "DR. PARKER: If you come across any\n"
 	.string "UNSTABLE DNA samples, please come see\l"
 	.string "me!$"
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_Text_0:
-# 1023 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1029 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	.string "{STR_VAR_1} materialized from the\n"
 	.string "UNSTABLE DNA!$"
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_Text_1:
-# 1029 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1035 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	.string "{PLAYER} received {STR_VAR_1}!$"
 
 RustboroCity_DevonCorp_4F_EventScript_GiveLegendary_Text_2:
-# 1055 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
+# 1061 "data/maps/RustboroCity_DevonCorp_4F/scripts.pory"
 	.string "DR. PARKER: Enjoy your new\n"
 	.string "Proto-Legend!$"
 

@@ -45,26 +45,39 @@ SecondClueMetArchaeologist:
 # 41 "data/maps/MirageTower_1F/scripts.pory"
 	waitmovement 0
 # 43 "data/maps/MirageTower_1F/scripts.pory"
-	msgbox MirageTower_Text_RicardFindersKeepers
+	goto_if_defeated TRAINER_RICARD, GiveBoltTablet
 # 44 "data/maps/MirageTower_1F/scripts.pory"
-	trainerbattle_no_intro TRAINER_RICARD, MirageTower_Text_RicardDefeat
+	msgbox MirageTower_Text_RicardFindersKeepers
 # 45 "data/maps/MirageTower_1F/scripts.pory"
-	giveitem ITEM_BOLT_TABLET
+	trainerbattle_no_intro TRAINER_RICARD, MirageTower_Text_RicardDefeat
 # 46 "data/maps/MirageTower_1F/scripts.pory"
-	setflag FLAG_ARCHAEOLOGIST_FOUND_SECOND_CLUE
+GiveBoltTablet:
 # 47 "data/maps/MirageTower_1F/scripts.pory"
-	msgbox MirageTower_1F_Event_SecondClue_Text_1
+	giveitem ITEM_BOLT_TABLET
 # 48 "data/maps/MirageTower_1F/scripts.pory"
-	closemessage
-# 50 "data/maps/MirageTower_1F/scripts.pory"
-	applymovement LOCALID_MIRAGE_TOWER_YOUNGSTER, MirageTower_1F_Event_SecondClue_Movement_1
-# 53 "data/maps/MirageTower_1F/scripts.pory"
-	waitmovement 0
+	compare VAR_RESULT, TRUE
+	goto_if_eq MirageTower_1F_Event_SecondClue_2
+# 52 "data/maps/MirageTower_1F/scripts.pory"
+	msgbox gText_TooBadBagIsFull
+MirageTower_1F_Event_SecondClue_1:
 # 54 "data/maps/MirageTower_1F/scripts.pory"
+	closemessage
+# 56 "data/maps/MirageTower_1F/scripts.pory"
+	applymovement LOCALID_MIRAGE_TOWER_YOUNGSTER, MirageTower_1F_Event_SecondClue_Movement_1
+# 59 "data/maps/MirageTower_1F/scripts.pory"
+	waitmovement 0
+# 60 "data/maps/MirageTower_1F/scripts.pory"
 	removeobject LOCALID_MIRAGE_TOWER_YOUNGSTER
-# 55 "data/maps/MirageTower_1F/scripts.pory"
+# 61 "data/maps/MirageTower_1F/scripts.pory"
 	releaseall
 	return
+
+MirageTower_1F_Event_SecondClue_2:
+# 49 "data/maps/MirageTower_1F/scripts.pory"
+	setflag FLAG_ARCHAEOLOGIST_FOUND_SECOND_CLUE
+# 50 "data/maps/MirageTower_1F/scripts.pory"
+	msgbox MirageTower_1F_Event_SecondClue_Text_1
+	goto MirageTower_1F_Event_SecondClue_1
 
 
 # 37 "data/maps/MirageTower_1F/scripts.pory"
@@ -89,23 +102,23 @@ MirageTower_1F_Event_SecondClue_Movement_0:
 	face_player
 	step_end
 
-# 50 "data/maps/MirageTower_1F/scripts.pory"
+# 56 "data/maps/MirageTower_1F/scripts.pory"
 MirageTower_1F_Event_SecondClue_Movement_1:
-# 51 "data/maps/MirageTower_1F/scripts.pory"
+# 57 "data/maps/MirageTower_1F/scripts.pory"
 	walk_faster_left
-# 51 "data/maps/MirageTower_1F/scripts.pory"
+# 57 "data/maps/MirageTower_1F/scripts.pory"
 	walk_faster_left
-# 51 "data/maps/MirageTower_1F/scripts.pory"
+# 57 "data/maps/MirageTower_1F/scripts.pory"
 	walk_faster_left
-# 51 "data/maps/MirageTower_1F/scripts.pory"
+# 57 "data/maps/MirageTower_1F/scripts.pory"
 	walk_faster_left
-# 51 "data/maps/MirageTower_1F/scripts.pory"
+# 57 "data/maps/MirageTower_1F/scripts.pory"
 	walk_faster_left
-# 51 "data/maps/MirageTower_1F/scripts.pory"
+# 57 "data/maps/MirageTower_1F/scripts.pory"
 	walk_faster_left
-# 51 "data/maps/MirageTower_1F/scripts.pory"
+# 57 "data/maps/MirageTower_1F/scripts.pory"
 	walk_faster_left
-# 51 "data/maps/MirageTower_1F/scripts.pory"
+# 57 "data/maps/MirageTower_1F/scripts.pory"
 	walk_faster_left
 	step_end
 
@@ -115,7 +128,7 @@ MirageTower_1F_Event_SecondClue_Text_0:
 	.string "as if something was buried here.$"
 
 MirageTower_1F_Event_SecondClue_Text_1:
-# 47 "data/maps/MirageTower_1F/scripts.pory"
+# 50 "data/maps/MirageTower_1F/scripts.pory"
 	.string "I couldn't read the symbols on that\n"
 	.string "thing anyways.$"
 

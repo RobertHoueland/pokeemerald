@@ -583,8 +583,9 @@ MutSci_Met:
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciReward5)
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_ThankYou)
 
-            setflag(FLAG_5_MUTATIONS)
             giveitem(ITEM_EXP_CANDY_XS, 5)
+            goto_if_eq(VAR_RESULT, FALSE, MutSci_BagFull)
+            setflag(FLAG_5_MUTATIONS)
 
 			msgbox(SlateportCity_OceanMusseum_2F_Text_MutSciSecret)
 			delay(8)
@@ -595,8 +596,9 @@ MutSci_Met:
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciReward10)
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_ThankYou)
 
-            setflag(FLAG_10_MUTATIONS)
             giveitem(ITEM_ULTRA_BALL, 10)
+            goto_if_eq(VAR_RESULT, FALSE, MutSci_BagFull)
+            setflag(FLAG_10_MUTATIONS)
 
 			msgbox(SlateportCity_OceanMusseum_2F_Text_MutSciOldFriend)
 			delay(8)
@@ -607,8 +609,9 @@ MutSci_Met:
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciReward15)
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_ThankYou)
 
-            setflag(FLAG_15_MUTATIONS)
             giveitem(ITEM_EXP_CANDY_S, 10)
+            goto_if_eq(VAR_RESULT, FALSE, MutSci_BagFull)
+            setflag(FLAG_15_MUTATIONS)
         }
 		// 25+
         if (var(VAR_TEMP_0) >= 25 && !flag(FLAG_25_MUTATIONS)) {
@@ -616,8 +619,9 @@ MutSci_Met:
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciReward25)
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_ThankYou)
 
-            setflag(FLAG_25_MUTATIONS)
             giveitem(ITEM_MUTATION_SHARD)
+            goto_if_eq(VAR_RESULT, FALSE, MutSci_BagFull)
+            setflag(FLAG_25_MUTATIONS)
 
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciStatisticalNoise)
 			delay(8)
@@ -628,8 +632,9 @@ MutSci_Met:
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciReward40)
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_ThankYou)
 
-            setflag(FLAG_40_MUTATIONS)
             giveitem(ITEM_ABILITY_CAPSULE, 5)
+            goto_if_eq(VAR_RESULT, FALSE, MutSci_BagFull)
+            setflag(FLAG_40_MUTATIONS)
         }
 		// 50+
         if (var(VAR_TEMP_0) >= 50 && !flag(FLAG_50_MUTATIONS)) {
@@ -637,8 +642,9 @@ MutSci_Met:
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciReward50)
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_ThankYou)
 
-            setflag(FLAG_50_MUTATIONS)
             giveitem(ITEM_EXP_CANDY_M, 5)
+            goto_if_eq(VAR_RESULT, FALSE, MutSci_BagFull)
+            setflag(FLAG_50_MUTATIONS)
 
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciLookWhosLaughing)
 			delay(8)
@@ -649,8 +655,9 @@ MutSci_Met:
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciReward60)
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_ThankYou)
 
-            setflag(FLAG_60_MUTATIONS)
             giveitem(ITEM_GENE_LOCK)
+            goto_if_eq(VAR_RESULT, FALSE, MutSci_BagFull)
+            setflag(FLAG_60_MUTATIONS)
         }
 		// 75+
         if (var(VAR_TEMP_0) >= 75 && !flag(FLAG_75_MUTATIONS)) {
@@ -658,8 +665,9 @@ MutSci_Met:
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciReward75)
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_ThankYou)
 
-            setflag(FLAG_75_MUTATIONS)
             giveitem(ITEM_EXP_CANDY_L, 5)
+            goto_if_eq(VAR_RESULT, FALSE, MutSci_BagFull)
+            setflag(FLAG_75_MUTATIONS)
 
 			msgbox(format("I can't wait to rub this in DR. PARKER's face when I see him again."))
 			delay(12)
@@ -673,8 +681,9 @@ MutSci_Met:
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciReward100)
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_ThankYou)
 
+            giveitem(ITEM_UNSTABLE_DNA)
+            goto_if_eq(VAR_RESULT, FALSE, MutSci_BagFull)
             setflag(FLAG_100_MUTATIONS)
-			giveitem(ITEM_UNSTABLE_DNA)
 
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciAdmitDrParkerWasRight)
 			delay(8)
@@ -685,8 +694,9 @@ MutSci_Met:
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciReward125)
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_ThankYou)
 
-            setflag(FLAG_125_MUTATIONS)
             giveitem(ITEM_EXP_CANDY_XL, 5)
+            goto_if_eq(VAR_RESULT, FALSE, MutSci_BagFull)
+            setflag(FLAG_125_MUTATIONS)
         }
 		// 150
         if (var(VAR_TEMP_0) >= 150 && !flag(FLAG_150_MUTATIONS)) {
@@ -694,8 +704,9 @@ MutSci_Met:
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciReward150)
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_ThankYou)
 
-            setflag(FLAG_150_MUTATIONS)
             giveitem(ITEM_SHINY_CHARM)
+            goto_if_eq(VAR_RESULT, FALSE, MutSci_BagFull)
+            setflag(FLAG_150_MUTATIONS)
 
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciEarnedPlaceInPaper)
 			delay(8)
@@ -708,6 +719,12 @@ MutSci_Met:
     }
 
     releaseall
+    end
+
+MutSci_BagFull:
+    msgbox(format("Your BAG is full. Make some room,\nthen return for your reward."))
+    releaseall
+    end
 }
 
 script SlateportCity_OceanicMuseum_2F_Text_MutSciComputer {

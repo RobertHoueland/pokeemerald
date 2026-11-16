@@ -10,10 +10,13 @@ DistortionShrine_EventScript_SirBilliam::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_GRISEOUS_ORB, DistortionShrine_EventScript_AlreadyGiven
+	goto_if_defeated TRAINER_SIR_BILLIAM, DistortionShrine_EventScript_GiveReward
 	msgbox DistortionShrine_Text_SirBilliamIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_SIR_BILLIAM, DistortionShrine_Text_SirBilliamDefeat
+DistortionShrine_EventScript_GiveReward::
 	msgbox DistortionShrine_Text_SirBilliamReward, MSGBOX_DEFAULT
 	giveitem ITEM_GRISEOUS_ORB
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_GRISEOUS_ORB
 	release
 	end

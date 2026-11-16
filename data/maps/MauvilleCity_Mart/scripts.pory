@@ -66,6 +66,8 @@ text MauvilleCity_Mart_Clerk_Tablet {
 script MauvilleCity_Mart_EventScript_Clerk {
     lockall
 	faceplayer
+    goto_if_set(FLAG_ARCHAEOLOGIST_GAVE_EARTH_TABLET, HasTablet)
+    goto_if_set(FLAG_ARCHAEOLOGIST_FOUND_ALL_CLUES, HasTablet)
     goto_if_set(FLAG_ARCHAEOLOGIST_LOOK_THIRD_CLUE, LookingForTablet)
 HasTablet:
 	message(gText_HowMayIServeYou)

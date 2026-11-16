@@ -903,12 +903,20 @@ MutSci_Met:
 # 564 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	compare VAR_RESULT, 1
 	goto_if_eq SlateportCity_OceanicMuseum_2F_EventScript_MutSci_5
-# 707 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 718 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	msgbox SlateportCity_OceanicMuseum_2F_EventScript_MutSci_Text_5
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_4:
-# 710 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 721 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	releaseall
-	return
+# 722 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	end
+# 724 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+MutSci_BagFull:
+# 725 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	msgbox SlateportCity_OceanicMuseum_2F_EventScript_MutSci_Text_6
+# 726 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	releaseall
+	end
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_2:
 # 558 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
@@ -933,47 +941,47 @@ SlateportCity_OceanicMuseum_2F_EventScript_MutSci_11:
 	compare VAR_TEMP_0, 5
 	goto_if_ge SlateportCity_OceanicMuseum_2F_EventScript_MutSci_16
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_14:
-# 593 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 594 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	compare VAR_TEMP_0, 10
 	goto_if_ge SlateportCity_OceanicMuseum_2F_EventScript_MutSci_21
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_19:
-# 605 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 607 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	compare VAR_TEMP_0, 15
 	goto_if_ge SlateportCity_OceanicMuseum_2F_EventScript_MutSci_26
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_24:
-# 614 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 617 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	compare VAR_TEMP_0, 25
 	goto_if_ge SlateportCity_OceanicMuseum_2F_EventScript_MutSci_31
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_29:
-# 626 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 630 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	compare VAR_TEMP_0, 40
 	goto_if_ge SlateportCity_OceanicMuseum_2F_EventScript_MutSci_36
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_34:
-# 635 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 640 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	compare VAR_TEMP_0, 50
 	goto_if_ge SlateportCity_OceanicMuseum_2F_EventScript_MutSci_41
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_39:
-# 647 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 653 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	compare VAR_TEMP_0, 60
 	goto_if_ge SlateportCity_OceanicMuseum_2F_EventScript_MutSci_46
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_44:
-# 656 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 663 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	compare VAR_TEMP_0, 75
 	goto_if_ge SlateportCity_OceanicMuseum_2F_EventScript_MutSci_51
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_49:
-# 671 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 679 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	compare VAR_TEMP_0, 100
 	goto_if_ge SlateportCity_OceanicMuseum_2F_EventScript_MutSci_56
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_54:
-# 683 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 692 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	compare VAR_TEMP_0, 125
 	goto_if_ge SlateportCity_OceanicMuseum_2F_EventScript_MutSci_61
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_59:
-# 692 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 702 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	compare VAR_TEMP_0, 150
 	goto_if_ge SlateportCity_OceanicMuseum_2F_EventScript_MutSci_66
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_64:
-# 704 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 715 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	msgbox SlateportCity_OceanicMuseum_2F_EventScript_MutSci_Text_4
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_4
 
@@ -997,12 +1005,14 @@ SlateportCity_OceanicMuseum_2F_EventScript_MutSci_15:
 # 584 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	msgbox SlateportCity_OceanicMuseum_2F_Text_ThankYou
 # 586 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	setflag FLAG_5_MUTATIONS
-# 587 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	giveitem ITEM_EXP_CANDY_XS, 5
-# 589 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	msgbox SlateportCity_OceanMusseum_2F_Text_MutSciSecret
+# 587 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	goto_if_eq VAR_RESULT, FALSE, MutSci_BagFull
+# 588 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	setflag FLAG_5_MUTATIONS
 # 590 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	msgbox SlateportCity_OceanMusseum_2F_Text_MutSciSecret
+# 591 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	delay 8
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_14
 
@@ -1012,228 +1022,248 @@ SlateportCity_OceanicMuseum_2F_EventScript_MutSci_16:
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_14
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_20:
-# 594 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	call SlateportCity_OceanicMuseum_2F_DelayPin
 # 595 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciReward10
+	call SlateportCity_OceanicMuseum_2F_DelayPin
 # 596 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciReward10
+# 597 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	msgbox SlateportCity_OceanicMuseum_2F_Text_ThankYou
-# 598 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	setflag FLAG_10_MUTATIONS
 # 599 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	giveitem ITEM_ULTRA_BALL, 10
+# 600 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	goto_if_eq VAR_RESULT, FALSE, MutSci_BagFull
 # 601 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	setflag FLAG_10_MUTATIONS
+# 603 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	msgbox SlateportCity_OceanMusseum_2F_Text_MutSciOldFriend
-# 602 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 604 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	delay 8
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_19
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_21:
-# 593 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 594 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	goto_if_unset FLAG_10_MUTATIONS, SlateportCity_OceanicMuseum_2F_EventScript_MutSci_20
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_19
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_25:
-# 606 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	call SlateportCity_OceanicMuseum_2F_DelayPin
-# 607 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciReward15
 # 608 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	msgbox SlateportCity_OceanicMuseum_2F_Text_ThankYou
+	call SlateportCity_OceanicMuseum_2F_DelayPin
+# 609 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciReward15
 # 610 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	setflag FLAG_15_MUTATIONS
-# 611 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	msgbox SlateportCity_OceanicMuseum_2F_Text_ThankYou
+# 612 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	giveitem ITEM_EXP_CANDY_S, 10
+# 613 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	goto_if_eq VAR_RESULT, FALSE, MutSci_BagFull
+# 614 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	setflag FLAG_15_MUTATIONS
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_24
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_26:
-# 605 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 607 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	goto_if_unset FLAG_15_MUTATIONS, SlateportCity_OceanicMuseum_2F_EventScript_MutSci_25
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_24
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_30:
-# 615 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 618 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	call SlateportCity_OceanicMuseum_2F_DelayPin
-# 616 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciReward25
-# 617 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	msgbox SlateportCity_OceanicMuseum_2F_Text_ThankYou
 # 619 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	setflag FLAG_25_MUTATIONS
+	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciReward25
 # 620 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	giveitem ITEM_MUTATION_SHARD
+	msgbox SlateportCity_OceanicMuseum_2F_Text_ThankYou
 # 622 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciStatisticalNoise
+	giveitem ITEM_MUTATION_SHARD
 # 623 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	goto_if_eq VAR_RESULT, FALSE, MutSci_BagFull
+# 624 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	setflag FLAG_25_MUTATIONS
+# 626 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciStatisticalNoise
+# 627 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	delay 8
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_29
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_31:
-# 614 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 617 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	goto_if_unset FLAG_25_MUTATIONS, SlateportCity_OceanicMuseum_2F_EventScript_MutSci_30
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_29
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_35:
-# 627 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	call SlateportCity_OceanicMuseum_2F_DelayPin
-# 628 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciReward40
-# 629 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	msgbox SlateportCity_OceanicMuseum_2F_Text_ThankYou
 # 631 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	setflag FLAG_40_MUTATIONS
+	call SlateportCity_OceanicMuseum_2F_DelayPin
 # 632 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciReward40
+# 633 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	msgbox SlateportCity_OceanicMuseum_2F_Text_ThankYou
+# 635 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	giveitem ITEM_ABILITY_CAPSULE, 5
+# 636 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	goto_if_eq VAR_RESULT, FALSE, MutSci_BagFull
+# 637 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	setflag FLAG_40_MUTATIONS
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_34
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_36:
-# 626 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 630 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	goto_if_unset FLAG_40_MUTATIONS, SlateportCity_OceanicMuseum_2F_EventScript_MutSci_35
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_34
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_40:
-# 636 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	call SlateportCity_OceanicMuseum_2F_DelayPin
-# 637 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciReward50
-# 638 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	msgbox SlateportCity_OceanicMuseum_2F_Text_ThankYou
-# 640 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	setflag FLAG_50_MUTATIONS
 # 641 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	giveitem ITEM_EXP_CANDY_M, 5
+	call SlateportCity_OceanicMuseum_2F_DelayPin
+# 642 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciReward50
 # 643 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	msgbox SlateportCity_OceanicMuseum_2F_Text_ThankYou
+# 645 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	giveitem ITEM_EXP_CANDY_M, 5
+# 646 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	goto_if_eq VAR_RESULT, FALSE, MutSci_BagFull
+# 647 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	setflag FLAG_50_MUTATIONS
+# 649 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciLookWhosLaughing
-# 644 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 650 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	delay 8
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_39
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_41:
-# 635 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 640 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	goto_if_unset FLAG_50_MUTATIONS, SlateportCity_OceanicMuseum_2F_EventScript_MutSci_40
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_39
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_45:
-# 648 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 654 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	call SlateportCity_OceanicMuseum_2F_DelayPin
-# 649 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 655 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciReward60
-# 650 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 656 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	msgbox SlateportCity_OceanicMuseum_2F_Text_ThankYou
-# 652 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	setflag FLAG_60_MUTATIONS
-# 653 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 658 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	giveitem ITEM_GENE_LOCK
+# 659 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	goto_if_eq VAR_RESULT, FALSE, MutSci_BagFull
+# 660 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	setflag FLAG_60_MUTATIONS
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_44
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_46:
-# 647 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 653 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	goto_if_unset FLAG_60_MUTATIONS, SlateportCity_OceanicMuseum_2F_EventScript_MutSci_45
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_44
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_50:
-# 657 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	call SlateportCity_OceanicMuseum_2F_DelayPin
-# 658 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciReward75
-# 659 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	msgbox SlateportCity_OceanicMuseum_2F_Text_ThankYou
-# 661 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	setflag FLAG_75_MUTATIONS
-# 662 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	giveitem ITEM_EXP_CANDY_L, 5
 # 664 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	msgbox SlateportCity_OceanicMuseum_2F_EventScript_MutSci_Text_2
+	call SlateportCity_OceanicMuseum_2F_DelayPin
 # 665 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	delay 12
+	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciReward75
 # 666 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	msgbox SlateportCity_OceanicMuseum_2F_Text_ThankYou
+# 668 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	giveitem ITEM_EXP_CANDY_L, 5
+# 669 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	goto_if_eq VAR_RESULT, FALSE, MutSci_BagFull
+# 670 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	setflag FLAG_75_MUTATIONS
+# 672 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	msgbox SlateportCity_OceanicMuseum_2F_EventScript_MutSci_Text_2
+# 673 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	delay 12
+# 674 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	msgbox SlateportCity_OceanicMuseum_2F_EventScript_MutSci_Text_3
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_49
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_51:
-# 656 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 663 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	goto_if_unset FLAG_75_MUTATIONS, SlateportCity_OceanicMuseum_2F_EventScript_MutSci_50
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_49
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_55:
-# 672 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	call SlateportCity_OceanicMuseum_2F_DelayPin
-# 673 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciReward100
-# 674 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	msgbox SlateportCity_OceanicMuseum_2F_Text_ThankYou
-# 676 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	setflag FLAG_100_MUTATIONS
-# 677 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	giveitem ITEM_UNSTABLE_DNA
-# 679 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciAdmitDrParkerWasRight
 # 680 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	call SlateportCity_OceanicMuseum_2F_DelayPin
+# 681 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciReward100
+# 682 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	msgbox SlateportCity_OceanicMuseum_2F_Text_ThankYou
+# 684 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	giveitem ITEM_UNSTABLE_DNA
+# 685 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	goto_if_eq VAR_RESULT, FALSE, MutSci_BagFull
+# 686 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	setflag FLAG_100_MUTATIONS
+# 688 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciAdmitDrParkerWasRight
+# 689 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	delay 8
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_54
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_56:
-# 671 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 679 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	goto_if_unset FLAG_100_MUTATIONS, SlateportCity_OceanicMuseum_2F_EventScript_MutSci_55
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_54
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_60:
-# 684 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 693 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	call SlateportCity_OceanicMuseum_2F_DelayPin
-# 685 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 694 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciReward125
-# 686 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 695 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	msgbox SlateportCity_OceanicMuseum_2F_Text_ThankYou
-# 688 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	setflag FLAG_125_MUTATIONS
-# 689 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 697 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	giveitem ITEM_EXP_CANDY_XL, 5
+# 698 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	goto_if_eq VAR_RESULT, FALSE, MutSci_BagFull
+# 699 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	setflag FLAG_125_MUTATIONS
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_59
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_61:
-# 683 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 692 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	goto_if_unset FLAG_125_MUTATIONS, SlateportCity_OceanicMuseum_2F_EventScript_MutSci_60
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_59
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_65:
-# 693 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 703 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	call SlateportCity_OceanicMuseum_2F_DelayPin
-# 694 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 704 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciReward150
-# 695 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 705 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	msgbox SlateportCity_OceanicMuseum_2F_Text_ThankYou
-# 697 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
-	setflag FLAG_150_MUTATIONS
-# 698 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 707 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	giveitem ITEM_SHINY_CHARM
-# 700 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 708 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	goto_if_eq VAR_RESULT, FALSE, MutSci_BagFull
+# 709 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	setflag FLAG_150_MUTATIONS
+# 711 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciEarnedPlaceInPaper
-# 701 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 712 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	delay 8
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_64
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_66:
-# 692 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 702 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	goto_if_unset FLAG_150_MUTATIONS, SlateportCity_OceanicMuseum_2F_EventScript_MutSci_65
 	goto SlateportCity_OceanicMuseum_2F_EventScript_MutSci_64
 
 
 SlateportCity_OceanicMuseum_2F_Text_MutSciComputer::
-# 714 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 731 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	lockall
-# 715 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 732 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	goto_if_set FLAG_150_MUTATIONS, SlateportCity_OceanicMuseum_2F_Text_MutSciComputer_2
-# 719 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 736 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciComputer_Text_1, MSGBOX_SIGN
-# 721 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 738 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciComputer_Text_2
 SlateportCity_OceanicMuseum_2F_Text_MutSciComputer_1:
-# 723 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 740 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	releaseall
 	return
 
 SlateportCity_OceanicMuseum_2F_Text_MutSciComputer_2:
-# 716 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 733 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	msgbox SlateportCity_OceanicMuseum_2F_Text_MutSciComputer_Text_0, MSGBOX_SIGN
 	goto SlateportCity_OceanicMuseum_2F_Text_MutSciComputer_1
 
@@ -1249,41 +1279,46 @@ SlateportCity_OceanicMuseum_2F_EventScript_MutSci_Text_1:
 	.string "mutated?!$"
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_Text_2:
-# 664 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 672 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	.string "I can't wait to rub this in DR. PARKER's\n"
 	.string "face when I see him again.$"
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_Text_3:
-# 666 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 674 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	.string "But then again, what's the point?\n"
 	.string "I should be doing this research for the\l"
 	.string "sake of science, not to one-up my old\l"
 	.string "friend.$"
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_Text_4:
-# 704 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 715 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	.string "I'll be waiting for more mutated\n"
 	.string "POKéMON to study.$"
 
 SlateportCity_OceanicMuseum_2F_EventScript_MutSci_Text_5:
-# 707 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 718 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	.string "Oh. Maybe next time.$"
 
+SlateportCity_OceanicMuseum_2F_EventScript_MutSci_Text_6:
+# 725 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+	.string "Your BAG is full. Make some room,\n"
+	.string "then return for your reward.$"
+
 SlateportCity_OceanicMuseum_2F_Text_MutSciComputer_Text_0:
-# 716 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 733 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	.string "A computer screen reads:\n"
 	.string "“Congratulations on your paper!\p"
 	.string "I'm looking forward to\n"
 	.string "seeing you soon ;) - DR. PARKER”$"
 
 SlateportCity_OceanicMuseum_2F_Text_MutSciComputer_Text_1:
-# 719 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 736 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	.string "A computer screen reads:\n"
 	.string "“And I never want to see your face in\l"
 	.string "my lab again! - DR. PARKER”$"
 
 SlateportCity_OceanicMuseum_2F_Text_MutSciComputer_Text_2:
-# 721 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
+# 738 "data/maps/SlateportCity_OceanicMuseum_2F/scripts.pory"
 	.string "It's probably rude to read any further…$"
 
 SlateportCity_OceanicMuseum_2F_Text_MutSciIntro::

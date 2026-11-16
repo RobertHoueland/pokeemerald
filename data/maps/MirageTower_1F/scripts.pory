@@ -40,11 +40,17 @@ SecondClueMetArchaeologist:
     ))
     waitmovement(0)
 
+	goto_if_defeated(TRAINER_RICARD, GiveBoltTablet)
 	msgbox(MirageTower_Text_RicardFindersKeepers)
 	trainerbattle_no_intro(TRAINER_RICARD, MirageTower_Text_RicardDefeat)
+GiveBoltTablet:
     giveitem(ITEM_BOLT_TABLET)
-    setflag(FLAG_ARCHAEOLOGIST_FOUND_SECOND_CLUE)
-    msgbox(format("I couldn't read the symbols on that thing anyways."))
+    if (var(VAR_RESULT) == TRUE) {
+        setflag(FLAG_ARCHAEOLOGIST_FOUND_SECOND_CLUE)
+        msgbox(format("I couldn't read the symbols on that thing anyways."))
+    } else {
+        msgbox(gText_TooBadBagIsFull)
+    }
 	closemessage
 
 	applymovement(LOCALID_MIRAGE_TOWER_YOUNGSTER, moves(

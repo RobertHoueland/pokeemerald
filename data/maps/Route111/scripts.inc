@@ -1472,145 +1472,156 @@ Route111_EventScript_Archaeologist_1:
 	end
 # 807 "data/maps/Route111/scripts.pory"
 Archaeologist_FoundFirstClue:
-# 808 "data/maps/Route111/scripts.pory"
-	checkitem ITEM_BOLT_TABLET, 1
 # 809 "data/maps/Route111/scripts.pory"
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route111_EventScript_Archaeologist_7
-# 809 "data/maps/Route111/scripts.pory"
-	goto_if_set FLAG_ARCHAEOLOGIST_GAVE_BOLT_TABLET, Route111_EventScript_Archaeologist_7
+	compare VAR_MIRAGE_TOWER_STATE, 2
+	goto_if_ge Route111_EventScript_Archaeologist_9
 Route111_EventScript_Archaeologist_6:
-# 814 "data/maps/Route111/scripts.pory"
-	goto_if_set FLAG_ARCHAEOLOGIST_FOUND_FIRST_CLUE, Archaeologist_SecondClue
-# 817 "data/maps/Route111/scripts.pory"
-	msgbox Route111_EventScript_Archaeologist_Text_0
-# 818 "data/maps/Route111/scripts.pory"
-	setvar VAR_0x8004, ITEM_WIND_TABLET
-# 819 "data/maps/Route111/scripts.pory"
-	call Common_EventScript_PlayerHandedOverTheItem
 # 820 "data/maps/Route111/scripts.pory"
-	setflag FLAG_ARCHAEOLOGIST_GAVE_WIND_TABLET
+	checkitem ITEM_BOLT_TABLET, 1
 # 821 "data/maps/Route111/scripts.pory"
-	waitse
-# 822 "data/maps/Route111/scripts.pory"
-	msgbox Route111_Text_ArchaeologistWindTablet
-# 823 "data/maps/Route111/scripts.pory"
-	setflag FLAG_ARCHAEOLOGIST_FOUND_FIRST_CLUE
-# 825 "data/maps/Route111/scripts.pory"
-Archaeologist_SecondClue:
-# 827 "data/maps/Route111/scripts.pory"
-	msgbox Route111_Text_ArchaeologistSecondClueRiddle
-# 828 "data/maps/Route111/scripts.pory"
-	delay 2
+	compare VAR_RESULT, TRUE
+	goto_if_eq Route111_EventScript_Archaeologist_14
+# 821 "data/maps/Route111/scripts.pory"
+	goto_if_set FLAG_ARCHAEOLOGIST_GAVE_BOLT_TABLET, Route111_EventScript_Archaeologist_14
+Route111_EventScript_Archaeologist_13:
+# 826 "data/maps/Route111/scripts.pory"
+	goto_if_set FLAG_ARCHAEOLOGIST_FOUND_FIRST_CLUE, Archaeologist_SecondClue
 # 829 "data/maps/Route111/scripts.pory"
 	msgbox Route111_EventScript_Archaeologist_Text_1
 # 830 "data/maps/Route111/scripts.pory"
-	releaseall
+	setvar VAR_0x8004, ITEM_WIND_TABLET
 # 831 "data/maps/Route111/scripts.pory"
-	end
+	call Common_EventScript_PlayerHandedOverTheItem
+# 832 "data/maps/Route111/scripts.pory"
+	setflag FLAG_ARCHAEOLOGIST_GAVE_WIND_TABLET
 # 833 "data/maps/Route111/scripts.pory"
-Archaeologist_FoundSecondClue:
+	waitse
 # 834 "data/maps/Route111/scripts.pory"
-	checkitem ITEM_EARTH_TABLET, 1
+	msgbox Route111_Text_ArchaeologistWindTablet
 # 835 "data/maps/Route111/scripts.pory"
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route111_EventScript_Archaeologist_12
-# 835 "data/maps/Route111/scripts.pory"
-	goto_if_set FLAG_ARCHAEOLOGIST_GAVE_EARTH_TABLET, Route111_EventScript_Archaeologist_12
-Route111_EventScript_Archaeologist_11:
+	setflag FLAG_ARCHAEOLOGIST_FOUND_FIRST_CLUE
+# 837 "data/maps/Route111/scripts.pory"
+Archaeologist_SecondClue:
+# 839 "data/maps/Route111/scripts.pory"
+	msgbox Route111_Text_ArchaeologistSecondClueRiddle
 # 840 "data/maps/Route111/scripts.pory"
-	goto_if_set FLAG_ARCHAEOLOGIST_LOOK_THIRD_CLUE, Archaeologist_ThirdClue
-# 843 "data/maps/Route111/scripts.pory"
+	delay 2
+# 841 "data/maps/Route111/scripts.pory"
 	msgbox Route111_EventScript_Archaeologist_Text_2
-# 844 "data/maps/Route111/scripts.pory"
-	setvar VAR_0x8004, ITEM_BOLT_TABLET
+# 842 "data/maps/Route111/scripts.pory"
+	releaseall
+# 843 "data/maps/Route111/scripts.pory"
+	end
 # 845 "data/maps/Route111/scripts.pory"
-	call Common_EventScript_PlayerHandedOverTheItem
+Archaeologist_FoundSecondClue:
 # 846 "data/maps/Route111/scripts.pory"
-	setflag FLAG_ARCHAEOLOGIST_GAVE_BOLT_TABLET
-# 848 "data/maps/Route111/scripts.pory"
-	msgbox Route111_Text_ArchaeologistBoltTabletFound
-# 849 "data/maps/Route111/scripts.pory"
-	applymovement LOCALID_ARCHAEOLOGIST, Route111_EventScript_Archaeologist_Movement_0
-# 853 "data/maps/Route111/scripts.pory"
-	waitmovement 0
-# 854 "data/maps/Route111/scripts.pory"
-	playse SE_PIN
+	checkitem ITEM_EARTH_TABLET, 1
+# 847 "data/maps/Route111/scripts.pory"
+	compare VAR_RESULT, TRUE
+	goto_if_eq Route111_EventScript_Archaeologist_22
+# 847 "data/maps/Route111/scripts.pory"
+	goto_if_set FLAG_ARCHAEOLOGIST_GAVE_EARTH_TABLET, Route111_EventScript_Archaeologist_22
+Route111_EventScript_Archaeologist_21:
+# 852 "data/maps/Route111/scripts.pory"
+	goto_if_set FLAG_ARCHAEOLOGIST_LOOK_THIRD_CLUE, Archaeologist_ThirdClue
 # 855 "data/maps/Route111/scripts.pory"
-	applymovement LOCALID_ARCHAEOLOGIST, Common_Movement_ExclamationMark
-# 856 "data/maps/Route111/scripts.pory"
-	waitse
-# 857 "data/maps/Route111/scripts.pory"
-	waitmovement 0
-# 858 "data/maps/Route111/scripts.pory"
-	faceplayer
-# 860 "data/maps/Route111/scripts.pory"
 	msgbox Route111_EventScript_Archaeologist_Text_3
-# 861 "data/maps/Route111/scripts.pory"
-	playse SE_M_SAND_ATTACK
-# 862 "data/maps/Route111/scripts.pory"
-	applymovement LOCALID_ARCHAEOLOGIST, Route111_EventScript_Archaeologist_Movement_1
-# 872 "data/maps/Route111/scripts.pory"
-	waitse
-# 873 "data/maps/Route111/scripts.pory"
-	waitmovement 0
-# 874 "data/maps/Route111/scripts.pory"
-	closemessage
-# 875 "data/maps/Route111/scripts.pory"
-	msgbox Route111_EventScript_Archaeologist_Text_4
-# 876 "data/maps/Route111/scripts.pory"
-	faceplayer
-# 877 "data/maps/Route111/scripts.pory"
-	setflag FLAG_ARCHAEOLOGIST_LOOK_THIRD_CLUE
-# 879 "data/maps/Route111/scripts.pory"
-Archaeologist_ThirdClue:
-# 881 "data/maps/Route111/scripts.pory"
-	msgbox Route111_Text_ArchaeologistThirdClueHint
-# 882 "data/maps/Route111/scripts.pory"
-	releaseall
-# 883 "data/maps/Route111/scripts.pory"
-	end
-# 885 "data/maps/Route111/scripts.pory"
-Archaeologist_FoundThirdClue:
-# 886 "data/maps/Route111/scripts.pory"
-	goto_if_set FLAG_ARCHAEOLOGIST_FOUND_ALL_CLUES, Archaeologist_FoundAllClues
-# 889 "data/maps/Route111/scripts.pory"
-	msgbox Route111_Text_ArchaeologistEarthTabletFound
-# 890 "data/maps/Route111/scripts.pory"
-	setvar VAR_0x8004, ITEM_EARTH_TABLET
-# 891 "data/maps/Route111/scripts.pory"
+# 856 "data/maps/Route111/scripts.pory"
+	setvar VAR_0x8004, ITEM_BOLT_TABLET
+# 857 "data/maps/Route111/scripts.pory"
 	call Common_EventScript_PlayerHandedOverTheItem
-# 892 "data/maps/Route111/scripts.pory"
-	setflag FLAG_ARCHAEOLOGIST_GAVE_EARTH_TABLET
-# 894 "data/maps/Route111/scripts.pory"
+# 858 "data/maps/Route111/scripts.pory"
+	setflag FLAG_ARCHAEOLOGIST_GAVE_BOLT_TABLET
+# 860 "data/maps/Route111/scripts.pory"
+	msgbox Route111_Text_ArchaeologistBoltTabletFound
+# 861 "data/maps/Route111/scripts.pory"
+	applymovement LOCALID_ARCHAEOLOGIST, Route111_EventScript_Archaeologist_Movement_0
+# 865 "data/maps/Route111/scripts.pory"
+	waitmovement 0
+# 866 "data/maps/Route111/scripts.pory"
+	playse SE_PIN
+# 867 "data/maps/Route111/scripts.pory"
+	applymovement LOCALID_ARCHAEOLOGIST, Common_Movement_ExclamationMark
+# 868 "data/maps/Route111/scripts.pory"
+	waitse
+# 869 "data/maps/Route111/scripts.pory"
+	waitmovement 0
+# 870 "data/maps/Route111/scripts.pory"
+	faceplayer
+# 872 "data/maps/Route111/scripts.pory"
+	msgbox Route111_EventScript_Archaeologist_Text_4
+# 873 "data/maps/Route111/scripts.pory"
+	playse SE_M_SAND_ATTACK
+# 874 "data/maps/Route111/scripts.pory"
+	applymovement LOCALID_ARCHAEOLOGIST, Route111_EventScript_Archaeologist_Movement_1
+# 884 "data/maps/Route111/scripts.pory"
+	waitse
+# 885 "data/maps/Route111/scripts.pory"
+	waitmovement 0
+# 886 "data/maps/Route111/scripts.pory"
+	closemessage
+# 887 "data/maps/Route111/scripts.pory"
 	msgbox Route111_EventScript_Archaeologist_Text_5
-# 895 "data/maps/Route111/scripts.pory"
-	delay 16
-# 896 "data/maps/Route111/scripts.pory"
-	msgbox Route111_Text_ArchaeologistTwoForms
-# 897 "data/maps/Route111/scripts.pory"
-	delay 16
-# 898 "data/maps/Route111/scripts.pory"
-	msgbox Route111_EventScript_Archaeologist_Text_6
-# 899 "data/maps/Route111/scripts.pory"
-	delay 16
-# 900 "data/maps/Route111/scripts.pory"
-	msgbox Route111_Text_ArchaeologistRevealGlassExplanation
-# 902 "data/maps/Route111/scripts.pory"
-	giveitem ITEM_REVEAL_GLASS
-# 903 "data/maps/Route111/scripts.pory"
-	setflag FLAG_ARCHAEOLOGIST_FOUND_ALL_CLUES
-# 904 "data/maps/Route111/scripts.pory"
-	msgbox Route111_Text_ArchaeologistFinalAdvice
-# 905 "data/maps/Route111/scripts.pory"
+# 888 "data/maps/Route111/scripts.pory"
+	faceplayer
+# 889 "data/maps/Route111/scripts.pory"
+	setflag FLAG_ARCHAEOLOGIST_LOOK_THIRD_CLUE
+# 891 "data/maps/Route111/scripts.pory"
+Archaeologist_ThirdClue:
+# 893 "data/maps/Route111/scripts.pory"
+	msgbox Route111_Text_ArchaeologistThirdClueHint
+# 894 "data/maps/Route111/scripts.pory"
 	releaseall
-# 906 "data/maps/Route111/scripts.pory"
+# 895 "data/maps/Route111/scripts.pory"
 	end
+# 897 "data/maps/Route111/scripts.pory"
+Archaeologist_FoundThirdClue:
+# 898 "data/maps/Route111/scripts.pory"
+	goto_if_set FLAG_ARCHAEOLOGIST_FOUND_ALL_CLUES, Archaeologist_FoundAllClues
+# 899 "data/maps/Route111/scripts.pory"
+	goto_if_set FLAG_ARCHAEOLOGIST_GAVE_EARTH_TABLET, Archaeologist_GiveRevealGlass
+# 902 "data/maps/Route111/scripts.pory"
+	msgbox Route111_Text_ArchaeologistEarthTabletFound
+# 903 "data/maps/Route111/scripts.pory"
+	setvar VAR_0x8004, ITEM_EARTH_TABLET
+# 904 "data/maps/Route111/scripts.pory"
+	call Common_EventScript_PlayerHandedOverTheItem
+# 905 "data/maps/Route111/scripts.pory"
+	setflag FLAG_ARCHAEOLOGIST_GAVE_EARTH_TABLET
+# 907 "data/maps/Route111/scripts.pory"
+	msgbox Route111_EventScript_Archaeologist_Text_6
 # 908 "data/maps/Route111/scripts.pory"
-Archaeologist_FoundAllClues:
+	delay 16
+# 909 "data/maps/Route111/scripts.pory"
+	msgbox Route111_Text_ArchaeologistTwoForms
 # 910 "data/maps/Route111/scripts.pory"
-	msgbox Route111_EventScript_Archaeologist_Text_7
+	delay 16
 # 911 "data/maps/Route111/scripts.pory"
+	msgbox Route111_EventScript_Archaeologist_Text_7
+# 912 "data/maps/Route111/scripts.pory"
+	delay 16
+# 913 "data/maps/Route111/scripts.pory"
+	msgbox Route111_Text_ArchaeologistRevealGlassExplanation
+# 915 "data/maps/Route111/scripts.pory"
+Archaeologist_GiveRevealGlass:
+# 916 "data/maps/Route111/scripts.pory"
+	giveitem ITEM_REVEAL_GLASS
+# 917 "data/maps/Route111/scripts.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route111_EventScript_Archaeologist_27
+# 922 "data/maps/Route111/scripts.pory"
+	setflag FLAG_ARCHAEOLOGIST_FOUND_ALL_CLUES
+# 923 "data/maps/Route111/scripts.pory"
+	msgbox Route111_Text_ArchaeologistFinalAdvice
+# 924 "data/maps/Route111/scripts.pory"
+	releaseall
+# 925 "data/maps/Route111/scripts.pory"
+	end
+# 927 "data/maps/Route111/scripts.pory"
+Archaeologist_FoundAllClues:
+# 929 "data/maps/Route111/scripts.pory"
+	msgbox Route111_EventScript_Archaeologist_Text_8
+# 930 "data/maps/Route111/scripts.pory"
 	releaseall
 	return
 
@@ -1620,206 +1631,257 @@ Route111_EventScript_Archaeologist_2:
 	goto Route111_EventScript_Archaeologist_1
 
 Route111_EventScript_Archaeologist_7:
-# 811 "data/maps/Route111/scripts.pory"
-	goto Archaeologist_FoundSecondClue
+# 810 "data/maps/Route111/scripts.pory"
+	msgbox Route111_EventScript_Archaeologist_Text_0
+# 812 "data/maps/Route111/scripts.pory"
+	giveitem ITEM_BOLT_TABLET
+# 813 "data/maps/Route111/scripts.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq Route111_EventScript_Archaeologist_19
+# 818 "data/maps/Route111/scripts.pory"
+	setflag FLAG_ARCHAEOLOGIST_FOUND_SECOND_CLUE
 	goto Route111_EventScript_Archaeologist_6
 
-Route111_EventScript_Archaeologist_12:
-# 837 "data/maps/Route111/scripts.pory"
+Route111_EventScript_Archaeologist_8:
+# 809 "data/maps/Route111/scripts.pory"
+	goto_if_unset FLAG_ARCHAEOLOGIST_FOUND_SECOND_CLUE, Route111_EventScript_Archaeologist_7
+	goto Route111_EventScript_Archaeologist_6
+
+Route111_EventScript_Archaeologist_9:
+# 809 "data/maps/Route111/scripts.pory"
+	goto_if_set FLAG_ARCHAEOLOGIST_FOUND_FIRST_CLUE, Route111_EventScript_Archaeologist_8
+	goto Route111_EventScript_Archaeologist_6
+
+Route111_EventScript_Archaeologist_14:
+# 823 "data/maps/Route111/scripts.pory"
+	goto Archaeologist_FoundSecondClue
+	goto Route111_EventScript_Archaeologist_13
+
+Route111_EventScript_Archaeologist_19:
+# 814 "data/maps/Route111/scripts.pory"
+	msgbox gText_TooBadBagIsFull
+# 815 "data/maps/Route111/scripts.pory"
+	releaseall
+	end
+
+Route111_EventScript_Archaeologist_22:
+# 849 "data/maps/Route111/scripts.pory"
 	goto Archaeologist_FoundThirdClue
-	goto Route111_EventScript_Archaeologist_11
+	goto Route111_EventScript_Archaeologist_21
+
+Route111_EventScript_Archaeologist_27:
+# 918 "data/maps/Route111/scripts.pory"
+	msgbox gText_TooBadBagIsFull
+# 919 "data/maps/Route111/scripts.pory"
+	releaseall
+	end
 
 
 Route111_EventScript_TimeShrineTrigger::
-# 915 "data/maps/Route111/scripts.pory"
+# 934 "data/maps/Route111/scripts.pory"
 	setvar VAR_TEMP_2, 1
-# 916 "data/maps/Route111/scripts.pory"
+# 935 "data/maps/Route111/scripts.pory"
 	playse SE_PIN
-# 917 "data/maps/Route111/scripts.pory"
+# 936 "data/maps/Route111/scripts.pory"
 	goto_if_unset FLAG_TALKED_TO_HISTORIAN, Route111_EventScript_TimeShrineSealed
-# 918 "data/maps/Route111/scripts.pory"
+# 937 "data/maps/Route111/scripts.pory"
 	lockall
-# 919 "data/maps/Route111/scripts.pory"
+# 938 "data/maps/Route111/scripts.pory"
 	msgbox Route111_EventScript_TimeShrineTrigger_Text_0
-# 921 "data/maps/Route111/scripts.pory"
+# 940 "data/maps/Route111/scripts.pory"
 	releaseall
-# 922 "data/maps/Route111/scripts.pory"
+# 941 "data/maps/Route111/scripts.pory"
 	playse SE_WARP_IN
-# 923 "data/maps/Route111/scripts.pory"
+# 942 "data/maps/Route111/scripts.pory"
 	applymovement LOCALID_PLAYER, Route111_Movement_ShrineWarpSpin
-# 924 "data/maps/Route111/scripts.pory"
+# 943 "data/maps/Route111/scripts.pory"
 	delay 30
-# 925 "data/maps/Route111/scripts.pory"
+# 944 "data/maps/Route111/scripts.pory"
 	warp MAP_TIME_SHRINE, 0
 	end
 
 
 Route111_EventScript_TimeShrineSealed::
-# 930 "data/maps/Route111/scripts.pory"
+# 949 "data/maps/Route111/scripts.pory"
 	lockall
-# 931 "data/maps/Route111/scripts.pory"
+# 950 "data/maps/Route111/scripts.pory"
 	msgbox Route111_EventScript_TimeShrineSealed_Text_0
-# 933 "data/maps/Route111/scripts.pory"
+# 952 "data/maps/Route111/scripts.pory"
 	releaseall
 	end
 
 
-# 937 "data/maps/Route111/scripts.pory"
+# 956 "data/maps/Route111/scripts.pory"
 Route111_Movement_ShrineWarpSpin:
-# 938 "data/maps/Route111/scripts.pory"
+# 957 "data/maps/Route111/scripts.pory"
 	walk_in_place_faster_down
-# 939 "data/maps/Route111/scripts.pory"
+# 958 "data/maps/Route111/scripts.pory"
 	walk_in_place_faster_left
-# 940 "data/maps/Route111/scripts.pory"
+# 959 "data/maps/Route111/scripts.pory"
 	walk_in_place_faster_up
-# 941 "data/maps/Route111/scripts.pory"
+# 960 "data/maps/Route111/scripts.pory"
 	walk_in_place_faster_right
-# 942 "data/maps/Route111/scripts.pory"
+# 961 "data/maps/Route111/scripts.pory"
 	walk_in_place_faster_down
-# 943 "data/maps/Route111/scripts.pory"
+# 962 "data/maps/Route111/scripts.pory"
 	walk_in_place_faster_left
-# 944 "data/maps/Route111/scripts.pory"
+# 963 "data/maps/Route111/scripts.pory"
 	walk_in_place_faster_up
-# 945 "data/maps/Route111/scripts.pory"
+# 964 "data/maps/Route111/scripts.pory"
 	walk_in_place_faster_right
-# 946 "data/maps/Route111/scripts.pory"
+# 965 "data/maps/Route111/scripts.pory"
 	walk_in_place_faster_down
-# 947 "data/maps/Route111/scripts.pory"
+# 966 "data/maps/Route111/scripts.pory"
 	walk_in_place_faster_left
-# 948 "data/maps/Route111/scripts.pory"
+# 967 "data/maps/Route111/scripts.pory"
 	walk_in_place_faster_up
-# 949 "data/maps/Route111/scripts.pory"
+# 968 "data/maps/Route111/scripts.pory"
 	walk_in_place_faster_right
-# 950 "data/maps/Route111/scripts.pory"
+# 969 "data/maps/Route111/scripts.pory"
 	step_end
 
 Route111_Sign_FirstClue::
-# 954 "data/maps/Route111/scripts.pory"
+# 973 "data/maps/Route111/scripts.pory"
 	lockall
-# 955 "data/maps/Route111/scripts.pory"
+# 974 "data/maps/Route111/scripts.pory"
 	goto_if_set FLAG_CHECKED_ROUTE_111_ROCK, CheckedRock
-# 957 "data/maps/Route111/scripts.pory"
+# 976 "data/maps/Route111/scripts.pory"
 	msgbox Route111_Sign_FirstClue_Text_0
-# 958 "data/maps/Route111/scripts.pory"
+# 977 "data/maps/Route111/scripts.pory"
 	msgbox Route111_Sign_FirstClue_Text_1, MSGBOX_YESNO
-# 959 "data/maps/Route111/scripts.pory"
+# 978 "data/maps/Route111/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq Route111_Sign_FirstClue_2
 Route111_Sign_FirstClue_1:
-# 965 "data/maps/Route111/scripts.pory"
+# 988 "data/maps/Route111/scripts.pory"
 	releaseall
-# 966 "data/maps/Route111/scripts.pory"
+# 989 "data/maps/Route111/scripts.pory"
 	end
-# 968 "data/maps/Route111/scripts.pory"
+# 991 "data/maps/Route111/scripts.pory"
 CheckedRock:
-# 969 "data/maps/Route111/scripts.pory"
+# 992 "data/maps/Route111/scripts.pory"
 	msgbox Route111_Sign_FirstClue_Text_2
-# 970 "data/maps/Route111/scripts.pory"
+# 993 "data/maps/Route111/scripts.pory"
 	releaseall
 	return
 
 Route111_Sign_FirstClue_2:
-# 960 "data/maps/Route111/scripts.pory"
+# 979 "data/maps/Route111/scripts.pory"
 	playse SE_M_SAND_ATTACK
-# 961 "data/maps/Route111/scripts.pory"
+# 980 "data/maps/Route111/scripts.pory"
 	waitse
-# 962 "data/maps/Route111/scripts.pory"
+# 981 "data/maps/Route111/scripts.pory"
 	giveitem ITEM_WIND_TABLET
-# 963 "data/maps/Route111/scripts.pory"
+# 982 "data/maps/Route111/scripts.pory"
+	compare VAR_RESULT, TRUE
+	goto_if_eq Route111_Sign_FirstClue_4
+# 985 "data/maps/Route111/scripts.pory"
+	msgbox gText_TooBadBagIsFull
+	goto Route111_Sign_FirstClue_1
+
+Route111_Sign_FirstClue_4:
+# 983 "data/maps/Route111/scripts.pory"
 	setflag FLAG_CHECKED_ROUTE_111_ROCK
 	goto Route111_Sign_FirstClue_1
 
 
-# 849 "data/maps/Route111/scripts.pory"
+# 861 "data/maps/Route111/scripts.pory"
 Route111_EventScript_Archaeologist_Movement_0:
-# 850 "data/maps/Route111/scripts.pory"
+# 862 "data/maps/Route111/scripts.pory"
 	face_right
-# 851 "data/maps/Route111/scripts.pory"
+# 863 "data/maps/Route111/scripts.pory"
 	delay_16
 	step_end
 
-# 862 "data/maps/Route111/scripts.pory"
+# 874 "data/maps/Route111/scripts.pory"
 Route111_EventScript_Archaeologist_Movement_1:
-# 863 "data/maps/Route111/scripts.pory"
+# 875 "data/maps/Route111/scripts.pory"
 	face_up
-# 864 "data/maps/Route111/scripts.pory"
+# 876 "data/maps/Route111/scripts.pory"
 	delay_16
-# 865 "data/maps/Route111/scripts.pory"
+# 877 "data/maps/Route111/scripts.pory"
 	face_right
-# 866 "data/maps/Route111/scripts.pory"
+# 878 "data/maps/Route111/scripts.pory"
 	delay_16
-# 867 "data/maps/Route111/scripts.pory"
+# 879 "data/maps/Route111/scripts.pory"
 	face_up
-# 868 "data/maps/Route111/scripts.pory"
+# 880 "data/maps/Route111/scripts.pory"
 	delay_16
-# 869 "data/maps/Route111/scripts.pory"
+# 881 "data/maps/Route111/scripts.pory"
 	face_right
-# 870 "data/maps/Route111/scripts.pory"
+# 882 "data/maps/Route111/scripts.pory"
 	delay_16
 	step_end
 
 Route111_EventScript_Archaeologist_Text_0:
-# 817 "data/maps/Route111/scripts.pory"
-	.string "Oh, you found the first clue!$"
+# 810 "data/maps/Route111/scripts.pory"
+	.string "A youngster recovered a tablet from\n"
+	.string "the fallen tower.\p"
+	.string "He left it with me. Could this be our\n"
+	.string "next clue?$"
 
 Route111_EventScript_Archaeologist_Text_1:
 # 829 "data/maps/Route111/scripts.pory"
-	.string "I'm no good at riddles.$"
+	.string "Oh, you found the first clue!$"
 
 Route111_EventScript_Archaeologist_Text_2:
-# 843 "data/maps/Route111/scripts.pory"
-	.string "Ah, you found the BOLT TABLET!$"
+# 841 "data/maps/Route111/scripts.pory"
+	.string "I'm no good at riddles.$"
 
 Route111_EventScript_Archaeologist_Text_3:
-# 860 "data/maps/Route111/scripts.pory"
+# 855 "data/maps/Route111/scripts.pory"
+	.string "Ah, you found the BOLT TABLET!$"
+
+Route111_EventScript_Archaeologist_Text_4:
+# 872 "data/maps/Route111/scripts.pory"
 	.string "According to my calculations, it should\n"
 	.string "be right here!$"
 
-Route111_EventScript_Archaeologist_Text_4:
-# 875 "data/maps/Route111/scripts.pory"
+Route111_EventScript_Archaeologist_Text_5:
+# 887 "data/maps/Route111/scripts.pory"
 	.string "That's odd, it looks as if someone has\n"
 	.string "been digging here recently.$"
 
-Route111_EventScript_Archaeologist_Text_5:
-# 894 "data/maps/Route111/scripts.pory"
+Route111_EventScript_Archaeologist_Text_6:
+# 907 "data/maps/Route111/scripts.pory"
 	.string "The ARCHAEOLOGIST laid the three\n"
 	.string "tablets side by side in the sand.$"
 
-Route111_EventScript_Archaeologist_Text_6:
-# 898 "data/maps/Route111/scripts.pory"
+Route111_EventScript_Archaeologist_Text_7:
+# 911 "data/maps/Route111/scripts.pory"
 	.string "The ARCHAEOLOGIST pulled an ornate\n"
 	.string "glass from his satchel…$"
 
-Route111_EventScript_Archaeologist_Text_7:
-# 910 "data/maps/Route111/scripts.pory"
+Route111_EventScript_Archaeologist_Text_8:
+# 929 "data/maps/Route111/scripts.pory"
 	.string "Thanks to you, I was able to\n"
 	.string "solve the puzzle!$"
 
 Route111_EventScript_TimeShrineTrigger_Text_0:
-# 919 "data/maps/Route111/scripts.pory"
+# 938 "data/maps/Route111/scripts.pory"
 	.string "The sand shifts beneath your feet, and\n"
 	.string "a hidden stairway opens into the earth!\p"
 	.string "The warmth of ancient time calls to\n"
 	.string "you...$"
 
 Route111_EventScript_TimeShrineSealed_Text_0:
-# 931 "data/maps/Route111/scripts.pory"
+# 950 "data/maps/Route111/scripts.pory"
 	.string "The ground here feels strangely warm,\n"
 	.string "as if something sleeps beneath.\p"
 	.string "A scholar of the ancient world might\n"
 	.string "know how to awaken it.$"
 
 Route111_Sign_FirstClue_Text_0:
-# 957 "data/maps/Route111/scripts.pory"
+# 976 "data/maps/Route111/scripts.pory"
 	.string "The rock is heavy, but it can be\n"
 	.string "lifted with some effort.$"
 
 Route111_Sign_FirstClue_Text_1:
-# 958 "data/maps/Route111/scripts.pory"
+# 977 "data/maps/Route111/scripts.pory"
 	.string "Lift the heavy rock?$"
 
 Route111_Sign_FirstClue_Text_2:
-# 969 "data/maps/Route111/scripts.pory"
+# 992 "data/maps/Route111/scripts.pory"
 	.string "An imprint of a tablet can be seen\n"
 	.string "beneath the rock.$"
 

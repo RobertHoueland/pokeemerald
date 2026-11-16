@@ -10,10 +10,13 @@ SpaceShrine_EventScript_MsMadeline::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_LUSTROUS_GLOBE, SpaceShrine_EventScript_AlreadyGiven
+	goto_if_defeated TRAINER_MS_MADELINE, SpaceShrine_EventScript_GiveReward
 	msgbox SpaceShrine_Text_MsMadelineIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_MS_MADELINE, SpaceShrine_Text_MsMadelineDefeat
+SpaceShrine_EventScript_GiveReward::
 	msgbox SpaceShrine_Text_MsMadelineReward, MSGBOX_DEFAULT
 	giveitem ITEM_LUSTROUS_GLOBE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_LUSTROUS_GLOBE
 	release
 	end

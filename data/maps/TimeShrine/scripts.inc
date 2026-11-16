@@ -10,10 +10,13 @@ TimeShrine_EventScript_WardenAlec::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_ADAMANT_CRYSTAL, TimeShrine_EventScript_AlreadyGiven
+	goto_if_defeated TRAINER_WARDEN_ALEC, TimeShrine_EventScript_GiveReward
 	msgbox TimeShrine_Text_WardenAlecIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_WARDEN_ALEC, TimeShrine_Text_WardenAlecDefeat
+TimeShrine_EventScript_GiveReward::
 	msgbox TimeShrine_Text_WardenAlecReward, MSGBOX_DEFAULT
 	giveitem ITEM_ADAMANT_CRYSTAL
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_ADAMANT_CRYSTAL
 	release
 	end

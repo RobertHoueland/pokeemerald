@@ -215,6 +215,8 @@ script RustboroCity_DevonCorp_4F_EventScript_DrParker {
 Met_DrParker:
     faceplayer
 	delay(8)
+	// Review completed generations even when the player has no DNA
+	call(RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview)
 	// Dialogue after 150 mutations and interaction with mutation scientst
 	if (flag(FLAG_150_MUTATIONS) && !flag(FLAG_DR_PARKER_TALKED_AFTER_150)) {
 		msgbox(RustboroCity_DevonCorp_4F_Text_DrParkerOldFriend)
@@ -595,10 +597,7 @@ script RustboroCity_DevonCorp_4F_EventScript_OfferShiny {
 		checkmoney(50000)
 
 		if (var(VAR_RESULT) == TRUE) {
-			removemoney(50000)
-			playse(SE_SHOP)
-			waitse
-			delay(8)
+			// don't collect payment yet, make sure it gets given correctly
 			hidemoneybox()
 			setvar(VAR_TEMP_2, 1)
 			msgbox(format("Excellent! I'll prepare a special variant for you."))
@@ -615,10 +614,7 @@ script RustboroCity_DevonCorp_4F_EventScript_OfferShiny {
 		msgbox(format("OK, I'll get to work…"))
 	}
 
-	// Take Unstable DNA item
-	setvar(VAR_0x8004, ITEM_UNSTABLE_DNA)
-	call(Common_EventScript_PlayerHandedOverTheItem)
-
+	// don't take DNA yet, make sure the mon gets given correctly
 	goto(RustboroCity_DevonCorp_4F_EventScript_GiveLegendary)
 }
 
@@ -1008,13 +1004,23 @@ script RustboroCity_DevonCorp_4F_EventScript_GiveLegendary {
 
 	// Successful give?
 	if (var(VAR_RESULT) != MON_CANT_GIVE) {
+		copyvar(VAR_TEMP_3, VAR_RESULT)
 		// Register the species selected for this line
 		callnative(Script_RegisterProtoLegend)
 
-		// Make shiny if player paid for it
+		// If the player paid for a shiny, now we can make it shiny and take the money
 		if (var(VAR_TEMP_2) == 1) {
 			callnative(Script_SetLastGiftMonShiny)
+			removemoney(50000)
+			playse(SE_SHOP)
+			waitse
 		}
+
+		// Commit the exchange only after successful delivery
+		setvar(VAR_0x8004, ITEM_UNSTABLE_DNA)
+		call(Common_EventScript_PlayerHandedOverTheItem)
+		bufferspeciesname(STR_VAR_1, VAR_TEMP_TRANSFERRED_SPECIES)
+		copyvar(VAR_RESULT, VAR_TEMP_3)
 
 		// flash screen and do cry
 		playmoncry(VAR_TEMP_TRANSFERRED_SPECIES, CRY_MODE_ENCOUNTER)

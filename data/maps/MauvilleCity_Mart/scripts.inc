@@ -117,41 +117,45 @@ MauvilleCity_Mart_EventScript_Clerk::
 # 68 "data/maps/MauvilleCity_Mart/scripts.pory"
 	faceplayer
 # 69 "data/maps/MauvilleCity_Mart/scripts.pory"
-	goto_if_set FLAG_ARCHAEOLOGIST_LOOK_THIRD_CLUE, LookingForTablet
+	goto_if_set FLAG_ARCHAEOLOGIST_GAVE_EARTH_TABLET, HasTablet
 # 70 "data/maps/MauvilleCity_Mart/scripts.pory"
-HasTablet:
+	goto_if_set FLAG_ARCHAEOLOGIST_FOUND_ALL_CLUES, HasTablet
 # 71 "data/maps/MauvilleCity_Mart/scripts.pory"
-	message gText_HowMayIServeYou
+	goto_if_set FLAG_ARCHAEOLOGIST_LOOK_THIRD_CLUE, LookingForTablet
 # 72 "data/maps/MauvilleCity_Mart/scripts.pory"
-	waitmessage
+HasTablet:
 # 73 "data/maps/MauvilleCity_Mart/scripts.pory"
-	pokemart MauvilleCity_Mart_Pokemart
+	message gText_HowMayIServeYou
 # 74 "data/maps/MauvilleCity_Mart/scripts.pory"
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	waitmessage
 # 75 "data/maps/MauvilleCity_Mart/scripts.pory"
-	releaseall
+	pokemart MauvilleCity_Mart_Pokemart
 # 76 "data/maps/MauvilleCity_Mart/scripts.pory"
-	end
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+# 77 "data/maps/MauvilleCity_Mart/scripts.pory"
+	releaseall
 # 78 "data/maps/MauvilleCity_Mart/scripts.pory"
-LookingForTablet:
-# 79 "data/maps/MauvilleCity_Mart/scripts.pory"
-	checkitem ITEM_EARTH_TABLET, 1
+	end
 # 80 "data/maps/MauvilleCity_Mart/scripts.pory"
+LookingForTablet:
+# 81 "data/maps/MauvilleCity_Mart/scripts.pory"
+	checkitem ITEM_EARTH_TABLET, 1
+# 82 "data/maps/MauvilleCity_Mart/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq MauvilleCity_Mart_EventScript_Clerk_2
 MauvilleCity_Mart_EventScript_Clerk_1:
-# 83 "data/maps/MauvilleCity_Mart/scripts.pory"
-	msgbox MauvilleCity_Mart_Clerk_Tablet
-# 84 "data/maps/MauvilleCity_Mart/scripts.pory"
-	pokemart MauvilleCity_Mart_Pokemart_TabletQuest
 # 85 "data/maps/MauvilleCity_Mart/scripts.pory"
-	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	msgbox MauvilleCity_Mart_Clerk_Tablet
 # 86 "data/maps/MauvilleCity_Mart/scripts.pory"
+	pokemart MauvilleCity_Mart_Pokemart_TabletQuest
+# 87 "data/maps/MauvilleCity_Mart/scripts.pory"
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+# 88 "data/maps/MauvilleCity_Mart/scripts.pory"
 	releaseall
 	return
 
 MauvilleCity_Mart_EventScript_Clerk_2:
-# 81 "data/maps/MauvilleCity_Mart/scripts.pory"
+# 83 "data/maps/MauvilleCity_Mart/scripts.pory"
 	goto HasTablet
 	goto MauvilleCity_Mart_EventScript_Clerk_1
 
