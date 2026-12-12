@@ -260,12 +260,16 @@ RustboroCity_PokemonSchool_Text_ExplainQuickClaw:
 	.string "topics to study!$"
 
 RustboroCity_PokemonSchool_Text_TradingRightNow:
-	.string "I'm trading POKéMON with my friend\n"
-	.string "right now.$"
+	.string "I'm trading my SEEDOT. It gained\n"
+	.string "the WATER type when it mutated.\p"
+	.string "I made my friend promise to keep\n"
+	.string "its nickname.$"
 
 RustboroCity_PokemonSchool_Text_AlwaysWantedSeedot:
-	.string "I always wanted a SEEDOT, and\n"
-	.string "I'm finally getting one!$"
+	.string "I'm finally getting a SEEDOT!\n"
+	.string "Its name is RAINDROP.\p"
+	.string "I was going to call it ACORN,\n"
+	.string "but RAINDROP suits it better.$"
 
 RustboroCity_PokemonSchool_Text_PokemontCantUseManMadeItems:
 	.string "POKéMON can hold items, but they\n"
@@ -281,10 +285,10 @@ RustboroCity_PokemonSchool_Text_ConfusedPokemonAttacksItself:
 RustboroCity_PokemonSchool_Text_PokemonHealItselfWithBerry:
 	.string "A POKéMON holding a BERRY will heal\n"
 	.string "itself…\p"
-	.string "There are many kinds of items that\n"
-	.string "POKéMON can hold…\p"
-	.string "Boy, it sure is hard taking notes\n"
-	.string "down…$"
+	.string "A GENE LOCK stops new mutations\n"
+	.string "while a POKéMON holds it.\p"
+	.string "And a POKéMON can have THREE\n"
+	.string "types! I need a bigger notebook…$"
 
 RustboroCity_PokemonSchool_Text_StudentsNotes:
 	.string "It's this student's notebook…\p"

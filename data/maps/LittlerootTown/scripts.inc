@@ -978,8 +978,10 @@ LittlerootTown_Text_YouSavedBirch:
 	.string "I'm so glad!$"
 
 LittlerootTown_Text_GoodLuckCatchingPokemon:
-	.string "Are you going to catch POKéMON?\n"
-	.string "Good luck!$"
+	.string "I'm going to catch two ZIGZAGOON!\p"
+	.string "PROF. BIRCH says they might grow\n"
+	.string "up different, even if I raise them\l"
+	.string "the very same way!$"
 
 LittlerootTown_Text_TownSign:
 	.string "LITTLEROOT TOWN\n"

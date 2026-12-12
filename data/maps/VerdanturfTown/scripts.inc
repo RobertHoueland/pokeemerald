@@ -85,10 +85,10 @@ VerdanturfTown_Text_AirCleanHere:
 	.string "frail and sickly people.$"
 
 VerdanturfTown_Text_MakeBattleTentDebut:
-	.string "My POKéMON and I, we've been riding\n"
-	.string "a hot winning streak.\p"
-	.string "So I decided to make my BATTLE TENT\n"
-	.string "debut in this town.$"
+	.string "My SHROOMISH got faster after a\n"
+	.string "mutation. Now it always goes first!\p"
+	.string "Me? I'm still working up the nerve\n"
+	.string "to go into the BATTLE TENT.$"
 
 VerdanturfTown_Text_GuyTryingToBustThroughCave:
 	.string "Did you see the cave next to the\n"

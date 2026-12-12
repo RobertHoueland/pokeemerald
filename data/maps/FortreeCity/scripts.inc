@@ -103,8 +103,9 @@ FortreeCity_Text_SomethingBlockingGym:
 	.string "training on ROUTE 120…$"
 
 FortreeCity_Text_ThisTimeIllBeatWinona:
-	.string "I've got my pride-and-joy POKéMON\n"
-	.string "with me. This time, I'll beat WINONA.$"
+	.string "My TROPIUS grew a new type!\n"
+	.string "GRASS, FLYING, and now ELECTRIC!\p"
+	.string "This time, I'll beat WINONA!$"
 
 FortreeCity_Text_TreesGrowByDrinkingRainwater:
 	.string "The ground absorbs rainwater, and\n"

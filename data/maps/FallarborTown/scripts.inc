@@ -60,8 +60,10 @@ FallarborTown_Text_ShadyCharactersCozmosHome:
 FallarborTown_Text_RegionKnownForMeteors:
 	.string "This region's been known for meteors\n"
 	.string "since the olden days.\p"
-	.string "They say METEOR FALLS was gouged out\n"
-	.string "by a falling meteorite long ago.$"
+	.string "Some folks blame the meteorites\n"
+	.string "for all these mutations.\p"
+	.string "I kept one by my NUMEL for a year.\n"
+	.string "All it did was keep the rock warm.$"
 
 FallarborTown_Text_MyPreciousAzurill:
 	.string "See! Take a look!\n"

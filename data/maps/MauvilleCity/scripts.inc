@@ -615,10 +615,11 @@ MauvilleCity_Text_NurseHurtMonBackToHealth:
 	.string "you have to nurse it back to health.$"
 
 MauvilleCity_Text_AllSortsOfPeopleComeThrough:
-	.string "Trainers visiting here keep swapping\n"
-	.string "odd stories. POKéMON changing type,\l"
-	.string "hidden traits waking up…\p"
-	.string "Sounds fake, right?$"
+	.string "My brother gave his ELECTRIKE a\n"
+	.string "MUTATION SHARD. He wants to see\l"
+	.string "what it'll turn into next.\p"
+	.string "Mine gained the WATER type. I want\n"
+	.string "to keep it, so I got a GENE LOCK!$"
 
 MauvilleCity_Text_RydelVeryGenerous:
 	.string "Have you been to RYDEL'S CYCLES yet?\p"

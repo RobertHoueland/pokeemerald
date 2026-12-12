@@ -1004,8 +1004,10 @@ SlateportCity_Text_WhatsLongLineOverThere:
 SlateportCity_Text_VisitedMuseumOften:
 	.string "When I was a child, I visited\n"
 	.string "the MUSEUM often.\p"
-	.string "I used to dream about the mysteries of\n"
-	.string "the sea after seeing the exhibits.$"
+	.string "Now I go to see the scientist\n"
+	.string "upstairs. He studies mutations.\p"
+	.string "He gives out rewards, too! Bring\n"
+	.string "the POKéMON you want him to see.$"
 
 SlateportCity_Text_QuitPushing:
 	.string "Hey, there! Quit pushing!\n"

@@ -753,5 +753,7 @@ LilycoveCity_Text_HoneymoonVowToSeeRarePokemon:
 	.string "many rare POKéMON as we can.\p"
 	.string "So we were delighted to see a rare\n"
 	.string "POKéMON as soon as we arrived.\p"
-	.string "I mean, we are totally happy!$"
+	.string "But my favorite sight so far?\n"
+	.string "Our little ZIGZAGOON turning SHINY\l"
+	.string "on the walk here!$"
 

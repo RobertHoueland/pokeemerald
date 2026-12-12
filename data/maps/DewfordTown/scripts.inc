@@ -721,8 +721,11 @@ DewfordTown_Text_HowsYourFishing:
 	.string "How's your fishing?$"
 
 DewfordTown_Text_GreatHaulInSomeBigOnes:
-	.string "Is that right! That's great!\n"
-	.string "Haul in some big ones!$"
+	.string "Ha! Wait till you hear about mine!\p"
+	.string "My MAGIKARP learned THUNDERBOLT\n"
+	.string "the other day.\p"
+	.string "Why does everybody ask how big\n"
+	.string "it was? I said THUNDERBOLT!$"
 
 DewfordTown_Text_FishingAdvice:
 	.string "Oh, hey, don't get down on yourself!\n"

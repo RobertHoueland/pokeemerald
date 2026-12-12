@@ -708,9 +708,10 @@ PetalburgCity_Text_ThisIsGymSign:
 PetalburgCity_Text_WaterReflection:
 	.string "The sun reflects in the water.\n"
 	.string "It reminds me of RUSTBORO CITY.\p"
-	.string "My dad works there, and says there's\n"
-	.string "always weird lights coming\l"
-	.string "from DEVON CORP…$"
+	.string "Dad works at DEVON CORP. He says\n"
+	.string "the lights on 4F stay on all night.\p"
+	.string "I asked what they're raising up\n"
+	.string "there. He almost dropped his tea!$"
 
 PetalburgCity_Text_FullPartyExplanation:
 	.string "Let's say you have six POKéMON.\n"
