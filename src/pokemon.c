@@ -1888,6 +1888,45 @@ enum Mutation DoMutation(struct Pokemon *mon, u16 item)
     }
 }
 
+static bool32 CanLearnMutationMove(struct Pokemon *mon, u16 move)
+{
+    if (move == MOVE_STRUGGLE || GetMovePP(move) == 0 || MonKnowsMove(mon, move))
+        return FALSE;
+
+    // same as user restrictions in the battle scripts and CancelerMoveFailure
+    u16 species = GetMonData(mon, MON_DATA_SPECIES);
+    switch (GetMoveEffect(move))
+    {
+    case EFFECT_PLACEHOLDER:
+        return FALSE;
+    case EFFECT_DARK_VOID:
+        return B_DARK_VOID_FAIL < GEN_7 || species == SPECIES_DARKRAI;
+    case EFFECT_HYPERSPACE_FURY:
+        return species == SPECIES_HOOPA_UNBOUND;
+    case EFFECT_AURA_WHEEL:
+        return species == SPECIES_MORPEKO_FULL_BELLY || species == SPECIES_MORPEKO_HANGRY;
+    case EFFECT_FAIL_IF_NOT_ARG_TYPE:
+    {
+        enum Type type = GetMoveArgType(move);
+        return GetSpeciesType(species, 0) == type || GetSpeciesType(species, 1) == type
+            || GetMonData(mon, MON_DATA_TERA_TYPE) == type;
+    }
+    default:
+        return TRUE;
+    }
+}
+
+u16 GetRandomMutationMove(struct Pokemon *mon)
+{
+    // Regular moves only: Z-Moves and Max Moves start at or above MOVES_COUNT.
+    u16 move;
+    do
+    {
+        move = 1 + Random32() % (MOVES_COUNT - 1);
+    } while (!CanLearnMutationMove(mon, move));
+    return move;
+}
+
 void RecordLearnedMoveMutation(struct Pokemon *mon)
 {
     IncrementMonTotalMutations(mon);

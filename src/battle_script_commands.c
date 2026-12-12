@@ -18169,7 +18169,7 @@ void BS_DoMutation(void)
         PrepareStringBattle(STRINGID_MUTNATURE, battler);
         break;
     case MUTATION_CHOSEN_MOVE:
-        u16 randomMove = (Random32() % (MOVES_COUNT - 1)) + 1;
+        u16 randomMove = GetRandomMutationMove(mon);
         u16 result = GiveMoveToMon(mon, randomMove);
         gMoveToLearn = randomMove;
         if (result == randomMove)

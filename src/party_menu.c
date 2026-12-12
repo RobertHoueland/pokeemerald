@@ -6033,7 +6033,7 @@ static void Task_DoMutation(u8 taskId)
             StringExpandPlaceholders(gStringVar4, gText_MutationNature);
             break;
         case MUTATION_CHOSEN_MOVE:
-            u16 randomMove = (Random32() % (MOVES_COUNT - 1)) + 1;
+            u16 randomMove = GetRandomMutationMove(mon);
             u16 result = GiveMoveToMon(mon, randomMove);
             if (result == randomMove)
             {

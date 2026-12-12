@@ -762,6 +762,7 @@ u16 GetUnionRoomTrainerPic(void);
 enum TrainerClassID GetUnionRoomTrainerClass(void);
 void CreateEnemyEventMon(void);
 enum Mutation DoMutation(struct Pokemon *mon, u16 item);
+u16 GetRandomMutationMove(struct Pokemon *mon);
 void RecordLearnedMoveMutation(struct Pokemon *mon);
 enum Mutation MutateStat(struct Pokemon *mon);
 u32 ReadStatMutationPacked(const struct Pokemon *mon);
