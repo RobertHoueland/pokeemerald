@@ -72,7 +72,6 @@
 #include "constants/weather.h"
 
 #define FRIENDSHIP_EVO_THRESHOLD ((P_FRIENDSHIP_EVO_THRESHOLD >= GEN_8) ? 160 : 220)
-#define MAX_STAT_MUTATIONS 5  // each stat can have this many mutations
 
 struct SpeciesItem
 {
@@ -1780,9 +1779,10 @@ enum Mutation DoMutation(struct Pokemon *mon, u16 item)
             // all stats are max
             return MUTATION_CHOSEN_NONE;
         }
-        CalculateMonStats(mon);
+        // Record the candy level before stat calculation
         IncrementMonTotalMutations(mon);
         Research_RecordMutation(mon, statMutation);
+        CalculateMonStats(mon);
         return statMutation;
     case MUTATION_TYPE:
         enum Type newType;
@@ -1793,7 +1793,7 @@ enum Mutation DoMutation(struct Pokemon *mon, u16 item)
         {
             newType = (enum Type)(Random32() % NUMBER_OF_MON_TYPES);
         } while (newType == currType0 || newType == currType1 || newType == currTeraType ||
-                 newType == TYPE_MYSTERY || newType == TYPE_STELLAR);
+                 newType == TYPE_NONE || newType == TYPE_MYSTERY || newType == TYPE_STELLAR);
         // Add as a tera type, used as a "3rd type" in battle
         SetMonData(mon, MON_DATA_TERA_TYPE, &newType);
         IncrementMonTotalMutations(mon);
@@ -1809,9 +1809,9 @@ enum Mutation DoMutation(struct Pokemon *mon, u16 item)
         // Unlock hidden ability
         u8 hiddenSlot = 2;
         SetMonData(mon, MON_DATA_ABILITY_NUM, &hiddenSlot);
-        CalculateMonStats(mon);
         IncrementMonTotalMutations(mon);
         Research_RecordMutation(mon, MUTATION_CHOSEN_ABILITY);
+        CalculateMonStats(mon);
         return MUTATION_CHOSEN_ABILITY;
     case MUTATION_NATURE:
         u8 currNature = GetNature(mon);
@@ -1823,9 +1823,9 @@ enum Mutation DoMutation(struct Pokemon *mon, u16 item)
         } while (currNature == newNature || currHiddenNature == newNature);
         // Add as a "hidden nature" like mints do
         SetMonData(mon, MON_DATA_HIDDEN_NATURE, &newNature);
-        CalculateMonStats(mon);
         IncrementMonTotalMutations(mon);
         Research_RecordMutation(mon, MUTATION_CHOSEN_NATURE);
+        CalculateMonStats(mon);
         return MUTATION_CHOSEN_NATURE;
     case MUTATION_MOVE:
         // The caller records the mutation only after the move is learned.
@@ -1850,9 +1850,9 @@ enum Mutation DoMutation(struct Pokemon *mon, u16 item)
             {
                 u16 randomForm = regionalForms[Random() % regionalFormCount];
                 SetMonData(mon, MON_DATA_SPECIES, &randomForm);
-                CalculateMonStats(mon);
                 IncrementMonTotalMutations(mon);
                 Research_RecordMutation(mon, MUTATION_CHOSEN_FORM);
+                CalculateMonStats(mon);
                 return MUTATION_CHOSEN_FORM;
             }
         }
@@ -1886,6 +1886,12 @@ enum Mutation DoMutation(struct Pokemon *mon, u16 item)
     default:
         return MUTATION_CHOSEN_NONE;
     }
+}
+
+static u8 GetStatMutationBonus(u32 level)
+{
+    // catch up mechanic
+    return level >= 75 ? 12 : level >= 50 ? 8 : 4;
 }
 
 static bool32 CanLearnMutationMove(struct Pokemon *mon, u16 move)
@@ -2144,12 +2150,7 @@ void CalculateMonStats(struct Pokemon *mon)
 
     u8 nature = GetMonData(mon, MON_DATA_HIDDEN_NATURE, NULL);
 
-    s8 mutScalar = 1;
-    if (level >= 75)
-        mutScalar = 3;
-    else if (level >= 50)
-        mutScalar = 2;
-    s8 mutInc = 4 * mutScalar;
+    u8 mutInc = GetStatMutationBonus(level);
 
     SetMonData(mon, MON_DATA_LEVEL, &level);
 

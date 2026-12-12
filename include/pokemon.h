@@ -701,6 +701,7 @@ extern const u16 gKyuremBlackSwapMoveTable[][2];
 #endif //P_FUSION_FORMS
 
 #define MAX_MUTATIONS 50
+#define MAX_STAT_MUTATIONS 5   // per stat
 
 #define NUM_UNOWN_FORMS 28
 

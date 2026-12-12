@@ -4130,6 +4130,14 @@ static void BufferStat(u8 *dst, u32 stat, u32 strId, u32 align)
 }
 
 
+static void BufferMutationCount(u8 *dst, u8 count, u8 cap)
+{
+    // format mutation count as "x/y", x = curr count, y = max mutations (cap)
+    dst = ConvertIntToDecimalStringN(dst, count, STR_CONV_MODE_LEFT_ALIGN, 2);
+    *dst++ = CHAR_SLASH;
+    ConvertIntToDecimalStringN(dst, cap, STR_CONV_MODE_LEFT_ALIGN, 2);
+}
+
 static void BufferAndPrintStats_HandleState(u8 mode)
 {
     u16 hp, hp2, atk, def, spA, spD, spe;
@@ -4195,6 +4203,17 @@ static void BufferAndPrintStats_HandleState(u8 mode)
         BufferStat(gStringVar3, spA, 2, 3);
         BufferStat(gStringVar4, spD, 3, 3);
         BufferStat(sStringVar5, spe, 4, 3);
+        PrintNonHPStats();
+    }
+    else if (mode == SKILL_STATE_MUTS)
+    {
+        BufferMutationCount(gStringVar4, hp, MAX_STAT_MUTATIONS);
+        PrintHPStats(mode);
+        BufferMutationCount(gStringVar1, atk, MAX_STAT_MUTATIONS);
+        BufferMutationCount(gStringVar2, def, MAX_STAT_MUTATIONS);
+        BufferMutationCount(gStringVar3, spA, MAX_STAT_MUTATIONS);
+        BufferMutationCount(gStringVar4, spD, MAX_STAT_MUTATIONS);
+        BufferMutationCount(sStringVar5, spe, MAX_STAT_MUTATIONS);
         PrintNonHPStats();
     }
     else
@@ -5433,8 +5452,8 @@ static void PrintMutationsCount(void)
     FillWindowPixelBuffer(windowId, PIXEL_FILL(0));
     PrintTextOnWindow(windowId, sText_Mutations, 8, 0, 0, 0);
     
-    ConvertIntToDecimalStringN(gStringVar1, mutationsCount, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    PrintTextOnWindow(windowId, gStringVar1, 72 - GetStringWidth(FONT_SHORT_NARROW, gStringVar1, 0), 0, 0, 0);
+    BufferMutationCount(gStringVar1, mutationsCount, MAX_MUTATIONS);
+    PrintTextOnWindow(windowId, gStringVar1, 144 - GetStringWidth(FONT_SHORT_NARROW, gStringVar1, 0), 0, 0, 0);
 }
 
 /*

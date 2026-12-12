@@ -18111,6 +18111,8 @@ void BS_LvlUpMutationCheck(void)
         if (Random32() % denominator < min(chance, denominator))
         {
             // mutation occurs
+            // not necessarily the attacker
+            PREPARE_MON_NICK_BUFFER(gBattleTextBuff1, gBattleStruct->expGetterBattlerId, monId);
             gBattleCommunication[0] = TRUE;
         }
     }
@@ -18157,7 +18159,7 @@ void BS_DoMutation(void)
         break;
     case MUTATION_CHOSEN_TYPE:
         u8 teraType = GetMonData(mon, MON_DATA_TERA_TYPE);
-        PREPARE_TYPE_BUFFER(gBattleTextBuff1, teraType);
+        PREPARE_TYPE_BUFFER(gBattleTextBuff2, teraType);
         PrepareStringBattle(STRINGID_MUTTYPE, battler);
         break;
     case MUTATION_CHOSEN_ABILITY:
@@ -18165,7 +18167,7 @@ void BS_DoMutation(void)
         break;
     case MUTATION_CHOSEN_NATURE:
         u8 nature = GetMonData(mon, MON_DATA_HIDDEN_NATURE);
-        StringCopy(gBattleTextBuff1, gNaturesInfo[nature].name);
+        StringCopy(gBattleTextBuff2, gNaturesInfo[nature].name);
         PrepareStringBattle(STRINGID_MUTNATURE, battler);
         break;
     case MUTATION_CHOSEN_MOVE:
