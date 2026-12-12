@@ -440,7 +440,8 @@ text SlateportCity_OceanicMuseum_2F_Text_MutSciIntro {
 	format("Fascinating…\p"
 	       "I couldn't help but notice your POKéMON.\p"
 		   "Their biological signatures…\p"
-		   "HAHA! This is exactly what I need for my research.")
+		   "HAHA! This is exactly what I need for my research.\p"
+		   "I give out rewards based on the combined mutations of all the POKéMON in your party.")
 }
 
 text SlateportCity_OceanicMuseum_2F_Text_MutSciNoMutations {
@@ -560,7 +561,7 @@ MutSci_Met:
 		end
 	}
 
-    msgbox(format("If you don't mind,\nmay I examine your team?"), MSGBOX_YESNO)
+    msgbox(format("Only your current party's mutations count toward rewards.\pMay I examine your team?"), MSGBOX_YESNO)
     if (var(VAR_RESULT) == 1) {
         setvar(VAR_TEMP_0, 0)
         specialvar(VAR_TEMP_0, GetPartyTotalMutations)
@@ -574,7 +575,7 @@ MutSci_Met:
         
         if (var(VAR_TEMP_0) < 5) {
 			// Nothing note worthy
-            msgbox(format("These POKéMON are genetically mutated?!"))
+            msgbox(format("Aha! I see signs of mutation!"))
         }
 
 		// 5+
