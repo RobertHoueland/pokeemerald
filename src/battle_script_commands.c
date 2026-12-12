@@ -21,7 +21,6 @@
 #include "sound.h"
 #include "pokedex.h"
 #include "recorded_battle.h"
-#include "research.h"
 #include "window.h"
 #include "reshow_battle_screen.h"
 #include "main.h"
@@ -8372,7 +8371,7 @@ static void Cmd_yesnoboxlearnmove(void)
                     SetMonMoveSlot(&gPlayerParty[gBattleStruct->expGetterMonId], gMoveToLearn, movePosition);
                     if (sResearchMutationMovePending)
                     {
-                        Research_RecordMutation(&gPlayerParty[gBattleStruct->expGetterMonId], MUTATION_CHOSEN_MOVE);
+                        RecordLearnedMoveMutation(&gPlayerParty[gBattleStruct->expGetterMonId]);
                         sResearchMutationMovePending = FALSE;
                     }
 
@@ -18065,33 +18064,7 @@ void BS_JumpIfGenConfigLowerThan(void)
 
 u8 CalculateMutationChances(struct Pokemon *mon, u8 hasMutShard)
 {
-    u16 species = GetMonData(mon, MON_DATA_SPECIES);
-    u8 chance = 2;  // default 25% chance
-
-    if (hasMutShard)
-    {
-        chance += 2;
-    }
-
-    if (species >= SPECIES_PROTO_LEGEND_START && species <= SPECIES_PROTO_LEGEND_END) {
-        // Proto legends have a higher mutation chance
-        chance += 2;
-    } else {
-        // Catch up mechanic, proto legends are exempt
-        u8 level = GetMonData(mon, MON_DATA_LEVEL);
-        u8 numMutations = GetMonTotalMutations(mon);
-        u8 expected = level / 4;
-        u8 deficit = expected - numMutations;
-
-        if (deficit >= 4) {
-            // 4 or more mutations behind expected
-            chance += 2;
-        }
-        else if (deficit >=2) {
-            // only 2 or 3 mutations behind expected
-            chance += 1;
-        }
-    }
+    u8 chance = GetBaseMutationChance(mon, hasMutShard);
 
     enum TrainerClassID trainerClass;
     trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
@@ -18135,7 +18108,7 @@ void BS_LvlUpMutationCheck(void)
         u8 denominator = 8;  // default 25% chance
         u8 chance = CalculateMutationChances(mon, item == ITEM_MUTATION_SHARD);
 
-        if (Random32() % denominator <= min(chance, 8))
+        if (Random32() % denominator < min(chance, denominator))
         {
             // mutation occurs
             gBattleCommunication[0] = TRUE;
@@ -18202,7 +18175,7 @@ void BS_DoMutation(void)
         if (result == randomMove)
         {
             // Learned immediately
-            Research_RecordMutation(mon, MUTATION_CHOSEN_MOVE);
+            RecordLearnedMoveMutation(mon);
             BattleScriptPush(cmd->nextInstr);
             gBattlescriptCurrInstr = BattleScript_LearnedNewMove;
             return; // this is needed

@@ -2294,7 +2294,8 @@ bool8 ScrCmd_checkfieldmove(struct ScriptContext *ctx)
 {
     enum FieldMove fieldMove = ScriptReadByte(ctx);
     bool32 doUnlockedCheck = ScriptReadByte(ctx);
-    u16 move;
+    u16 move, hmItem;
+    bool32 hasHM;
 
     Script_RequestEffects(SCREFF_V1);
 
@@ -2303,19 +2304,21 @@ bool8 ScrCmd_checkfieldmove(struct ScriptContext *ctx)
         return FALSE;
 
     move = FieldMove_GetMoveId(fieldMove);
-    if (gSpecialVar_Result == PARTY_SIZE && (CheckBagHasItem(ITEM_HM08, 1)))
+    hmItem = MoveToHM(move);
+    // MoveToHM also maps Secret Power to a TM; only HMs grant untaught use.
+    hasHM = hmItem >= ITEM_HM01 && hmItem <= ITEM_HM08 && CheckBagHasItem(hmItem, 1);
+    for (u32 i = 0; i < PARTY_SIZE; i++)
     {
-        for (u32 i = 0; i < PARTY_SIZE; i++)
+        u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES, NULL);
+        if (species == SPECIES_NONE)
+            break;
+        if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG)
+         && (MonKnowsMove(&gPlayerParty[i], move)
+          || (hasHM && CanLearnTeachableMove(species, move))))
         {
-            u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES, NULL);
-            if (!species)
-                break;
-            if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG) && CanLearnTeachableMove(species, move))
-            {
-                gSpecialVar_Result = i;
-                gSpecialVar_0x8004 = species;
-                break;
-            }
+            gSpecialVar_Result = i;
+            gSpecialVar_0x8004 = species;
+            break;
         }
     }
 

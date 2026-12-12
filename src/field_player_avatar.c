@@ -10,6 +10,7 @@
 #include "field_player_avatar.h"
 #include "fieldmap.h"
 #include "follower_npc.h"
+#include "item.h"
 #include "menu.h"
 #include "metatile_behavior.h"
 #include "oras_dowse.h"
@@ -1532,11 +1533,16 @@ bool8 PartyHasMonWithSurf(void)
 
     if (!TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
     {
+        bool32 hasSurfHM = CheckBagHasItem(ITEM_HM03, 1);
+
         for (i = 0; i < PARTY_SIZE; i++)
         {
-            if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == SPECIES_NONE)
+            u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+            if (species == SPECIES_NONE)
                 break;
-            if (MonKnowsMove(&gPlayerParty[i], MOVE_SURF))
+            if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG)
+             && (MonKnowsMove(&gPlayerParty[i], MOVE_SURF)
+              || (hasSurfHM && CanLearnTeachableMove(species, MOVE_SURF))))
                 return TRUE;
         }
     }

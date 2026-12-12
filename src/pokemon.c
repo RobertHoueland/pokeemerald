@@ -1828,8 +1828,7 @@ enum Mutation DoMutation(struct Pokemon *mon, u16 item)
         Research_RecordMutation(mon, MUTATION_CHOSEN_NATURE);
         return MUTATION_CHOSEN_NATURE;
     case MUTATION_MOVE:
-        IncrementMonTotalMutations(mon);
-        // Handle move learning in return function
+        // The caller records the mutation only after the move is learned.
         return MUTATION_CHOSEN_MOVE;
     case MUTATION_FORM:
         if (SpeciesHasRegionalForm(species) && !IsSpeciesRegionalForm(species))
@@ -1887,6 +1886,12 @@ enum Mutation DoMutation(struct Pokemon *mon, u16 item)
     default:
         return MUTATION_CHOSEN_NONE;
     }
+}
+
+void RecordLearnedMoveMutation(struct Pokemon *mon)
+{
+    IncrementMonTotalMutations(mon);
+    Research_RecordMutation(mon, MUTATION_CHOSEN_MOVE);
 }
 
 enum Mutation MutateStat(struct Pokemon *mon)
@@ -2032,6 +2037,25 @@ void IncrementMonStatMutation(struct Pokemon *mon, u8 statIndex)
 }
 
 // Total mutations for a given mon
+// Chance out of 8, before battle-specific bonuses.
+u8 GetBaseMutationChance(struct Pokemon *mon, bool32 hasMutShard)
+{
+    u16 species = GetMonData(mon, MON_DATA_SPECIES);
+    u8 chance = hasMutShard ? 4 : 2;
+
+    if (species >= SPECIES_PROTO_LEGEND_START && species <= SPECIES_PROTO_LEGEND_END)
+        return chance + 2;
+
+    s32 expected = GetMonData(mon, MON_DATA_LEVEL) / 4;
+    s32 deficit = expected - GetMonTotalMutations(mon);
+    if (deficit >= 4)
+        chance += 2;
+    else if (deficit >= 2)
+        chance += 1;
+
+    return chance;
+}
+
 u8 GetMonTotalMutations(const struct Pokemon *mon)
 {
     u8 sum = 0;
@@ -2082,10 +2106,10 @@ void CalculateMonStats(struct Pokemon *mon)
     u8 nature = GetMonData(mon, MON_DATA_HIDDEN_NATURE, NULL);
 
     s8 mutScalar = 1;
-    if (level >= 50)
-        mutScalar = 2;
-    else if (level >= 75)
+    if (level >= 75)
         mutScalar = 3;
+    else if (level >= 50)
+        mutScalar = 2;
     s8 mutInc = 4 * mutScalar;
 
     SetMonData(mon, MON_DATA_LEVEL, &level);

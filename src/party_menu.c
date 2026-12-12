@@ -55,7 +55,6 @@
 #include "pokemon_storage_system.h"
 #include "pokemon_summary_screen.h"
 #include "region_map.h"
-#include "research.h"
 #include "reshow_battle_screen.h"
 #include "scanline_effect.h"
 #include "script.h"
@@ -2846,8 +2845,11 @@ static u8 CreateLevelUpStatsWindow(void)
 
 static void RemoveLevelUpStatsWindow(void)
 {
-    ClearWindowTilemap(sPartyMenuInternal->windowId[0]);
-    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
+    if (sPartyMenuInternal->windowId[0] != WINDOW_NONE)
+    {
+        ClearWindowTilemap(sPartyMenuInternal->windowId[0]);
+        PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
+    }
 }
 
 static void SetPartyMonSelectionActions(struct Pokemon *mons, u8 slotId, u8 action)
@@ -2874,49 +2876,63 @@ static void SetPartyMonSelectionActions(struct Pokemon *mons, u8 slotId, u8 acti
 static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
 {
     u8 i, j;
+    static const u8 sHmPriority[] =
+    {
+        FIELD_MOVE_FLY, FIELD_MOVE_FLASH, FIELD_MOVE_SURF, FIELD_MOVE_CUT,
+        FIELD_MOVE_ROCK_SMASH, FIELD_MOVE_STRENGTH, FIELD_MOVE_DIVE, FIELD_MOVE_WATERFALL,
+    };
+    u8 learnedFieldMoves[MAX_MON_MOVES];
+    u8 numLearnedFieldMoves = 0;
+    bool8 seenFieldMoves[FIELD_MOVES_COUNT] = {FALSE};
+    u8 actionLimit = ARRAY_COUNT(sPartyMenuInternal->actions) - 1; // Reserve Cancel.
 
-    sPartyMenuInternal->numActions = 0;
-    AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SUMMARY);
+    if (!InBattlePike())
+    {
+        actionLimit--; // Reserve Item/Mail.
+        if (GetMonData(&mons[1], MON_DATA_SPECIES) != SPECIES_NONE)
+            actionLimit--; // Reserve Switch.
+    }
 
-    if (P_PARTY_MOVE_RELEARNER
-     && (GetMonData(&mons[slotId], MON_DATA_SPECIES)
-     && (GetNumberOfLevelUpMoves(&mons[slotId]) || GetNumberOfEggMoves(&mons[slotId])
-     || GetNumberOfTMMoves(&mons[slotId]) || GetNumberOfTutorMoves(&mons[slotId]))))
-        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SUB_MOVES);
-
-    // Add field moves to action list
+    // Learned moves take priority, regardless of HM ownership or teachability.
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
         for (j = 0; j != FIELD_MOVES_COUNT; j++)
         {
             if (GetMonData(&mons[slotId], i + MON_DATA_MOVE1) == FieldMove_GetMoveId(j))
             {
-                // If Mon already knows FLY and the HM is in the bag, prevent it from being added to action list
-                if (FieldMove_GetMoveId(j) != MOVE_FLY || !CheckBagHasItem(ITEM_HM_FLY, 1)){
-                    // If Mon already knows FLASH and the HM is in the bag, prevent it from being added to action list
-                    if (FieldMove_GetMoveId(j) != MOVE_FLASH || !CheckBagHasItem(ITEM_HM_FLASH, 1)){ 
-                        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
-                    }
+                if (!seenFieldMoves[j])
+                {
+                    learnedFieldMoves[numLearnedFieldMoves++] = j;
+                    seenFieldMoves[j] = TRUE;
                 }
                 break;
             }
         }
     }
 
-    // If Mon can learn HM and action list has space, add to action list
-    if (sPartyMenuInternal->numActions < 5 &&
-        (CanTeachMove(&mons[slotId], MOVE_FLY) == CAN_LEARN_MOVE || 
-         CanTeachMove(&mons[slotId], MOVE_FLY) == ALREADY_KNOWS_MOVE) &&
-        CheckBagHasItem(ITEM_HM_FLY, 1))
+    sPartyMenuInternal->numActions = 0;
+    AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SUMMARY);
+
+    // Keep the optional relearner only when all learned field moves still fit.
+    if (P_PARTY_MOVE_RELEARNER
+     && sPartyMenuInternal->numActions + numLearnedFieldMoves < actionLimit
+     && (GetMonData(&mons[slotId], MON_DATA_SPECIES)
+     && (GetNumberOfLevelUpMoves(&mons[slotId]) || GetNumberOfEggMoves(&mons[slotId])
+     || GetNumberOfTMMoves(&mons[slotId]) || GetNumberOfTutorMoves(&mons[slotId]))))
+        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SUB_MOVES);
+
+    for (i = 0; i < numLearnedFieldMoves && sPartyMenuInternal->numActions < actionLimit; i++)
+        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, learnedFieldMoves[i] + MENU_FIELD_MOVES);
+
+    // Fill spare slots with untaught HMs, keeping Fly and Flash first.
+    for (i = 0; i < ARRAY_COUNT(sHmPriority) && sPartyMenuInternal->numActions < actionLimit; i++)
     {
-        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, 5 + MENU_FIELD_MOVES);
-    }
-    if (sPartyMenuInternal->numActions < 5 &&
-        (CanTeachMove(&mons[slotId], MOVE_FLASH) == CAN_LEARN_MOVE || 
-         CanTeachMove(&mons[slotId], MOVE_FLASH) == ALREADY_KNOWS_MOVE) &&
-        CheckBagHasItem(ITEM_HM_FLASH, 1))
-    {
-        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, 1 + MENU_FIELD_MOVES);
+        u8 fieldMove = sHmPriority[i];
+        u16 move = FieldMove_GetMoveId(fieldMove);
+
+        if (!seenFieldMoves[fieldMove] && CheckBagHasItem(MoveToHM(move), 1)
+         && CanTeachMove(&mons[slotId], move) == CAN_LEARN_MOVE)
+            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, fieldMove + MENU_FIELD_MOVES);
     }
 
     if (!InBattlePike())
@@ -5730,7 +5746,7 @@ static void Task_PartyMenuReplaceMove(u8 taskId)
         move = gPartyMenu.data1;
         SetMonMoveSlot(mon, move, GetMoveSlotToReplace());
         if (gPartyMenu.learnMoveState == 3)
-            Research_RecordMutation(mon, MUTATION_CHOSEN_MOVE);
+            RecordLearnedMoveMutation(mon);
         Task_LearnedMove(taskId);
     }
 }
@@ -5902,6 +5918,8 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
         }
         else
         {
+            sInitialLevel = 0;
+            sFinalLevel = 0;
             PlaySE(SE_USE_ITEM);
             gPartyMenuUseExitCallback = FALSE;
             ConvertIntToDecimalStringN(gStringVar2, sExpCandyExperienceTable[holdEffectParam - 1], STR_CONV_MODE_LEFT_ALIGN, 6);
@@ -5933,39 +5951,13 @@ static void TryMutationAfterLevelUp(u8 taskId)
         struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
         u8 totalMutations = GetMonTotalMutations(mon);
         u16 item = GetMonData(mon, MON_DATA_HELD_ITEM);
-        u16 species = GetMonData(mon, MON_DATA_SPECIES);
 
         if (totalMutations < MAX_MUTATIONS && item != ITEM_GENE_LOCK)
         {
             u8 denominator = 8;  // default 25% chance
-            u8 chance = 2;
+            u8 chance = GetBaseMutationChance(mon, item == ITEM_MUTATION_SHARD);
 
-            if (item == ITEM_MUTATION_SHARD)
-            {
-                chance += 2;
-            }
-
-            if (species >= SPECIES_PROTO_LEGEND_START && species <= SPECIES_PROTO_LEGEND_END) {
-                // Proto legends have a higher mutation chance
-                chance += 2;
-            } else {
-                // Catch up mechanic, proto legends are exempt
-                u8 level = GetMonData(mon, MON_DATA_LEVEL);
-                u8 numMutations = GetMonTotalMutations(mon);
-                u8 expected = level / 4;
-                u8 deficit = expected - numMutations;
-                
-                if (deficit >= 4) {
-                    // 4 or more mutations behind expected
-                    chance += 2;
-                }
-                else if (deficit >=2) {
-                    // only 2 or 3 mutations behind expected
-                    chance += 1;
-                }
-            }
-
-            if (Random32() % denominator <= min(chance, 8))
+            if (Random32() % denominator < min(chance, denominator))
             {
                 // mutation occurs
                 RemoveLevelUpStatsWindow();
@@ -6041,12 +6033,12 @@ static void Task_DoMutation(u8 taskId)
             StringExpandPlaceholders(gStringVar4, gText_MutationNature);
             break;
         case MUTATION_CHOSEN_MOVE:
-            u16 randomMove = (Random32() % MOVES_COUNT - 1) + 1;
+            u16 randomMove = (Random32() % (MOVES_COUNT - 1)) + 1;
             u16 result = GiveMoveToMon(mon, randomMove);
             if (result == randomMove)
             {
                 // Learned immediately
-                Research_RecordMutation(mon, MUTATION_CHOSEN_MOVE);
+                RecordLearnedMoveMutation(mon);
                 StringCopy(gStringVar2, GetMoveName(randomMove));
                 StringExpandPlaceholders(gStringVar4, gText_PkmnLearnedMove3); 
                 gPartyMenu.data1 = randomMove;
