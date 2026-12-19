@@ -83,16 +83,18 @@ VerdanturfTown_WandasHouse_EventScript_WallysAuntEverGrande::
 	end
 
 VerdanturfTown_WandasHouse_Text_StrongerSpeech:
-	.string "WALLY: I lost to you, {PLAYER}, but I'm\n"
-	.string "not feeling down anymore.\p"
-	.string "Because I have a new purpose in life.\n"
-	.string "Together with my RALTS, I'm going\l"
-	.string "to challenge POKéMON GYMS and become\l"
-	.string "a great TRAINER.\p"
-	.string "Please watch me, {PLAYER}.\n"
-	.string "I'm going to be stronger than you.\p"
-	.string "When I do, I'm going to challenge you\n"
-	.string "to another battle.$"
+	.string "WALLY: After RALTS had its first\n"
+	.string "mutation, I kept checking to see\l"
+	.string "if anything else had changed.\p"
+	.string "Then one day, on our walk, RALTS\n"
+	.string "sat down in the grass as usual.\p"
+	.string "That's where we always stop so\n"
+	.string "I can catch my breath.\p"
+	.string "Only this time, I wasn't tired!\n"
+	.string "I had to call RALTS to catch up!\p"
+	.string "Hehe… I was so busy watching\n"
+	.string "RALTS, I didn't notice how much\l"
+	.string "I'd changed, too.$"
 
 VerdanturfTown_WandasHouse_Text_StrongerSpeechShort:
 	.string "WALLY: Please watch me, {PLAYER}.\n"

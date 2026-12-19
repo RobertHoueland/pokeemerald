@@ -2617,13 +2617,12 @@ MatchCall_Text_Wally4::
 
 MatchCall_Text_Wally5::
 	.string "WALLY: {PLAYER}? It's awesome!\n"
-	.string "That RALTS we caught together?\l"
-	.string "It evolved, {PLAYER}!\p"
-	.string "Maybe I'm talented…\p"
-	.string "Oh, but I shouldn't get a big head\n"
-	.string "like that!\p"
-	.string "After all, it's the POKéMON that\n"
-	.string "should be praised!$"
+	.string "My RALTS evolved!\p"
+	.string "For a moment I wondered if it\n"
+	.string "could still use ELECTROWEB.\p"
+	.string "Then a ZUBAT zipped past us…\p"
+	.string "I didn't even have to say a word!\n"
+	.string "Out came the web!$"
 
 MatchCall_Text_Wally6::
 	.string "… … … … … …\n"

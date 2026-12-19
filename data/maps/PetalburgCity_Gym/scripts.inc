@@ -1224,8 +1224,8 @@ PetalburgCity_Gym_EventScript_GymStatue::
 PetalburgCity_Gym_Text_DadYoureHereWithYourPokemon:
 	.string "DAD: {PLAYER}! Your own POKéMON!\n"
 	.string "Your journey's really begun.\p"
-	.string "A boy named WALLY just set off to\n"
-	.string "catch his first POKéMON, too.\p"
+	.string "A boy named WALLY just showed me\n"
+	.string "his first POKéMON, a RALTS.\p"
 	.string "Earn your first BADGE in RUSTBORO.\n"
 	.string "Challenge me once you have four!$"
 
@@ -1233,6 +1233,12 @@ PetalburgCity_Gym_Text_DadWait:
 	.string "DAD: {PLAYER}! Wait just a moment!$"
 
 PetalburgCity_Gym_Text_DadResearchLog:
+	.string "That RALTS has an unusual genetic\n"
+	.string "signature.\p"
+	.string "As it grows, it might learn a move\n"
+	.string "you'd never expect from a RALTS!\p"
+	.string "We call a change like that a\n"
+	.string "mutation.\p"
 	.string "BIRCH asked me to give you this\n"
 	.string "RESEARCH LOG.\p"
 	.string "Open RESEARCH in the START menu\n"

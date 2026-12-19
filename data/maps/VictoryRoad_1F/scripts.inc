@@ -121,13 +121,14 @@ VictoryRoad_1F_EventScript_Katelynn::
 VictoryRoad_1F_Text_WallyNotGoingToLoseAnymore:
 	.string "WALLY: Hi! {PLAYER}!\p"
 	.string "I bet you're surprised to see me here!\p"
-	.string "I made it all the way here, and it's\n"
-	.string "all thanks to you!\p"
-	.string "{PLAYER}, losing to you that time\n"
-	.string "made me stronger!\p"
-	.string "But I'm not going to lose anymore!\p"
-	.string "I'm going to win! For the POKéMON who\n"
-	.string "gave me courage and strength!\p"
+	.string "Remember how scared I was when\n"
+	.string "I saw sparks on RALTS's hands?\p"
+	.string "Now, we've learned to work together.\p"
+	.string "It's still the same RALTS I caught\n"
+	.string "near PETALBURG.\p"
+	.string "We just had to learn how to grow\n"
+	.string "together!\p"
+	.string "{PLAYER}, this time we're going to win!\p"
 	.string "Okay… Here I come!$"
 
 VictoryRoad_1F_Text_WallyEntranceDefeat:
@@ -141,8 +142,8 @@ VictoryRoad_1F_Text_WallyPostEntranceBattle:
 
 VictoryRoad_1F_Text_WallyIntro:
 	.string "WALLY: Hi! {PLAYER}!\p"
-	.string "I've gotten stronger since that last\n"
-	.string "time! I wanted to show you, {PLAYER}!\p"
+	.string "GARDEVOIR and I have been practicing!\n"
+	.string "Watch out for our ELECTROWEB!\p"
 	.string "Okay… Here I come!$"
 
 VictoryRoad_1F_Text_WallyDefeat:

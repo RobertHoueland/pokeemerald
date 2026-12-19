@@ -485,10 +485,14 @@ MauvilleCity_Text_WallyWeCanBeatAnyone:
 MauvilleCity_Text_WallyWillYouBattleMe:
 	.string "WALLY: You're {PLAYER}, right?\n"
 	.string "NORMAN told me about you! I'm WALLY.\p"
-	.string "I've been training with my RALTS,\n"
-	.string "and we've gotten really strong.\p"
-	.string "{PLAYER}, I want you and my UNCLE to\n"
-	.string "understand that.\p"
+	.string "Guess what? My RALTS had its\n"
+	.string "very first mutation!\p"
+	.string "There were sparks all over its\n"
+	.string "hands. I thought it was hurt…\p"
+	.string "Then it stretched them apart,\n"
+	.string "and out came an ELECTROWEB!\p"
+	.string "I want UNCLE to see how strong\n"
+	.string "we are now!\p"
 	.string "{PLAYER}, please, will you have\n"
 	.string "a battle with me?$"
 
@@ -524,9 +528,10 @@ MauvilleCity_Text_WallyIllGoBackToVerdanturf:
 MauvilleCity_Text_ThankYouNotEnoughToBattle:
 	.string "{PLAYER}, thank you.\n"
 	.string "Being a TRAINER is tough, isn't it?\p"
-	.string "It's not enough just to have POKéMON\n"
-	.string "and make them battle. That isn't what\l"
-	.string "being a real TRAINER is about.$"
+	.string "I was so eager to show off that\n"
+	.string "ELECTROWEB…\p"
+	.string "I never even thought about when\n"
+	.string "to use it.$"
 
 MauvilleCity_Text_UncleNoNeedToBeDown:
 	.string "UNCLE: WALLY, there's no need to be so\n"
