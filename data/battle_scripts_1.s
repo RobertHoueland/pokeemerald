@@ -4752,11 +4752,16 @@ BattleScript_LevelUp::
 	printstring STRINGID_PKMNGREWTOLV
 	setbyte sLVLBOX_STATE, 0
 	drawlvlupbox
+BattleScript_NextGainedLevel::
 	lvluptrymutation
 	jumpifbyte CMP_NOT_EQUAL, gBattleCommunication, TRUE, BattleScript_SkipMutation
+	waitfanfare
 	fanfare MUS_OBTAIN_ITEM
 	printstring STRINGID_MONMUTATED
+	waitstate
 	dobattlemutation BS_SCRIPTING
+	waitmessage B_WAIT_TIME_LONG
+	waitfanfare
 BattleScript_SkipMutation:
 	handlelearnnewmove BattleScript_LearnedNewMove, BattleScript_LearnMoveReturn, TRUE
 	goto BattleScript_AskToLearnMove

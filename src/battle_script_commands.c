@@ -75,6 +75,7 @@
 #include "load_save.h"
 #include "test/test_runner_battle.h"
 
+extern const u8 BattleScript_NextGainedLevel[];
 extern const u8 BattleScript_LearnedNewMove[];
 extern const u8 BattleScript_AskToLearnMove[];
 extern const enum TrainerClassID GetTrainerClassFromId(u16 trainerId);
@@ -4789,7 +4790,6 @@ static void Cmd_getexp(void)
                 gBattleResources->beforeLvlUp->stats[STAT_SPATK] = GetMonData(&gPlayerParty[*expMonId], MON_DATA_SPATK);
                 gBattleResources->beforeLvlUp->stats[STAT_SPDEF] = GetMonData(&gPlayerParty[*expMonId], MON_DATA_SPDEF);
                 gBattleResources->beforeLvlUp->level             = currLvl;
-                gBattleResources->beforeLvlUp->learnMultipleMoves = FALSE;
 
                 BtlController_EmitExpUpdate(gBattleStruct->expGetterBattlerId, B_COMM_TO_CONTROLLER, *expMonId, gBattleStruct->battlerExpReward);
                 MarkBattlerForControllerExec(gBattleStruct->expGetterBattlerId);
@@ -8207,48 +8207,33 @@ static void Cmd_handlelearnnewmove(void)
 {
     CMD_ARGS(const u8 *learnedMovePtr, const u8 *nothingToLearnPtr, bool8 isFirstMove);
 
-    // Reaching here means a mutation move was declined
-    sResearchMutationMovePending = FALSE;
-
-    u16 learnMove = MOVE_NONE;
+    struct StatsArray *before = gBattleResources->beforeLvlUp;
     u32 monId = gBattleStruct->expGetterMonId;
-    u32 currLvl = GetMonData(&gPlayerParty[monId], MON_DATA_LEVEL);
-    
-    // If the mon is about to evolve, skip the move learning
-    u16 targetSpecies = GetEvolutionTargetSpecies(&gPlayerParty[monId], EVO_MODE_NORMAL, ITEM_NONE, NULL, NULL, CHECK_EVO);
-    if (targetSpecies != SPECIES_NONE)
+    struct Pokemon *mon = &gPlayerParty[monId];
+    u32 currLvl = GetMonData(mon, MON_DATA_LEVEL);
+    bool32 firstMove = cmd->isFirstMove;
+    u16 learnMove;
+
+    // Mutation prompts share the move loop. Return to BS_DoMutation's
+    // continuation before starting this level's ordinary learnset.
+    sResearchMutationMovePending = FALSE;
+    if (!firstMove && !before->moveLearningStarted)
     {
-        // The evolution will handle the move learning
         gBattlescriptCurrInstr = cmd->nothingToLearnPtr;
         return;
     }
 
-    if (!gBattleResources->beforeLvlUp->learnMultipleMoves && gBattleResources->beforeLvlUp->level != (currLvl - 1))
-        gBattleResources->beforeLvlUp->learnMultipleMoves = TRUE;
+    before->moveLearningStarted = TRUE;
+    // Finish the current species' learnset even on the evolution level.
+    learnMove = MonTryLearningNewMoveAtLevel(mon, firstMove, before->level);
+    while (learnMove == MON_ALREADY_KNOWS_MOVE)
+        learnMove = MonTryLearningNewMoveAtLevel(mon, FALSE, before->level);
 
-    if (B_LEVEL_UP_NOTIFICATION >= GEN_9 && gBattleResources->beforeLvlUp->learnMultipleMoves)
+    if (learnMove == MOVE_NONE && before->level < currLvl && !RECORDED_WILD_BATTLE)
     {
-        while (gBattleResources->beforeLvlUp->level <= currLvl)
-        {
-            learnMove = MonTryLearningNewMoveAtLevel(&gPlayerParty[monId], cmd->isFirstMove, gBattleResources->beforeLvlUp->level);
-
-            while (learnMove == MON_ALREADY_KNOWS_MOVE)
-                learnMove = MonTryLearningNewMoveAtLevel(&gPlayerParty[monId], FALSE, gBattleResources->beforeLvlUp->level);
-
-            if (learnMove != MOVE_NONE)
-                break;
-
-            gBattleResources->beforeLvlUp->level++;
-        }
+        gBattlescriptCurrInstr = BattleScript_NextGainedLevel;
     }
-    else
-    {
-        learnMove = MonTryLearningNewMove(&gPlayerParty[monId], cmd->isFirstMove);
-        while (learnMove == MON_ALREADY_KNOWS_MOVE)
-            learnMove = MonTryLearningNewMove(&gPlayerParty[monId], FALSE);
-    }
-
-    if (learnMove == MOVE_NONE || RECORDED_WILD_BATTLE)
+    else if (learnMove == MOVE_NONE || RECORDED_WILD_BATTLE)
     {
         gBattlescriptCurrInstr = cmd->nothingToLearnPtr;
     }
@@ -8277,6 +8262,15 @@ static void Cmd_handlelearnnewmove(void)
 
         gBattlescriptCurrInstr = cmd->learnedMovePtr;
     }
+}
+
+// Research must record the crossed level, even after the replacement UI.
+static void RecordBattleMoveMutation(struct Pokemon *mon)
+{
+    u8 finalLevel = mon->level;
+    mon->level = gBattleResources->beforeLvlUp->level;
+    RecordLearnedMoveMutation(mon);
+    mon->level = finalLevel;
 }
 
 static void Cmd_yesnoboxlearnmove(void)
@@ -8371,7 +8365,7 @@ static void Cmd_yesnoboxlearnmove(void)
                     SetMonMoveSlot(&gPlayerParty[gBattleStruct->expGetterMonId], gMoveToLearn, movePosition);
                     if (sResearchMutationMovePending)
                     {
-                        RecordLearnedMoveMutation(&gPlayerParty[gBattleStruct->expGetterMonId]);
+                        RecordBattleMoveMutation(&gPlayerParty[gBattleStruct->expGetterMonId]);
                         sResearchMutationMovePending = FALSE;
                     }
 
@@ -18100,13 +18094,20 @@ void BS_LvlUpMutationCheck(void)
     u8 totalMutations = GetMonTotalMutations(mon);
     u16 item = GetMonData(mon, MON_DATA_HELD_ITEM);
 
-    // track if mutation will happen
+    // The EXP controller already applied the full gain. Advance once per
+    // crossed level, never when resuming a move prompt at the same level.
+    struct StatsArray *before = gBattleResources->beforeLvlUp;
+    before->level++;
+    before->moveLearningStarted = FALSE;
     gBattleCommunication[0] = FALSE;
 
     if (totalMutations < MAX_MUTATIONS && item != ITEM_GENE_LOCK)
     {
         u8 denominator = 8;  // default 25% chance
+        u8 finalLevel = mon->level;
+        mon->level = before->level;
         u8 chance = CalculateMutationChances(mon, item == ITEM_MUTATION_SHARD);
+        mon->level = finalLevel;
 
         if (Random32() % denominator < min(chance, denominator))
         {
@@ -18132,10 +18133,15 @@ void BS_DoMutation(void)
 
     enum Mutation mutationType = MUTATION_CHOSEN_NONE;
     sResearchMutationMovePending = FALSE;
+    // Use the crossed level for Research, but never leave it on the mon
+    // while waiting for battle text, animations or the move selection UI.
+    u8 finalLevel = mon->level;
+    mon->level = gBattleResources->beforeLvlUp->level;
     while (mutationType == MUTATION_CHOSEN_NONE)
     {
         mutationType = DoMutation(mon, item);
     }
+    mon->level = finalLevel;
 
     switch (mutationType)
     {
@@ -18177,7 +18183,7 @@ void BS_DoMutation(void)
         if (result == randomMove)
         {
             // Learned immediately
-            RecordLearnedMoveMutation(mon);
+            RecordBattleMoveMutation(mon);
             BattleScriptPush(cmd->nextInstr);
             gBattlescriptCurrInstr = BattleScript_LearnedNewMove;
             return; // this is needed

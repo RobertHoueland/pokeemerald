@@ -4507,7 +4507,7 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
                             if (targetSpecies != SPECIES_NONE)
                             {
                                 GetEvolutionTargetSpecies(mon, EVO_MODE_ITEM_USE, item, NULL, &canStopEvo, DO_EVO);
-                                BeginEvolutionScene(mon, targetSpecies, canStopEvo, partyIndex);
+                                BeginEvolutionScene(mon, targetSpecies, canStopEvo, partyIndex, FALSE);
                                 return FALSE;
                             }
                         }
@@ -7433,7 +7433,20 @@ bool32 DoesSpeciesHaveFormChangeMethod(u16 species, enum FormChanges method)
     return FALSE;
 }
 
-u16 MonTryLearningNewMoveEvolution(struct Pokemon *mon, bool8 firstMove)
+static bool32 WasOfferedOnLevelUp(u16 previousSpecies, u8 level, u16 move)
+{
+    if (previousSpecies == SPECIES_NONE)
+        return FALSE;
+
+    const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(previousSpecies);
+    for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
+        if (learnset[i].level == level && learnset[i].move == move)
+            return TRUE;
+
+    return FALSE;
+}
+
+u16 MonTryLearningNewMoveEvolution(struct Pokemon *mon, bool8 firstMove, u16 previousSpecies)
 {
     u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
     u8 level = GetMonData(mon, MON_DATA_LEVEL, NULL);
@@ -7449,8 +7462,10 @@ u16 MonTryLearningNewMoveEvolution(struct Pokemon *mon, bool8 firstMove)
     }
     while(learnset[sLearningMoveTableID].move != LEVEL_UP_MOVE_END)
     {
-        while ((learnset[sLearningMoveTableID].level == 0 || learnset[sLearningMoveTableID].level == level)
-             && !(P_EVOLUTION_LEVEL_1_LEARN >= GEN_8 && learnset[sLearningMoveTableID].level == 1))
+        // Don't repeat a final-level offer, even if the player declined it.
+        if ((learnset[sLearningMoveTableID].level == 0 || learnset[sLearningMoveTableID].level == level)
+            && !(P_EVOLUTION_LEVEL_1_LEARN >= GEN_8 && learnset[sLearningMoveTableID].level == 1)
+            && !WasOfferedOnLevelUp(previousSpecies, level, learnset[sLearningMoveTableID].move))
         {
             gMoveToLearn = learnset[sLearningMoveTableID].move;
             sLearningMoveTableID++;
@@ -7498,9 +7513,9 @@ void TryScriptEvolution(void)
             GetEvolutionTargetSpecies(&gPlayerParty[i], EVO_MODE_SCRIPT_TRIGGER, 0, NULL, &canStopEvo, DO_EVO);
             sTriedEvolving |= 1u << i;
             if(gMain.callback2 == TryScriptEvolution) // This fixes small graphics glitches.
-                EvolutionScene(&gPlayerParty[i], targetSpecies, canStopEvo, i);
+                EvolutionScene(&gPlayerParty[i], targetSpecies, canStopEvo, i, FALSE);
             else
-                BeginEvolutionScene(&gPlayerParty[i], targetSpecies, canStopEvo, i);
+                BeginEvolutionScene(&gPlayerParty[i], targetSpecies, canStopEvo, i, FALSE);
 
             if (tryMultiple)
                 gCB2_AfterEvolution = TryScriptEvolution;
@@ -7529,9 +7544,9 @@ void TrySpecialOverworldEvo(void)
             GetEvolutionTargetSpecies(&gPlayerParty[i], EVO_MODE_OVERWORLD_SPECIAL, 0, NULL, &canStopEvo, DO_EVO);
             sTriedEvolving |= 1u << i;
             if(gMain.callback2 == TrySpecialOverworldEvo) // This fixes small graphics glitches.
-                EvolutionScene(&gPlayerParty[i], targetSpecies, canStopEvo, i);
+                EvolutionScene(&gPlayerParty[i], targetSpecies, canStopEvo, i, FALSE);
             else
-                BeginEvolutionScene(&gPlayerParty[i], targetSpecies, canStopEvo, i);
+                BeginEvolutionScene(&gPlayerParty[i], targetSpecies, canStopEvo, i, FALSE);
 
             if (tryMultiple)
                 gCB2_AfterEvolution = TrySpecialOverworldEvo;

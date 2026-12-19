@@ -159,6 +159,7 @@ static void CB2_BeginEvolutionScene(void)
 #define tCanStop            data[3]
 #define tBits               data[3]
 #define tLearnsFirstMove    data[4]
+#define tProcessedLevelMoves data[5]
 #define tLearnMoveState     data[6]
 #define tLearnMoveYesState  data[7]
 #define tLearnMoveNoState   data[8]
@@ -188,25 +189,27 @@ static void Task_BeginEvolutionScene(u8 taskId)
             postEvoSpecies = gTasks[taskId].tPostEvoSpecies;
             canStopEvo = gTasks[taskId].tCanStop;
             partyId = gTasks[taskId].tPartyId;
+            bool8 processedLevelMoves = gTasks[taskId].tProcessedLevelMoves;
 
             DestroyTask(taskId);
-            EvolutionScene(mon, postEvoSpecies, canStopEvo, partyId);
+            EvolutionScene(mon, postEvoSpecies, canStopEvo, partyId, processedLevelMoves);
         }
         break;
     }
 }
 
-void BeginEvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 canStopEvo, u8 partyId)
+void BeginEvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 canStopEvo, u8 partyId, bool8 processedLevelMoves)
 {
     u8 taskId = CreateTask(Task_BeginEvolutionScene, 0);
     gTasks[taskId].tState = 0;
     gTasks[taskId].tPostEvoSpecies = postEvoSpecies;
     gTasks[taskId].tCanStop = canStopEvo;
     gTasks[taskId].tPartyId = partyId;
+    gTasks[taskId].tProcessedLevelMoves = processedLevelMoves;
     SetMainCallback2(CB2_BeginEvolutionScene);
 }
 
-void EvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 canStopEvo, u8 partyId)
+void EvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 canStopEvo, u8 partyId, bool8 processedLevelMoves)
 {
     u8 name[POKEMON_NAME_BUFFER_SIZE];
     u16 currSpecies;
@@ -290,6 +293,7 @@ void EvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 canStopEvo, u
     LoadEvoSparkleSpriteAndPal();
 
     sEvoStructPtr->evoTaskId = id = CreateTask(Task_EvolutionScene, 0);
+    gTasks[id].tProcessedLevelMoves = processedLevelMoves;
     gTasks[id].tState = 0;
     gTasks[id].tPreEvoSpecies = currSpecies;
     gTasks[id].tPostEvoSpecies = postEvoSpecies;
@@ -789,8 +793,9 @@ static void Task_EvolutionScene(u8 taskId)
     case EVOSTATE_TRY_LEARN_MOVE:
         if (!IsTextPrinterActive(0))
         {
-            var = MonTryLearningNewMoveEvolution(mon, gTasks[taskId].tLearnsFirstMove);
-            if (var != MOVE_NONE && !gTasks[taskId].tEvoWasStopped)
+            u16 previousSpecies = gTasks[taskId].tProcessedLevelMoves ? gTasks[taskId].tPreEvoSpecies : SPECIES_NONE;
+            var = gTasks[taskId].tEvoWasStopped ? MOVE_NONE : MonTryLearningNewMoveEvolution(mon, gTasks[taskId].tLearnsFirstMove, previousSpecies);
+            if (var != MOVE_NONE)
             {
                 u8 nickname[POKEMON_NAME_BUFFER_SIZE];
                 if (!(gTasks[taskId].tBits & TASK_BIT_LEARN_MOVE))
@@ -1221,7 +1226,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
     case T_EVOSTATE_TRY_LEARN_MOVE:
         if (!IsTextPrinterActive(0) && IsFanfareTaskInactive() == TRUE)
         {
-            var = MonTryLearningNewMoveEvolution(mon, gTasks[taskId].tLearnsFirstMove);
+            var = MonTryLearningNewMoveEvolution(mon, gTasks[taskId].tLearnsFirstMove, SPECIES_NONE);
             if (var != MOVE_NONE && !gTasks[taskId].tEvoWasStopped)
             {
                 u8 nickname[POKEMON_NAME_BUFFER_SIZE];
@@ -1459,6 +1464,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
 #undef tCanStop
 #undef tBits
 #undef tLearnsFirstMove
+#undef tProcessedLevelMoves
 #undef tLearnMoveState
 #undef tLearnMoveYesState
 #undef tLearnMoveNoState

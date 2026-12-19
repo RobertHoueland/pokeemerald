@@ -421,7 +421,8 @@ static void Task_HandleStopLearningMoveYesNoInput(u8);
 static void Task_TryLearningNextMoveAfterText(u8);
 static void BufferMonStatsToTaskData(struct Pokemon *, s16 *);
 static void UpdateMonDisplayInfoAfterRareCandy(u8, struct Pokemon *);
-static void TryMutationAfterLevelUp(u8 taskId);
+static void Task_StartCandyLevels(u8 taskId);
+static void TryCandyLevelMoves(u8 taskId, bool32 firstMove);
 static void Task_DoMutation(u8 taskId);
 static void Task_DisplayLevelUpStatsPg1(u8);
 static void DisplayLevelUpStatsPg1(u8);
@@ -5746,7 +5747,12 @@ static void Task_PartyMenuReplaceMove(u8 taskId)
         move = gPartyMenu.data1;
         SetMonMoveSlot(mon, move, GetMoveSlotToReplace());
         if (gPartyMenu.learnMoveState == 3)
+        {
+            // Returning from the summary restored the final level for display
+            SetMonData(mon, MON_DATA_LEVEL, &sInitialLevel);
             RecordLearnedMoveMutation(mon);
+            SetMonData(mon, MON_DATA_LEVEL, &sFinalLevel);
+        }
         Task_LearnedMove(taskId);
     }
 }
@@ -5799,10 +5805,10 @@ static void Task_HandleStopLearningMoveYesNoInput(u8 taskId)
         StringCopy(gStringVar2, GetMoveName(gPartyMenu.data1));
         StringExpandPlaceholders(gStringVar4, gText_MoveNotLearned);
         DisplayPartyMenuMessage(gStringVar4, TRUE);
-        if (gPartyMenu.learnMoveState == 1 || gPartyMenu.learnMoveState == 3)
-        {
+        if (gPartyMenu.learnMoveState == 3)
+            gTasks[taskId].func = Task_TryLearnNewMoves;
+        else if (gPartyMenu.learnMoveState == 1)
             gTasks[taskId].func = Task_TryLearningNextMoveAfterText;
-        }
         else
         {
             if (gPartyMenu.learnMoveState == 2) // never occurs
@@ -5879,7 +5885,7 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
             RemoveBagItem(gSpecialVar_ItemId, 1);
             FreePartyPointers();
             gCB2_AfterEvolution = gPartyMenu.exitCallback;
-            BeginEvolutionScene(mon, targetSpecies, canStopEvo, gPartyMenu.slotId);
+            BeginEvolutionScene(mon, targetSpecies, canStopEvo, gPartyMenu.slotId, FALSE);
             DestroyTask(taskId);
         }
         else
@@ -5944,39 +5950,40 @@ static void UpdateMonDisplayInfoAfterRareCandy(u8 slot, struct Pokemon *mon)
     ScheduleBgCopyTilemapToVram(0);
 }
 
-static void TryMutationAfterLevelUp(u8 taskId)
+static void Task_BeginCandyLevel(u8 taskId)
 {
-    if (WaitFanfare(FALSE) && IsPartyMenuTextPrinterActive() != TRUE && ((JOY_NEW(A_BUTTON)) || (JOY_NEW(B_BUTTON))))
+    struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
+    u16 item = GetMonData(mon, MON_DATA_HELD_ITEM);
+
+    // Advance only after the previous level's entire learnset has been handled.
+    sInitialLevel++;
+    if (GetMonTotalMutations(mon) < MAX_MUTATIONS && item != ITEM_GENE_LOCK)
     {
-        struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
-        u8 totalMutations = GetMonTotalMutations(mon);
-        u16 item = GetMonData(mon, MON_DATA_HELD_ITEM);
+        SetMonData(mon, MON_DATA_LEVEL, &sInitialLevel);
+        u8 denominator = 8;  // default 25% chance
+        u8 chance = GetBaseMutationChance(mon, item == ITEM_MUTATION_SHARD);
 
-        if (totalMutations < MAX_MUTATIONS && item != ITEM_GENE_LOCK)
+        if (Random32() % denominator < min(chance, denominator))
         {
-            u8 denominator = 8;  // default 25% chance
-            u8 chance = GetBaseMutationChance(mon, item == ITEM_MUTATION_SHARD);
+            PlayFanfare(MUS_OBTAIN_ITEM);
+            GetMonNickname(mon, gStringVar1);
+            StringExpandPlaceholders(gStringVar4, gText_MonMutated);
+            DisplayPartyMenuMessage(gStringVar4, TRUE);
+            ScheduleBgCopyTilemapToVram(2);
+            gTasks[taskId].func = Task_DoMutation;
+            return;
+        }
+        SetMonData(mon, MON_DATA_LEVEL, &sFinalLevel);
+    }
+    TryCandyLevelMoves(taskId, TRUE);
+}
 
-            if (Random32() % denominator < min(chance, denominator))
-            {
-                // mutation occurs
-                RemoveLevelUpStatsWindow();
-                PlayFanfare(MUS_OBTAIN_ITEM);
-                GetMonNickname(mon, gStringVar1);
-                StringExpandPlaceholders(gStringVar4, gText_MonMutated);
-                DisplayPartyMenuMessage(gStringVar4, TRUE);
-                ScheduleBgCopyTilemapToVram(2);
-                gTasks[taskId].func = Task_DoMutation;
-            }
-            else
-            {
-                gTasks[taskId].func = Task_TryLearnNewMoves;
-            }
-        }
-        else
-        {
-            gTasks[taskId].func = Task_TryLearnNewMoves;
-        }
+static void Task_StartCandyLevels(u8 taskId)
+{
+    if (WaitFanfare(FALSE) && !IsPartyMenuTextPrinterActive() && JOY_NEW(A_BUTTON | B_BUTTON))
+    {
+        RemoveLevelUpStatsWindow();
+        Task_BeginCandyLevel(taskId);
     }
 }
 
@@ -5985,7 +5992,7 @@ static void Task_DoMutation(u8 taskId)
     struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
     GetMonNickname(&gPlayerParty[gPartyMenu.slotId], gStringVar1);
 
-    if ((JOY_NEW(A_BUTTON)) || (JOY_NEW(B_BUTTON)))
+    if (WaitFanfare(FALSE) && !IsPartyMenuTextPrinterActive() && JOY_NEW(A_BUTTON | B_BUTTON))
     {
         u16 item = GetMonData(mon, MON_DATA_HELD_ITEM);
         u8 successfulMutation = TRUE;
@@ -6014,7 +6021,7 @@ static void Task_DoMutation(u8 taskId)
             StringExpandPlaceholders(gStringVar4, gText_MutationStatsSpAtk);
             break;
         case MUTATION_CHOSEN_SPDEF:
-            StringExpandPlaceholders(gStringVar4, gText_MutationStatsSpDef);;
+            StringExpandPlaceholders(gStringVar4, gText_MutationStatsSpDef);
             break;
         case MUTATION_CHOSEN_SPEED:
             StringExpandPlaceholders(gStringVar4, gText_MutationStatsSpd);
@@ -6045,6 +6052,7 @@ static void Task_DoMutation(u8 taskId)
             }
             else if (result == MON_HAS_MAX_MOVES)
             {
+                SetMonData(mon, MON_DATA_LEVEL, &sFinalLevel);
                 gMoveToLearn = randomMove;
                 gPartyMenu.learnMoveState = 3;
                 DisplayMonNeedsToReplaceMove(taskId);
@@ -6071,6 +6079,7 @@ static void Task_DoMutation(u8 taskId)
             break;
         }
 
+        SetMonData(mon, MON_DATA_LEVEL, &sFinalLevel);
         if (successfulMutation == TRUE)
         {
             DisplayPartyMenuMessage(gStringVar4, TRUE);
@@ -6095,8 +6104,7 @@ static void Task_DisplayLevelUpStatsPg2(u8 taskId)
     {
         PlaySE(SE_SELECT);
         DisplayLevelUpStatsPg2(taskId);
-        sInitialLevel += 1; // so the Pokemon doesn't learn a move meant for its previous level
-        gTasks[taskId].func = TryMutationAfterLevelUp;
+        gTasks[taskId].func = Task_StartCandyLevels;
     }
 }
 
@@ -6121,74 +6129,38 @@ static void DisplayLevelUpStatsPg2(u8 taskId)
 
 static void Task_TryLearnNewMoves(u8 taskId)
 {
-    u16 learnMove;
-
-    if (WaitFanfare(FALSE) && ((JOY_NEW(A_BUTTON)) || (JOY_NEW(B_BUTTON))))
-    {
-        RemoveLevelUpStatsWindow();
-        for (; sInitialLevel <= sFinalLevel; sInitialLevel++)
-        {
-            SetMonData(&gPlayerParty[gPartyMenu.slotId], MON_DATA_LEVEL, &sInitialLevel);
-            learnMove = MonTryLearningNewMove(&gPlayerParty[gPartyMenu.slotId], TRUE);
-            gPartyMenu.learnMoveState = 1;
-            switch (learnMove)
-            {
-            case 0: // No moves to learn
-                if (sInitialLevel >= sFinalLevel)
-                {
-                    PartyMenuTryEvolution(taskId);
-                    return;  // This is needed to prevent crash
-                }
-                break;
-            case MON_HAS_MAX_MOVES:
-                DisplayMonNeedsToReplaceMove(taskId);
-                break;
-            case MON_ALREADY_KNOWS_MOVE:
-                gTasks[taskId].func = Task_TryLearningNextMove;
-                break;
-            default:
-                DisplayMonLearnedMove(taskId, learnMove);
-                break;
-            }
-            if (learnMove)
-                break;
-        }
-        // If the mon is about to evolve, skip the move learning and go straight to evolution
-        struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
-        u32 targetSpecies = GetEvolutionTargetSpecies(mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, NULL, CHECK_EVO);
-        if (targetSpecies != SPECIES_NONE)
-        {
-            // The evolution will handle the move learning
-            PartyMenuTryEvolution(taskId);
-        }
-    }
+    if (WaitFanfare(FALSE) && !IsPartyMenuTextPrinterActive() && JOY_NEW(A_BUTTON | B_BUTTON))
+        TryCandyLevelMoves(taskId, TRUE);
 }
 
 static void Task_TryLearningNextMove(u8 taskId)
 {
-    u16 result;
-    for (; sInitialLevel <= sFinalLevel; sInitialLevel++)
+    TryCandyLevelMoves(taskId, FALSE);
+}
+
+static void TryCandyLevelMoves(u8 taskId, bool32 firstMove)
+{
+    struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
+    u16 result = MonTryLearningNewMoveAtLevel(mon, firstMove, sInitialLevel);
+
+    gPartyMenu.learnMoveState = 1;
+    switch (result)
     {
-        SetMonData(&gPlayerParty[gPartyMenu.slotId], MON_DATA_LEVEL, &sInitialLevel);
-        result = MonTryLearningNewMove(&gPlayerParty[gPartyMenu.slotId], FALSE);
-        switch (result)
-        {
-        case 0: // No moves to learn
-            if (sInitialLevel >= sFinalLevel)
-                PartyMenuTryEvolution(taskId);
-            break;
-        case MON_HAS_MAX_MOVES:
-            DisplayMonNeedsToReplaceMove(taskId);
-            break;
-        case MON_ALREADY_KNOWS_MOVE:
-            gTasks[taskId].func = Task_TryLearningNextMove;
-            return;
-        default:
-            DisplayMonLearnedMove(taskId, result);
-            break;
-        }
-        if (result)
-            break;
+    case MOVE_NONE:
+        if (sInitialLevel < sFinalLevel)
+            gTasks[taskId].func = Task_BeginCandyLevel;
+        else
+            PartyMenuTryEvolution(taskId);
+        break;
+    case MON_HAS_MAX_MOVES:
+        DisplayMonNeedsToReplaceMove(taskId);
+        break;
+    case MON_ALREADY_KNOWS_MOVE:
+        gTasks[taskId].func = Task_TryLearningNextMove;
+        break;
+    default:
+        DisplayMonLearnedMove(taskId, result);
+        break;
     }
 }
 
@@ -6218,7 +6190,7 @@ static void PartyMenuTryEvolution(u8 taskId)
             gCB2_AfterEvolution = CB2_ReturnToPartyMenuUsingRareCandy;
         else
             gCB2_AfterEvolution = gPartyMenu.exitCallback;
-        BeginEvolutionScene(mon, targetSpecies, canStopEvo, gPartyMenu.slotId);
+        BeginEvolutionScene(mon, targetSpecies, canStopEvo, gPartyMenu.slotId, TRUE);
         DestroyTask(taskId);
     }
     else

@@ -938,7 +938,7 @@ u8 GetFormIdFromFormSpeciesId(u16 formSpeciesId);
 u32 GetFormChangeTargetSpecies(struct Pokemon *mon, enum FormChanges method, u32 arg);
 u32 GetFormChangeTargetSpeciesBoxMon(struct BoxPokemon *boxMon, enum FormChanges method, u32 arg);
 bool32 DoesSpeciesHaveFormChangeMethod(u16 species, enum FormChanges method);
-u16 MonTryLearningNewMoveEvolution(struct Pokemon *mon, bool8 firstMove);
+u16 MonTryLearningNewMoveEvolution(struct Pokemon *mon, bool8 firstMove, u16 previousSpecies);
 void RemoveIVIndexFromList(u8 *ivs, u8 selectedIv);
 void TrySpecialOverworldEvo(void);
 bool32 SpeciesHasGenderDifferences(u16 species);

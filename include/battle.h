@@ -384,7 +384,7 @@ struct StatsArray
 {
     u16 stats[NUM_STATS];
     u16 level:15;
-    u16 learnMultipleMoves:1;
+    u16 moveLearningStarted:1;
 };
 
 struct BattleResources
