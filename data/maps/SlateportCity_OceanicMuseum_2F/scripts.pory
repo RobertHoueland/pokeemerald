@@ -441,7 +441,13 @@ text SlateportCity_OceanicMuseum_2F_Text_MutSciIntro {
 	       "I couldn't help but notice your POKéMON.\p"
 		   "Their biological signatures…\p"
 		   "HAHA! This is exactly what I need for my research.\p"
-		   "I give out rewards based on the combined mutations of all the POKéMON in your party.")
+		   "I'm willing to give you rewards based on the combined mutations of all the POKéMON in your party.")
+}
+
+text SlateportCity_OceanicMuseum_2F_Text_MutSciGeneLock {
+	format("Of course, even I know when to stop experimenting!\p"
+	       "Here, take this Gene Lock.\p"
+	       "As long as a POKéMON holds it, it won't develop any new mutations.")
 }
 
 text SlateportCity_OceanicMuseum_2F_Text_MutSciNoMutations {
@@ -552,6 +558,8 @@ script SlateportCity_OceanicMuseum_2F_EventScript_MutSci {
 	// First meeting:
 	msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciIntro)
 	setflag(FLAG_MET_MUT_SCI)
+	msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciGeneLock)
+	giveitem(ITEM_GENE_LOCK)
 
 MutSci_Met:
 	if (flag(FLAG_150_MUTATIONS)) {
@@ -610,7 +618,7 @@ MutSci_Met:
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciReward15)
 			msgbox(SlateportCity_OceanicMuseum_2F_Text_ThankYou)
 
-            giveitem(ITEM_EXP_CANDY_S, 10)
+            giveitem(ITEM_MUTAGENIC_SERUM)
             goto_if_eq(VAR_RESULT, FALSE, MutSci_BagFull)
             setflag(FLAG_15_MUTATIONS)
         }
