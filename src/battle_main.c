@@ -2059,9 +2059,10 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
             }
             if (partyData[monIndex].teraType > 0)
             {
-                gBattleStruct->opponentMonCanTera |= 1 << i;
                 enum Type data = partyData[monIndex].teraType;
                 SetMonData(&party[i], MON_DATA_TERA_TYPE, &data);
+                // Trainer Tera types are third-type mutations, not allowed to Terastallize
+                IncrementMonTotalMutations(&party[i]);
             }
             CalculateMonStats(&party[i]);
 

@@ -1366,6 +1366,10 @@ SootopolisCity_EventScript_ArchieRayquaza::
 	end
 
 SootopolisCity_EventScript_MaxieArchieLeave::
+	closemessage
+	delay 30
+	pokenavcall SootopolisCity_Text_BirchShoreSurvey
+	waitmessage
 	setflag FLAG_HIDE_SOOTOPOLIS_CITY_MAXIE
 	setflag FLAG_HIDE_SOOTOPOLIS_CITY_ARCHIE
 	setflag FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE
@@ -1588,12 +1592,13 @@ SootopolisCity_Text_GroudonPleaseStop:
 SootopolisCity_Text_AfterAllOurScheming:
 	.string "MAXIE: So the super-ancient POKéMON\n"
 	.string "weren't only GROUDON and KYOGRE…\p"
-	.string "After all our fruitless scheming and\n"
-	.string "frantic efforts, that one POKéMON's\l"
-	.string "simple action puts everything right\l"
-	.string "again as if nothing had happened…\p"
-	.string "Fu…\n"
-	.string "Fuhahaha…$"
+	.string "Do you remember the forest on\n"
+	.string "MT. CHIMNEY?\p"
+	.string "How many years did it take for\n"
+	.string "the first tree to take root?\p"
+	.string "I saw one mutation in CAMERUPT\n"
+	.string "and expected every POKéMON in\l"
+	.string "HOENN to adapt overnight…$"
 
 SootopolisCity_Text_KyogreCalmDown:
 	.string "ARCHIE: KYOGRE! What's wrong?!\n"
@@ -1609,11 +1614,31 @@ SootopolisCity_Text_TryingMeaninglessToPokemon:
 	.string "flew off to who knows where.\p"
 	.string "The weather in HOENN has returned\n"
 	.string "to its normal state…\p"
-	.string "Haha…\n"
-	.string "Hahaha…\p"
-	.string "Maybe what we were trying to do was\n"
-	.string "something small, even meaningless,\l"
-	.string "to POKéMON…$"
+	.string "That little ZIGZAGOON I told you\n"
+	.string "about… Every time it came up for\l"
+	.string "air, it looked back at the beach.\p"
+	.string "Its whole pack was waiting there.\p"
+	.string "And I was going to put that beach\n"
+	.string "at the bottom of the sea…$"
+
+SootopolisCity_Text_BirchShoreSurvey:
+	.string "… … … … … Beep!\p"
+	.string "PROF. BIRCH: {PLAYER}! You're safe!\n"
+	.string "What a relief!\p"
+	.string "I'm out by SLATEPORT. Now that\n"
+	.string "the rain's let up, the ZIGZAGOON\l"
+	.string "are coming back down to the shore.\p"
+	.string "One just went diving! The others\n"
+	.string "won't even get their paws wet.\p"
+	.string "The MUSEUM has a record of that\n"
+	.string "WATER mutation from weeks before\l"
+	.string "the storm. Good thing we checked!\p"
+	.string "That's why I want you to keep\n"
+	.string "that RESEARCH LOG, {PLAYER}.\p"
+	.string "Knowing when a POKéMON changed\n"
+	.string "can tell us as much as knowing\l"
+	.string "how it changed!\p"
+	.string "… … … … … Click!$"
 
 SootopolisCity_Text_InvolvedWithCrisisComeWithMe:
 	.string "STEVEN: Those POKéMON fighting…\n"

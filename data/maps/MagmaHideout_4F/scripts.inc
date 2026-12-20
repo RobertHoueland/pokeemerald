@@ -206,8 +206,8 @@ MagmaHideout_4F_Text_MaxieOhItWasYou:
 	.string "You must have pulled a cheap stunt!$"
 
 MagmaHideout_4F_Text_MaxieDefeat:
-	.string "What makes you so adept at handling\n"
-	.string "POKéMON?\p"
+	.string "You knew just how to handle\n"
+	.string "CAMERUPT's mutation…\p"
 	.string "Is it because you've been around those\n"
 	.string "mutated creatures so much?\p"
 	.string "Have they changed you, too?$"

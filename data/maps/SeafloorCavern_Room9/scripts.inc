@@ -235,9 +235,14 @@ SeafloorCavern_Room9_Text_ArchieBeholdKyogre:
 SeafloorCavern_Room9_Text_ArchieYouMustDisappear:
 	.string "ARCHIE: It surprises me, how you've\n"
 	.string "managed to chase me here.\p"
-	.string "But that's all over now.\p"
-	.string "For the realization of my dream,\n"
-	.string "you must disappear now!$"
+	.string "My SHARPEDO used to bolt at the first\n"
+	.string "sign of a CHINCHOU. Then one day,\l"
+	.string "sparks started dancing across its fin!\p"
+	.string "An ELECTRIC mutation!\n"
+	.string "Now it swims right through a school of them!\p"
+	.string "Give me KYOGRE's sea and I'll show\n"
+	.string "you what the rest of HOENN's\l"
+	.string "POKéMON can do!$"
 
 SeafloorCavern_Room9_Text_ArchieDefeat:
 	.string "What?!\n"

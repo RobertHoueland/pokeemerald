@@ -130,9 +130,47 @@ AquaHideout_B1F_Text_Grunt3Defeat:
 	.string "I took a serious licking!$"
 
 AquaHideout_B1F_Text_Grunt3PostBattle:
-	.string "Humph!\n"
-	.string "This was supposed to happen!\p"
-	.string "My mission was to just hold you up!$"
+	.string "My mission was to hold you up!\p"
+	.string "So go ahead! Read every last word\n"
+	.string "on both those computers!$"
+
+AquaHideout_B1F_EventScript_ShoreSurvey::
+	msgbox AquaHideout_B1F_Text_ShoreSurvey, MSGBOX_SIGN
+	end
+
+AquaHideout_B1F_EventScript_StolenReport::
+	msgbox AquaHideout_B1F_Text_StolenReport, MSGBOX_SIGN
+	end
+
+AquaHideout_B1F_Text_ShoreSurvey:
+	.string "TEAM AQUA: SLATEPORT survey\n"
+	.string "Subject: ZIGZAGOON pack\p"
+	.string "Day 1: One WATER mutation.\n"
+	.string "The others wait on the beach for\l"
+	.string "the diver to bring back food.\p"
+	.string "Day 30: Still just one diver.\n"
+	.string "The tide came in over the den.\l"
+	.string "The pack moved inland.\p"
+	.string "Someone's added a note…\p"
+	.string "Did anyone send the BOSS the\n"
+	.string "second page?$"
+
+AquaHideout_B1F_Text_StolenReport:
+	.string "There's a copy of a TEAM MAGMA\n"
+	.string "report on the screen…\p"
+	.string "MT. CHIMNEY: Ash field trials\p"
+	.string "MAXIE's CAMERUPT retained its\n"
+	.string "GRASS type after leaving the ash\l"
+	.string "fields. None of the NUMEL we\l"
+	.string "studied gained it.\p"
+	.string "Could DEVON repeat the mutation?\p"
+	.string "DR. PARKER can reproduce traits\n"
+	.string "of legendary POKéMON in a lab.\p"
+	.string "His student MYRA is looking for\n"
+	.string "signs of mutations in ancient\l"
+	.string "accounts of MYTHICAL POKéMON.\p"
+	.string "Neither could tell us how to make\n"
+	.string "a wild NUMEL grow a single leaf.$"
 
 AquaHideout_B1F_Text_Grunt5Intro:
 	.string "Yawn… Keeping watch over the\n"
