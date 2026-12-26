@@ -210,6 +210,8 @@ LavaridgeTown_Gym_1F_Text_GymGuideAdvice:
 	.string "uses FIRE-type POKéMON.\p"
 	.string "Her passion for POKéMON burns stronger\n"
 	.string "and hotter than a volcano.\p"
+	.string "Her TORKOAL is part GROUND now.\n"
+	.string "ELECTRIC moves won't touch it!\p"
 	.string "Don't get too close to her--you'll burn!\n"
 	.string "Hose her down with water and then\l"
 	.string "go for it!$"

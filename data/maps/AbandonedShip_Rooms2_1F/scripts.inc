@@ -138,7 +138,10 @@ AbandonedShip_Rooms2_1F_Text_JaniPostBattle:
 
 AbandonedShip_Rooms2_1F_Text_GarrisonIntro:
 	.string "Strength and compassion…\n"
-	.string "Those are a TRAINER's treasures!$"
+	.string "Those are a TRAINER's treasures!\p"
+	.string "My treasure? A SANDSLASH that\n"
+	.string "grew a WATER type! I'm studying\l"
+	.string "how it learned to swim.$"
 
 AbandonedShip_Rooms2_1F_Text_GarrisonDefeat:
 	.string "Ah, there is something about you\n"

@@ -2057,12 +2057,26 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
                 u32 data = partyData[monIndex].gigantamaxFactor;
                 SetMonData(&party[i], MON_DATA_GIGANTAMAX_FACTOR, &data);
             }
-            if (partyData[monIndex].teraType > 0)
+            // Trainer mutations don't roll RNG, award Research or enable Tera
+            enum TrainerMutation mutation = partyData[monIndex].mutation;
+            if (partyData[monIndex].teraType != TYPE_NONE && partyData[monIndex].teraType != TYPE_MYSTERY)
             {
                 enum Type data = partyData[monIndex].teraType;
                 SetMonData(&party[i], MON_DATA_TERA_TYPE, &data);
-                // Trainer Tera types are third-type mutations, not allowed to Terastallize
-                IncrementMonTotalMutations(&party[i]);
+                mutation = TRAINER_MUTATION_TYPE;
+            }
+            if (mutation != TRAINER_MUTATION_NONE)
+            {
+                // Move mutations are already installed by CustomTrainerPartyAssignMoves
+                u32 count = mutation == TRAINER_MUTATION_SPEED ? 3 : 1;
+                for (u32 j = 0; j < count; j++)
+                {
+                    if (mutation == TRAINER_MUTATION_SPEED)
+                        IncrementMonStatMutation(&party[i], STAT_SPEED);
+                    IncrementMonTotalMutations(&party[i]);
+                }
+                if (gBattleStruct != NULL && (party == gEnemyParty || party == &gEnemyParty[PARTY_SIZE / 2]))
+                    gBattleStruct->partyState[B_SIDE_OPPONENT][&party[i] - gEnemyParty].trainerMutation = mutation;
             }
             CalculateMonStats(&party[i]);
 
@@ -3832,6 +3846,30 @@ static void DoBattleIntro(void)
     }
 }
 
+bool32 PrepareTrainerMutationMessage(u32 battler)
+{
+    if (GetBattlerSide(battler) != B_SIDE_OPPONENT || !IsBattlerAlive(battler) || gDisableStructs[battler].mutationAnnounced)
+        return FALSE;
+
+    switch (GetBattlerPartyState(battler)->trainerMutation)
+    {
+    case TRAINER_MUTATION_TYPE:
+        PREPARE_TYPE_BUFFER(gBattleTextBuff1, GetMonData(GetBattlerMon(battler), MON_DATA_TERA_TYPE));
+        break;
+    case TRAINER_MUTATION_SPEED:
+        PREPARE_STAT_BUFFER(gBattleTextBuff1, STAT_SPEED);
+        break;
+    case TRAINER_MUTATION_MOVE:
+        PREPARE_MOVE_BUFFER(gBattleTextBuff1, gBattleMons[battler].moves[0]);
+        break;
+    default:
+        return FALSE;
+    }
+    gDisableStructs[battler].mutationAnnounced = TRUE;
+    gBattleScripting.battler = battler;
+    return TRUE;
+}
+
 static void TryDoEventsBeforeFirstTurn(void)
 {
     s32 i, j;
@@ -3917,6 +3955,19 @@ static void TryDoEventsBeforeFirstTurn(void)
             }
         }
         memset(gQueuedStatBoosts, 0, sizeof(gQueuedStatBoosts)); // erase all totem boosts for Mirror Herb and Opportunist
+        gBattleStruct->eventState.beforeFristTurn++;
+        break;
+    case FIRST_TURN_EVENTS_TRAINER_MUTATIONS:
+        while (gBattleStruct->switchInBattlerCounter < gBattlersCount)
+        {
+            i = gBattlerByTurnOrder[gBattleStruct->switchInBattlerCounter++];
+            if (PrepareTrainerMutationMessage(i))
+            {
+                BattleScriptExecute(BattleScript_TrainerMutation);
+                return;
+            }
+        }
+        gBattleStruct->switchInBattlerCounter = 0;
         gBattleStruct->eventState.beforeFristTurn++;
         break;
     case FIRST_TURN_EVENTS_NEUTRALIZING_GAS:

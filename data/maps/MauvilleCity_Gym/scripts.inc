@@ -287,6 +287,8 @@ MauvilleCity_Gym_Text_GymGuideAdvice:
 	.string "GYM, uses ELECTRIC-type POKéMON.\p"
 	.string "If you challenge him with WATER-type\n"
 	.string "POKéMON, he'll zap them! Bzzt!\p"
+	.string "Feel that chill? His MANECTRIC\n"
+	.string "picked up the ICE type, too!\p"
 	.string "And, he's put in switch-controlled\n"
 	.string "doors all over his GYM! Eccentric!\p"
 	.string "Hey, go for it!$"

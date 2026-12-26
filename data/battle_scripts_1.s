@@ -7350,6 +7350,15 @@ BattleScript_AttackerAbilityStatRaiseEnd2::
 	restoreattacker
 	end2
 
+BattleScript_TrainerMutation::
+	call BattleScript_TrainerMutationRet
+	end2
+
+BattleScript_TrainerMutationRet::
+	printstring STRINGID_TRAINERMUTATION
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_SwitchInAbilityMsg::
 	call BattleScript_AbilityPopUp
 	printfromtable gSwitchInAbilityStringIds

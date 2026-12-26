@@ -68,6 +68,7 @@ const u8 gText_StatSharply[] = _("sharply ");
 const u8 gText_StatRose[] = _("rose!");
 const u8 gText_StatFell[] = _("fell!");
 const u8 gText_DefendersStatRose[] = _("{B_DEF_NAME_WITH_PREFIX}'s {B_BUFF1} {B_BUFF2}rose!");
+static const u8 sText_TrainerMutationAn[] = _("{B_SCR_NAME_WITH_PREFIX} exhibits an {B_BUFF1} mutation!\p");
 static const u8 sText_GotAwaySafely[] = _("{PLAY_SE SE_FLEE}You got away safely!\p");
 static const u8 sText_PlayerDefeatedLinkTrainer[] = _("You defeated {B_LINK_OPPONENT1_NAME}!");
 static const u8 sText_TwoLinkTrainersDefeated[] = _("You defeated {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!");
@@ -873,6 +874,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_POWERCONSTRUCTPRESENCEOFMANY]         = COMPOUND_STRING("You sense the presence of many!"),
     [STRINGID_POWERCONSTRUCTTRANSFORM]              = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} transformed into its Complete Forme!"),
     [STRINGID_ABILITYSHIELDPROTECTS]                = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX}'s Ability is protected by the effects of its {B_LAST_ITEM}!"),
+    [STRINGID_TRAINERMUTATION]                      = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} exhibits a {B_BUFF1} mutation!\p"),
     [STRINGID_MONMUTATED]                           = COMPOUND_STRING("Oh?\n{B_BUFF1} is undergoing a mutation!\p"),
     [STRINGID_MUTSTATSHP]                           = COMPOUND_STRING("{B_BUFF1} feels heartier!\p"),
     [STRINGID_MUTSTATSATT]                          = COMPOUND_STRING("{B_BUFF1} feels stronger!\p"),
@@ -2068,6 +2070,13 @@ void BufferStringBattle(enum StringID stringID, u32 battler)
 
     switch (stringID)
     {
+    case STRINGID_TRAINERMUTATION:
+        // exhibits "an" ___ mutation isntead of "a" for electric or ice type
+        if (gBattleTextBuff1[1] == B_BUFF_TYPE && (gBattleTextBuff1[2] == TYPE_ELECTRIC || gBattleTextBuff1[2] == TYPE_ICE))
+            stringPtr = sText_TrainerMutationAn;
+        else
+            stringPtr = gBattleStringsTable[stringID];
+        break;
     case STRINGID_INTROMSG: // first battle msg
         if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
         {

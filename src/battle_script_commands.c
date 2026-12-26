@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
+#include "battle_main.h"
 #include "battle_message.h"
 #include "battle_anim.h"
 #include "battle_ai_main.h"
@@ -7944,6 +7945,11 @@ static bool32 DoSwitchInEffectsForBattler(u32 battler)
 {
     u32 i = 0;
     u32 side = GetBattlerSide(battler);
+    if (PrepareTrainerMutationMessage(battler))
+    {
+        BattleScriptCall(BattleScript_TrainerMutationRet);
+        return TRUE;
+    }
     // Neutralizing Gas announces itself before hazards
     if (AbilityBattleEffects(ABILITYEFFECT_NEUTRALIZINGGAS, battler, 0, 0, 0))
     {

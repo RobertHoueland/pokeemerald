@@ -56,6 +56,7 @@ enum FirstTurnEventsStates
     FIRST_TURN_EVENTS_TERRAIN,
     FIRST_TURN_EVENTS_STARTING_STATUS,
     FIRST_TURN_EVENTS_TOTEM_BOOST,
+    FIRST_TURN_EVENTS_TRAINER_MUTATIONS,
     FIRST_TURN_EVENTS_NEUTRALIZING_GAS,
     FIRST_TURN_EVENTS_SWITCH_IN_ABILITIES,
     FIRST_TURN_EVENTS_ITEM_EFFECTS,
@@ -109,6 +110,7 @@ void RunBattleScriptCommands(void);
 enum Type GetDynamicMoveType(struct Pokemon *mon, u32 move, u32 battler, enum MonState monInBattle);
 void SetTypeBeforeUsingMove(u32 move, u32 battlerAtk);
 bool32 IsWildMonSmart(void);
+bool32 PrepareTrainerMutationMessage(u32 battler);
 u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer, bool32 firstTrainer, u32 battleTypeFlags);
 void ModifyPersonalityForNature(u32 *personality, u32 newNature);
 u32 GeneratePersonalityForGender(u32 gender, u32 species);

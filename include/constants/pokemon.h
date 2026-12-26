@@ -1,6 +1,14 @@
 #ifndef GUARD_CONSTANTS_POKEMON_H
 #define GUARD_CONSTANTS_POKEMON_H
 
+enum __attribute__((packed)) TrainerMutation
+{
+    TRAINER_MUTATION_NONE,
+    TRAINER_MUTATION_TYPE,
+    TRAINER_MUTATION_SPEED,
+    TRAINER_MUTATION_MOVE,
+};
+
 // Pokémon types
 enum __attribute__((packed)) Type
 {
