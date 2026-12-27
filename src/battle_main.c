@@ -3860,7 +3860,7 @@ bool32 PrepareTrainerMutationMessage(u32 battler)
         PREPARE_STAT_BUFFER(gBattleTextBuff1, STAT_SPEED);
         break;
     case TRAINER_MUTATION_MOVE:
-        PREPARE_MOVE_BUFFER(gBattleTextBuff1, gBattleMons[battler].moves[0]);
+        StringCopy(gBattleTextBuff1, COMPOUND_STRING("move"));
         break;
     default:
         return FALSE;

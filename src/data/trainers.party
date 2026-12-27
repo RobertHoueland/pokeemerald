@@ -9805,11 +9805,12 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Gardevoir
 Level: 45
+Mutation: Move
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Double Team
+- Electroweb
 - Calm Mind
 - Psychic
-- Electroweb
+- Double Team
 
 === TRAINER_BRENDAN_ROUTE_103_MUDKIP ===
 Name: BRENDAN
@@ -12368,11 +12369,12 @@ AI: Basic Trainer
 
 Ralts
 Level: 16
+Mutation: Move
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Confusion
+- Electroweb
 - Hypnosis
 - Draining Kiss
-- Electroweb
+- Confusion
 
 === TRAINER_WALLY_VR_2 ===
 Name: WALLY
@@ -12418,11 +12420,12 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Gardevoir
 Level: 48
+Mutation: Move
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Double Team
+- Electroweb
 - Calm Mind
 - Psychic
-- Electroweb
+- Double Team
 
 === TRAINER_WALLY_VR_3 ===
 Name: WALLY
@@ -12468,11 +12471,12 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Gardevoir
 Level: 51
+Mutation: Move
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Double Team
+- Electroweb
 - Calm Mind
 - Psychic
-- Electroweb
+- Double Team
 
 === TRAINER_WALLY_VR_4 ===
 Name: WALLY
@@ -12518,11 +12522,12 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Gardevoir
 Level: 54
+Mutation: Move
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Double Team
+- Electroweb
 - Calm Mind
 - Psychic
-- Electroweb
+- Double Team
 
 === TRAINER_WALLY_VR_5 ===
 Name: WALLY
@@ -12568,11 +12573,12 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 Gardevoir
 Level: 57
+Mutation: Move
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Double Team
+- Electroweb
 - Calm Mind
 - Psychic
-- Electroweb
+- Double Team
 
 === TRAINER_BRENDAN_LILYCOVE_MUDKIP ===
 Name: BRENDAN

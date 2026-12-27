@@ -2071,7 +2071,7 @@ void BufferStringBattle(enum StringID stringID, u32 battler)
     switch (stringID)
     {
     case STRINGID_TRAINERMUTATION:
-        // exhibits "an" ___ mutation isntead of "a" for electric or ice type
+        // exhibits "an" ___ mutation instead of "a"
         if (gBattleTextBuff1[1] == B_BUFF_TYPE && (gBattleTextBuff1[2] == TYPE_ELECTRIC || gBattleTextBuff1[2] == TYPE_ICE))
             stringPtr = sText_TrainerMutationAn;
         else
