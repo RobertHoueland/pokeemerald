@@ -1578,6 +1578,24 @@ u8 GetLeadMonIndex(void)
     return 0;
 }
 
+// Dr. Parker examines the first Proto in party order
+// Return its species and pass its own mutation count in VAR_0x8005
+u16 Script_GetParkerPartyProto(void)
+{
+    u32 i;
+
+    for (i = 0; i < gPlayerPartyCount; i++)
+    {
+        u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
+        if (species >= SPECIES_PROTO_LEGEND_START && species <= SPECIES_PROTO_LEGEND_END)
+        {
+            gSpecialVar_0x8005 = GetMonTotalMutations(&gPlayerParty[i]);
+            return species;
+        }
+    }
+    return SPECIES_NONE;
+}
+
 u16 ScriptGetPartyMonSpecies(void)
 {
     return GetMonData(&gPlayerParty[gSpecialVar_0x8004], MON_DATA_SPECIES_OR_EGG, NULL);

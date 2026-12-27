@@ -573,3 +573,4 @@ gSpecials::
 	def_special ObjectEventInteractionGetApricornTreeData
 	def_special ObjectEventInteractionPickApricornTree
 	def_special GetPartyTotalMutations
+	def_special Script_GetParkerPartyProto

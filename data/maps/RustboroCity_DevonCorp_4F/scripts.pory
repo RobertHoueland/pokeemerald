@@ -230,6 +230,9 @@ Met_DrParker:
 		setflag(FLAG_CHAMPION_DNA_REVEAL)
 	}
 
+    // Reaction to seeing previous proto legend have mutations
+	call(RustboroCity_DevonCorp_4F_EventScript_TryProtoReaction)
+
 	checkitem(ITEM_UNSTABLE_DNA, 1)
 	if (var(VAR_RESULT) == FALSE) {
 		// no DNAs
@@ -246,6 +249,46 @@ FirstMeet_DrParker:
 	msgbox(format("Please, accept a Proto-Legend as a thank you for the DNA sample."))
 	delay(8)
 	goto(RustboroCity_DevonCorp_4F_EventScript_SelectRegion)
+}
+
+script RustboroCity_DevonCorp_4F_EventScript_TryProtoReaction {
+	// Roll once per visit to the lab, even if trading several samples
+	if (var(VAR_TEMP_4) != 0) {
+		return
+	}
+	// check if player has a proto in party
+	specialvar(VAR_0x8004, Script_GetParkerPartyProto)
+	if (var(VAR_0x8004) == SPECIES_NONE) {
+		return
+	}
+
+	// 1 in 3 chance to react
+	setvar(VAR_TEMP_4, 1)
+	random(3)
+	if (var(VAR_RESULT) != 0) {
+		return
+	}
+
+	bufferspeciesname(STR_VAR_1, VAR_0x8004)
+	buffernumberstring(STR_VAR_2, VAR_0x8005)
+	if (var(VAR_0x8005) == 0) {
+		msgbox(format("DR. PARKER: Ah, your {STR_VAR_1}!\p"
+		              "No mutations yet, I see.\p"
+		              "I used to stay up all night watching for the first one!"))
+	} elif (var(VAR_0x8005) == 1) {
+		msgbox(format("DR. PARKER: Your {STR_VAR_1} has its first mutation!\p"
+		              "Let's toast to many more to come!"))
+	} elif (var(VAR_0x8005) < 10) {
+		msgbox(format("DR. PARKER: Let me see your {STR_VAR_1}…\p"
+		              "{STR_VAR_2} mutations already? I am going to need a bigger notebook!"))
+	} elif (var(VAR_0x8005) < 50) {
+		msgbox(format("DR. PARKER: Incredible! Your {STR_VAR_1} has developed traits we never saw in the lab!\p"
+		              "All {STR_VAR_2} mutations in one specimen… Mindblowing!"))
+	} else {
+		msgbox(format("DR. PARKER: Fifty mutations! Your {STR_VAR_1} has reached the limit!\p"
+		              "I remember when I was just hoping it would open its eyes."))
+	}
+	return
 }
 
 script RustboroCity_DevonCorp_4F_EventScript_SelectRegion {
