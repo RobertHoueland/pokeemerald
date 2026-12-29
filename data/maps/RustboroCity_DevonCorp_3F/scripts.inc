@@ -151,6 +151,8 @@ RustboroCity_DevonCorp_3F_EventScript_MrStone::
 	faceplayer
 	goto_if_set FLAG_RECEIVED_EXP_SHARE, RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterFavor
 	goto_if_set FLAG_DELIVERED_STEVEN_LETTER, RustboroCity_DevonCorp_3F_EventScript_GiveExpShare
+	goto_if_set FLAG_RECEIVED_VS_SEEKER, RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterVsSeeker
+	goto_if_set FLAG_BADGE05_GET, RustboroCity_DevonCorp_3F_EventScript_GiveVsSeeker
 	msgbox RustboroCity_DevonCorp_3F_Text_CountingOnYou, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
@@ -171,7 +173,29 @@ RustboroCity_DevonCorp_3F_EventScript_GiveExpShare::
 	end
 
 RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterFavor::
+	goto_if_set FLAG_RECEIVED_VS_SEEKER, RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterVsSeeker
+	goto_if_set FLAG_BADGE05_GET, RustboroCity_DevonCorp_3F_EventScript_GiveVsSeeker
 	msgbox RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends, MSGBOX_DEFAULT
+	closemessage
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	release
+	end
+
+RustboroCity_DevonCorp_3F_EventScript_GiveVsSeeker::
+	msgbox RustboroCity_DevonCorp_3F_Text_OfferVsSeeker, MSGBOX_DEFAULT
+	giveitem ITEM_VS_SEEKER
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_VS_SEEKER
+	msgbox RustboroCity_DevonCorp_3F_Text_ExplainVsSeeker, MSGBOX_DEFAULT
+	closemessage
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	release
+	end
+
+RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterVsSeeker::
+	msgbox RustboroCity_DevonCorp_3F_Text_AfterVsSeeker, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	waitmovement 0
@@ -267,6 +291,29 @@ RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends:
 	.string "trends and that sort of thing.\p"
 	.string "But do young people all want to be\n"
 	.string "TRAINERS in the POKéMON LEAGUE?$"
+
+RustboroCity_DevonCorp_3F_Text_OfferVsSeeker:
+	.string "MR. STONE: You've earned five BADGES,\n"
+	.string "so I can see you're a serious TRAINER.\p"
+	.string "Our researchers developed a device to\n"
+	.string "find TRAINERS ready for a rematch.\p"
+	.string "I'd like you to have one!$"
+
+RustboroCity_DevonCorp_3F_Text_ExplainVsSeeker:
+	.string "MR. STONE: The VS. SEEKER sends a signal\n"
+	.string "to TRAINERS in sight. Those you've\l"
+	.string "already defeated may answer if they're\n"
+	.string "ready for another battle.\p"
+	.string "Use it from your KEY ITEMS pocket while\n"
+	.string "outside or in certain special places.\p"
+	.string "After you use it, walk 100 steps for it\n"
+	.string "to recharge. While you have it, the\l"
+	.string "VS. SEEKER handles rematches instead of\n"
+	.string "the usual MATCH CALL rematch feature.$"
+
+RustboroCity_DevonCorp_3F_Text_AfterVsSeeker:
+	.string "MR. STONE: I hope the VS. SEEKER helps\n"
+	.string "you find a worthy rematch!$"
 
 RustboroCity_DevonCorp_3F_Text_ThisIs3rdFloorWaitHere:
 	.string "This is the DEVON CORPORATION's\n"
