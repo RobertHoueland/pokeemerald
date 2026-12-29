@@ -3,6 +3,15 @@ ShadyForest_Lab_MapScripts::
 	.byte 0
 `
 
+script ShadyForest_Lab_EventScript_FieldNotes {
+    lockall
+    msgbox(format("A ring-stained page of MYRA's field notes sits under the teacup.\p"
+                  "Day: huge clawed tracks by the window. Heavy, like something pulled straight out of a fossil book.\p"
+                  "Night: smooth, tire-like marks in the same mud. The ground felt faintly warm."))
+    releaseall
+    end
+}
+
 text Myra_IntroText {
     format("MYRA: Oh my gosh, a visitor!\p"
            "I was starting to think nobody could find this place!\p"
