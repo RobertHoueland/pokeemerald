@@ -113,7 +113,7 @@ static u8 RemapDeadTreeColor(u8 color)
     return color;
 }
 
-static bool32 HasFogCanopyPalettes(void)
+static bool32 IsShadyForest(void)
 {
     return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SHADY_FOREST)
         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SHADY_FOREST);
@@ -122,7 +122,7 @@ static bool32 HasFogCanopyPalettes(void)
 u16 Weather_GetFogCanopyTile(u16 tile)
 {
     u32 i;
-    if (HasFogCanopyPalettes())
+    if (IsShadyForest())
     {
         if (tile >> 12 == 7)
         {
@@ -148,7 +148,7 @@ void Weather_LoadFogCanopyTiles(void)
     u32 tile, word, nibble;
     void *buffer = NULL;
     const u16 *graphics;
-    if (!HasFogCanopyPalettes())
+    if (!IsShadyForest())
         return;
     if (gMapHeader.mapLayout->secondaryTileset->isCompressed)
     {
@@ -184,7 +184,7 @@ void Weather_LoadFogCanopyTiles(void)
 void Weather_LoadCanopyPalettes(bool8 skipFaded)
 {
     u32 i;
-    if (!HasFogCanopyPalettes())
+    if (!IsShadyForest())
         return;
     for (i = 0; i < ARRAY_COUNT(sCanopyPalettePairs); i++)
     {
@@ -206,7 +206,7 @@ void Weather_LoadCanopyPalettes(bool8 skipFaded)
 static void UpdateCanopyPalettes(bool32 applyFog)
 {
     u32 i;
-    if (!HasFogCanopyPalettes())
+    if (!IsShadyForest())
         return;
     for (i = 0; i < ARRAY_COUNT(sCanopyPalettePairs); i++)
     {
@@ -631,6 +631,11 @@ static void ApplyColorMap(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex)
     ApplyColorMapInternal(startPalIndex, numPalettes, colorMapIndex, TRUE);
 }
 
+static bool32 UsesForestShade(void)
+{
+    return gWeatherPtr->currWeather == WEATHER_SHADE && IsShadyForest();
+}
+
 static void ApplyColorMapInternal(u8 startPalIndex, u8 numPalettes, s8 colorMapIndex, bool32 applyGroundFog)
 {
     u16 curPalIndex;
@@ -641,7 +646,8 @@ static void ApplyColorMapInternal(u8 startPalIndex, u8 numPalettes, s8 colorMapI
 
     if (colorMapIndex > 0)
     {
-        // Create the palette mask
+        // Shady Forest uses the same cool canopy tint day and night
+        bool32 forestShade = UsesForestShade();
         u32 palettes = PALETTES_ALL;
         numPalettes += startPalIndex;
         palettes = (palettes >> startPalIndex) << startPalIndex;
@@ -667,6 +673,19 @@ static void ApplyColorMapInternal(u8 startPalIndex, u8 numPalettes, s8 colorMapI
             {
                 // No palette change.
                 palOffset += 16;
+            }
+            else if (forestShade)
+            {
+                // Filter warm light more strongly than green without lifting shadows
+                u32 strength = colorMapIndex + 1;
+                for (i = 0; i < 16; i++)
+                {
+                    struct RGBColor baseColor = *(struct RGBColor *)&gPlttBufferFaded[palOffset];
+                    u32 r = (baseColor.r * (64 - 7 * strength) + 32) >> 6;
+                    u32 g = (baseColor.g * (64 - 4 * strength) + 32) >> 6;
+                    u32 b = (baseColor.b * (64 - 5 * strength) + 32) >> 6;
+                    gPlttBufferFaded[palOffset++] = RGB2(r, g, b);
+                }
             }
             else
             {
@@ -761,6 +780,13 @@ static void ApplyColorMapWithBlend(u8 startPalIndex, u8 numPalettes, s8 colorMap
     u8 rBlend = color.r;
     u8 gBlend = color.g;
     u8 bBlend = color.b;
+
+    if (UsesForestShade())
+    {
+        ApplyColorMap(startPalIndex, numPalettes, colorMapIndex);
+        BlendPalettesFine(PALETTES_ALL, gPlttBufferFaded, gPlttBufferFaded, blendCoeff, blendColor);
+        return;
+    }
 
     palOffset = PLTT_ID(startPalIndex);
     numPalettes += startPalIndex;
