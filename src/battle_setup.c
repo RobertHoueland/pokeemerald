@@ -1195,6 +1195,19 @@ void ClearTrainerFlag(u16 trainerId)
     FlagClear(TRAINER_FLAGS_START + trainerId);
 }
 
+bool32 IsParkerFieldTest(void)
+{
+    // Dr. Parker fight, only first battle gives xp and money
+    return (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+       && !(gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_RECORDED_INVALID))
+       && TRAINER_BATTLE_PARAM.opponentA == TRAINER_DR_PARKER;
+}
+
+bool32 IsParkerPracticeBattle(void)
+{
+    return IsParkerFieldTest() && (FlagGet(FLAG_PARKER_FIELD_TEST_ATTEMPTED) || HasTrainerBeenFought(TRAINER_DR_PARKER));
+}
+
 void BattleSetup_StartTrainerBattle(void)
 {
     if (gNoOfApproachingTrainers == 2)
@@ -1318,6 +1331,15 @@ static void CB2_EndTrainerBattle(void)
     if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_SECRET_BASE)
     {
         DowngradeBadPoison();
+        SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+    }
+    else if (IsParkerFieldTest())
+    {
+        // EXP is limited to the first attempt, but the prize and notes require a win.
+        FlagSet(FLAG_PARKER_FIELD_TEST_ATTEMPTED);
+        HealPlayerParty();
+        if (gBattleOutcome == B_OUTCOME_WON)
+            SetBattledTrainersFlags();
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
     }
     else if (IsPlayerDefeated(gBattleOutcome) == TRUE)

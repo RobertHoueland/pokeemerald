@@ -7,6 +7,7 @@ enum __attribute__((packed)) TrainerMutation
     TRAINER_MUTATION_TYPE,
     TRAINER_MUTATION_SPEED,
     TRAINER_MUTATION_MOVE,
+    TRAINER_MUTATION_SPDEF,
 };
 
 // Pokémon types

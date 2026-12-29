@@ -233,6 +233,41 @@ Met_DrParker:
     // Reaction to seeing previous proto legend have mutations
 	call(RustboroCity_DevonCorp_4F_EventScript_TryProtoReaction)
 
+	// Fight Parker
+	if (flag(FLAG_MET_PROCTOR_DEVON_CORP)) {
+		if (!flag(FLAG_PARKER_FIELD_TEST_INVITED)) {
+			setflag(FLAG_PARKER_FIELD_TEST_INVITED)
+			msgbox(format("DR. PARKER: Hmm, NIMA calls it control. I call it a mystery!\p"
+			              "I know how to stabilize a Proto-Legend. But what happens once it leaves my lab?\p"
+			              "I've been making predictions ever since you brought me that first DNA sample.\p"
+			              "That pulsing orb on the other end of the room projects simulated replicas straight from my lab data!\p"
+			              "Still just one real Proto-Legend per line, of course. I enjoy keeping my lab in one piece.\p"
+			              "So, {PLAYER}… care to put my predictions to the test in a battle?"))
+			call(DevonCorp4F_ConfirmFieldTest)
+			// If player says no it goes to normal DNA trade below
+		} else {
+			// Player has been invited before, give option to fight or just trade DNA
+			checkitem(ITEM_UNSTABLE_DNA, 1)
+			if (var(VAR_RESULT) == TRUE) {
+				dynmultichoice(0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, "Trade DNA", "Field test", "Leave")
+				if (var(VAR_RESULT) == 0) {
+					goto(ParkerTradeDNA)
+				}
+				if (var(VAR_RESULT) == 1) {
+					call(DevonCorp4F_ConfirmFieldTest)
+				}
+			} else {
+				dynmultichoice(0, 0, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE, "Field test", "Leave")
+				if (var(VAR_RESULT) == 0) {
+					call(DevonCorp4F_ConfirmFieldTest)
+				}
+			}
+			releaseall
+			end
+		}
+	}
+
+ParkerTradeDNA:
 	checkitem(ITEM_UNSTABLE_DNA, 1)
 	if (var(VAR_RESULT) == FALSE) {
 		// no DNAs
@@ -1174,6 +1209,9 @@ script RustboroCity_DevonCorp_4F_EventScript_TryProctorNimaGenerationReview {
 	setflag(FLAG_MET_PROCTOR_DEVON_CORP)
 	setflag(FLAG_HIDE_PROCTOR_NIMA)
 	removeobject(LOCALID_DEVON_PROCTOR_NIMA)
+	faceplayer
+	msgbox(format("DR. PARKER: Control, he says…\p"
+	              "{PLAYER}, come see me when you've got a minute. I'd like a second opinion."))
 
     releaseall
 	end
@@ -1197,8 +1235,82 @@ script RustboroCity_DevonCorp_4F_EventScript_DisplayGeneticLines {
 	releaseall
 }
 
+text DevonCorp4F_ParkerDefeat {
+	format("Well, I got one prediction right.\p"
+	       "You came back with a team I'd never have thought to build.")
+}
+
+text DevonCorp4F_ParkerPracticeDefeat {
+	format("I'll have to revise my notes again!")
+}
+
+script DevonCorp4F_ConfirmFieldTest {
+	goto_if_defeated(TRAINER_DR_PARKER, ParkerRepeatPrompt)
+	if (flag(FLAG_PARKER_FIELD_TEST_ATTEMPTED)) {
+ParkerRepeatPrompt:
+		msgbox(format("DR. PARKER: Another simulation? Your team won't gain EXP. this time, but I'll heal them as usual.\p"
+		              "Now, where did I put my notes… Ready to begin?"))
+	} else {
+		msgbox(format("DR. PARKER: Let's see… My first prediction is that you'll use Earthquake.\p"
+		              "Wait till you see what sprouted on my TAPU KOKO-V!\p"
+		              "Oh! I was supposed to keep that to myself… Ready to begin?"))
+	}
+
+	dynmultichoice(0, 0, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE, "Battle", "Not now")
+	if (var(VAR_RESULT) != 0) {
+		return
+	}
+	closemessage
+
+	// If player has already defeated Parker, go to practice battle
+	goto_if_defeated(TRAINER_DR_PARKER, ParkerPractice)
+	trainerbattle_no_intro(TRAINER_DR_PARKER, DevonCorp4F_ParkerDefeat) // no intro needed, already had dialogue
+	specialvar(VAR_RESULT, GetBattleOutcome)
+	if (var(VAR_RESULT) == B_OUTCOME_WON) {
+		msgbox(format("DR. PARKER flips open his notebook and scratches out his last prediction."))
+		msgbox(format("DR. PARKER: Now that's real science!\p"
+		              "See that glass chamber with the pulsing orb? I've added all six predictions and my mistakes to its display.\p"
+		              "Examine it whenever you want to review my notes. And come find me when you're ready to test them again!"))
+		releaseall
+		end
+	}
+	goto(ParkerRetry) // player lost
+
+ParkerPractice:
+	trainerbattle_no_intro(TRAINER_DR_PARKER, DevonCorp4F_ParkerPracticeDefeat)
+	specialvar(VAR_RESULT, GetBattleOutcome)
+	if (var(VAR_RESULT) == B_OUTCOME_WON) {
+		releaseall
+		end
+	}
+
+ParkerRetry:
+	msgbox(format("DR. PARKER: Your team is all healed up.\p"
+	              "Now that you've seen my hand, come try again sometime."))
+	releaseall
+	end
+}
+
 script RustboroCity_DevonCorp_4F_EventScript_DisplayExperiment {
 	lockall
+	goto_if_defeated(TRAINER_DR_PARKER, ParkerNotes) // changes sign text after beating Parker
 	msgbox(RustboroCity_DevonCorp_4F_Text_DisplayExperiment, MSGBOX_SIGN)
+	releaseall
+	end
+
+ParkerNotes:
+	msgbox(format("PEER REVIEW\nReviewed by: {PLAYER}\p"
+	              "1. TAPU KOKO-V\nThey'll open with Earthquake.\p"
+	              "Grass made Ground hits neutral. I forgot that Poison now hits four times as hard!\p"
+	              "2. GROUDON-V\nThey'll switch to a Water type.\p"
+	              "Sun weakens Water and lets Solar Blade strike at once. Change the weather and I lose both advantages.\p"
+	              "3. LUGIA-V\nThey'll try a special attack.\p"
+	              "Three Special Defense mutations! But one scratch breaks Multiscale. Then hit the physical side.\p"
+	              "4. TORNADUS-V\nThey'll give me time to retreat.\p"
+	              "Therian Forme heals with Regenerator on the way out. Strike before U-turn!\p"
+	              "5. BLACK KYUREM-V\nThey'll send a Ground type into Fusion Bolt.\p"
+	              "Icicle Spear covers that. A Steel type can take the ice and hit back hard.\p"
+	              "6. MEWTWO-V\nThey'll try to outrun me.\p"
+	              "Three Speed mutations and Neuroforce! But priority moves still go first, and I neglected Defense."), MSGBOX_SIGN)
 	releaseall
 }

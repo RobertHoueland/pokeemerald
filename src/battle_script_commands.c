@@ -4575,7 +4575,8 @@ static void Cmd_getexp(void)
     case 0: // check if should receive exp at all
         if (IsOnPlayerSide(gBattlerFainted)
             || IsAiVsAiBattle()
-            || !BattleTypeAllowsExp())
+            || !BattleTypeAllowsExp()
+            || IsParkerPracticeBattle())
         {
             gBattleScripting.getexpState = 6; // goto last case
         }
@@ -8532,6 +8533,12 @@ static void Cmd_getmoneyreward(void)
 
     if (gBattleOutcome == B_OUTCOME_WON)
     {
+        if (IsParkerFieldTest() && HasTrainerBeenFought(TRAINER_DR_PARKER))
+        {
+            // Skip both the prize and its message, not move or Pickup effects
+            gBattlescriptCurrInstr = BattleScript_PayDayMoneyAndPickUpItems;
+            return;
+        }
         money = GetTrainerMoneyToGive(TRAINER_BATTLE_PARAM.opponentA);
         if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
             money += GetTrainerMoneyToGive(TRAINER_BATTLE_PARAM.opponentB);
@@ -16471,7 +16478,7 @@ void BS_JumpIfNoWhiteOut(void)
 {
     NATIVE_ARGS(const u8 *jumpInstr);
 
-    if (FlagGet(B_FLAG_NO_WHITEOUT))
+    if (FlagGet(B_FLAG_NO_WHITEOUT) || IsParkerFieldTest())
         gBattlescriptCurrInstr = cmd->jumpInstr;
     else
         gBattlescriptCurrInstr = cmd->nextInstr;

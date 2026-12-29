@@ -86,7 +86,7 @@ struct Pokemon
     struct String tera_type;
     int tera_type_line;
     int mutation_line;
-    bool speed_mutation;
+    const char *stat_mutation;
 
     struct String moves[MAX_MON_MOVES];
     int moves_n;
@@ -1484,9 +1484,12 @@ static bool parse_trainer(struct Parser *p, const struct Parsed *parsed, struct 
                 if (pokemon->mutation_line)
                     any_error = !set_show_parse_error(p, key.location, "duplicate 'Mutation'");
                 pokemon->mutation_line = value.location.line;
-                pokemon->speed_mutation = is_literal_token(&value, "Speed");
-                if (!pokemon->speed_mutation && !is_literal_token(&value, "Move"))
-                    any_error = !set_show_parse_error(p, value.location, "expected 'Speed' or 'Move'");
+                if (is_literal_token(&value, "Speed"))
+                    pokemon->stat_mutation = "SPEED";
+                else if (is_literal_token(&value, "Special Defense"))
+                    pokemon->stat_mutation = "SPDEF";
+                else if (!is_literal_token(&value, "Move"))
+                    any_error = !set_show_parse_error(p, value.location, "expected 'Speed', 'Special Defense' or 'Move'");
             }
             else if (is_literal_token(&key, "Tera Type"))
             {
@@ -1555,7 +1558,7 @@ static bool parse_trainer(struct Parser *p, const struct Parsed *parsed, struct 
 
         if (pokemon->mutation_line && pokemon->tera_type_line)
             any_error = !set_show_parse_error(p, p->location, "choose either 'Mutation' or 'Tera Type'");
-        if (pokemon->mutation_line && !pokemon->speed_mutation && !pokemon->moves_n)
+        if (pokemon->mutation_line && !pokemon->stat_mutation && !pokemon->moves_n)
             any_error = !set_show_parse_error(p, p->location, "a move mutation requires an explicit first move");
 
         if (match_eof(p))
@@ -2086,7 +2089,7 @@ static void fprint_trainers(const char *output_path, FILE *f, struct Parsed *par
             if (pokemon->mutation_line)
             {
                 fprintf(f, "#line %d\n", pokemon->mutation_line);
-                fprintf(f, "            .mutation = TRAINER_MUTATION_%s,\n", pokemon->speed_mutation ? "SPEED" : "MOVE");
+                fprintf(f, "            .mutation = TRAINER_MUTATION_%s,\n", pokemon->stat_mutation ? pokemon->stat_mutation : "MOVE");
             }
             if (pokemon->tags_line)
             {

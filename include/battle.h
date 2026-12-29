@@ -604,8 +604,8 @@ struct PartyState
     u32 timesGotHit:5;
     u32 changedSpecies:11; // For forms when multiple mons can change into the same pokemon.
     u32 sentOut:1;
-    enum TrainerMutation trainerMutation:2;
-    u32 padding:7;
+    enum TrainerMutation trainerMutation:3;
+    u32 padding:6;
     u16 usedHeldItem;
 };
 

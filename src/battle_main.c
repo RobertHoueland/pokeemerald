@@ -2068,11 +2068,12 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
             if (mutation != TRAINER_MUTATION_NONE)
             {
                 // Move mutations are already installed by CustomTrainerPartyAssignMoves
-                u32 count = mutation == TRAINER_MUTATION_SPEED ? 3 : 1;
+                bool32 isStat = mutation == TRAINER_MUTATION_SPEED || mutation == TRAINER_MUTATION_SPDEF;
+                u32 count = isStat ? 3 : 1;
                 for (u32 j = 0; j < count; j++)
                 {
-                    if (mutation == TRAINER_MUTATION_SPEED)
-                        IncrementMonStatMutation(&party[i], STAT_SPEED);
+                    if (isStat)
+                        IncrementMonStatMutation(&party[i], mutation == TRAINER_MUTATION_SPEED ? STAT_SPEED : STAT_SPDEF);
                     IncrementMonTotalMutations(&party[i]);
                 }
                 if (gBattleStruct != NULL && (party == gEnemyParty || party == &gEnemyParty[PARTY_SIZE / 2]))
@@ -3858,6 +3859,9 @@ bool32 PrepareTrainerMutationMessage(u32 battler)
         break;
     case TRAINER_MUTATION_SPEED:
         PREPARE_STAT_BUFFER(gBattleTextBuff1, STAT_SPEED);
+        break;
+    case TRAINER_MUTATION_SPDEF:
+        PREPARE_STAT_BUFFER(gBattleTextBuff1, STAT_SPDEF);
         break;
     case TRAINER_MUTATION_MOVE:
         StringCopy(gBattleTextBuff1, COMPOUND_STRING("move"));

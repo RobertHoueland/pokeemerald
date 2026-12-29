@@ -10824,22 +10824,72 @@ Golbat
 Level: 35
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-=== TRAINER_GRUNT_UNUSED ===
-Name: GRUNT
-Class: Team Magma
-Pic: Aqua Grunt F
-Gender: Female
-Music: Aqua
+=== TRAINER_DR_PARKER ===
+Name: PARKER
+Class: Expert
+Pic: Collector
+Gender: Male
+Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Wailmer
-Level: 31
+Tapu Koko V @ Magnet
+Level: 70
+Ability: Electric Surge
+Tera Type: Grass
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Dazzling Gleam
+- Grass Knot
+- Reflect
 
-Zubat
-Level: 31
+Groudon V @ Charcoal
+Level: 71
+Ability: Drought
+Mutation: Move
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Solar Blade
+- Earthquake
+- Fire Punch
+- Rock Slide
+
+Lugia V
+Level: 72
+Ability: Multiscale
+Mutation: Special Defense
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Aeroblast
+- Psychic
+- Ice Beam
+- Thunder Wave
+
+Tornadus V Therian @ Sharp Beak
+Level: 73
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- U-turn
+- Air Slash
+- Knock Off
+- Tailwind
+
+Kyurem V Black @ Never-Melt Ice
+Level: 74
+Ability: Teravolt
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fusion Bolt
+- Icicle Spear
+- Dragon Claw
+- Iron Head
+
+Mewtwo V @ Twisted Spoon
+Level: 75
+Ability: Neuroforce
+Mutation: Speed
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Aura Sphere
+- Shadow Ball
+- Taunt
 
 === TRAINER_GRUNT_MT_PYRE_4 ===
 Name: GRUNT
