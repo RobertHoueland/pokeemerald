@@ -40,6 +40,7 @@ LilycoveCity_DepartmentStore_2F_Pokemart1:
 	.2byte ITEM_SYRUPY_APPLE
 	.2byte ITEM_AUSPICIOUS_ARMOR
 	.2byte ITEM_MALICIOUS_ARMOR
+	.2byte ITEM_UNREMARKABLE_TEACUP
 	.2byte ITEM_FLUFFY_TAIL
 	pokemartlistend
 
