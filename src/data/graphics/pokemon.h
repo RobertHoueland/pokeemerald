@@ -20765,6 +20765,14 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_NOIBAT
 
 #if P_FAMILY_XERNEAS
+    const u32 gMonFrontPic_XerneasVNeutral[] = INCBIN_U32("graphics/pokemon/xerneas_v_neutral/front.4bpp.smol");
+    const u16 gMonPalette_XerneasVNeutral[] = INCBIN_U16("graphics/pokemon/xerneas_v_neutral/normal.gbapal");
+    const u32 gMonBackPic_XerneasVNeutral[] = INCBIN_U32("graphics/pokemon/xerneas_v_neutral/back.4bpp.smol");
+    const u16 gMonShinyPalette_XerneasVNeutral[] = INCBIN_U16("graphics/pokemon/xerneas_v_neutral/shiny.gbapal");
+    const u32 gMonFrontPic_XerneasVActive[] = INCBIN_U32("graphics/pokemon/xerneas_v_active/front.4bpp.smol");
+    const u16 gMonPalette_XerneasVActive[] = INCBIN_U16("graphics/pokemon/xerneas_v_active/normal.gbapal");
+    const u32 gMonBackPic_XerneasVActive[] = INCBIN_U32("graphics/pokemon/xerneas_v_active/back.4bpp.smol");
+    const u16 gMonShinyPalette_XerneasVActive[] = INCBIN_U16("graphics/pokemon/xerneas_v_active/shiny.gbapal");
     const u32 gMonFrontPic_XerneasNeutral[] = INCBIN_U32("graphics/pokemon/xerneas/anim_front.4bpp.smol");
     const u16 gMonPalette_XerneasNeutral[] = INCBIN_U16("graphics/pokemon/xerneas/normal.gbapal");
     const u32 gMonBackPic_XerneasNeutral[] = INCBIN_U32("graphics/pokemon/xerneas/back.4bpp.smol");
@@ -20796,6 +20804,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_XERNEAS
 
 #if P_FAMILY_YVELTAL
+    const u32 gMonFrontPic_YveltalV[] = INCBIN_U32("graphics/pokemon/yveltal_v/front.4bpp.smol");
+    const u16 gMonPalette_YveltalV[] = INCBIN_U16("graphics/pokemon/yveltal_v/normal.gbapal");
+    const u32 gMonBackPic_YveltalV[] = INCBIN_U32("graphics/pokemon/yveltal_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_YveltalV[] = INCBIN_U16("graphics/pokemon/yveltal_v/shiny.gbapal");
     const u32 gMonFrontPic_Yveltal[] = INCBIN_U32("graphics/pokemon/yveltal/anim_front.4bpp.smol");
     const u16 gMonPalette_Yveltal[] = INCBIN_U16("graphics/pokemon/yveltal/normal.gbapal");
     const u32 gMonBackPic_Yveltal[] = INCBIN_U32("graphics/pokemon/yveltal/back.4bpp.smol");
