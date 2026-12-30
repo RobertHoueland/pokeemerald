@@ -2081,7 +2081,6 @@ void IncrementMonStatMutation(struct Pokemon *mon, u8 statIndex)
     WriteMutationPacked(mon, packed);
 }
 
-// Total mutations for a given mon
 // Chance out of 8, before battle-specific bonuses.
 u8 GetBaseMutationChance(struct Pokemon *mon, bool32 hasMutShard)
 {
@@ -2101,6 +2100,17 @@ u8 GetBaseMutationChance(struct Pokemon *mon, bool32 hasMutShard)
     return chance;
 }
 
+bool32 RollMutationChance(u8 chance)
+{
+#ifndef NDEBUG
+    // Dev debug testing always mutates. Change to 0 to test normal odds.
+    if (1)
+        return TRUE;
+#endif
+    return Random32() % 8 < min(chance, 8);
+}
+
+// Total mutations for a given mon
 u8 GetMonTotalMutations(const struct Pokemon *mon)
 {
     u8 sum = 0;

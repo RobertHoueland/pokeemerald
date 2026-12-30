@@ -18073,8 +18073,10 @@ u8 CalculateMutationChances(struct Pokemon *mon, u8 hasMutShard)
 {
     u8 chance = GetBaseMutationChance(mon, hasMutShard);
 
-    enum TrainerClassID trainerClass;
-    trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+        return chance; // not a trainer battle
+
+    enum TrainerClassID trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
     // Higher chance for fighting these opponents
     if (trainerClass == TRAINER_CLASS_TEAM_AQUA ||
         trainerClass == TRAINER_CLASS_TEAM_MAGMA ||
@@ -18116,13 +18118,12 @@ void BS_LvlUpMutationCheck(void)
 
     if (totalMutations < MAX_MUTATIONS && item != ITEM_GENE_LOCK)
     {
-        u8 denominator = 8;  // default 25% chance
         u8 finalLevel = mon->level;
         mon->level = before->level;
         u8 chance = CalculateMutationChances(mon, item == ITEM_MUTATION_SHARD);
         mon->level = finalLevel;
 
-        if (Random32() % denominator < min(chance, denominator))
+        if (RollMutationChance(chance))
         {
             // mutation occurs
             // not necessarily the attacker

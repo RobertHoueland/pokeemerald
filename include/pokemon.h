@@ -772,6 +772,7 @@ u8 GetMonStatMutationCount(const struct Pokemon *mon, u8 statIndex);
 void IncrementMonStatMutation(struct Pokemon *mon, u8 statIndex);
 u8 GetMonTotalMutations(const struct Pokemon *mon);
 u8 GetBaseMutationChance(struct Pokemon *mon, bool32 hasMutShard);
+bool32 RollMutationChance(u8 chance);
 void IncrementMonTotalMutations(struct Pokemon *mon);
 u16 GetPartyTotalMutations(void);
 void CalculateMonStats(struct Pokemon *mon);

@@ -5960,10 +5960,9 @@ static void Task_BeginCandyLevel(u8 taskId)
     if (GetMonTotalMutations(mon) < MAX_MUTATIONS && item != ITEM_GENE_LOCK)
     {
         SetMonData(mon, MON_DATA_LEVEL, &sInitialLevel);
-        u8 denominator = 8;  // default 25% chance
         u8 chance = GetBaseMutationChance(mon, item == ITEM_MUTATION_SHARD);
 
-        if (Random32() % denominator < min(chance, denominator))
+        if (RollMutationChance(chance))
         {
             PlayFanfare(MUS_OBTAIN_ITEM);
             GetMonNickname(mon, gStringVar1);
