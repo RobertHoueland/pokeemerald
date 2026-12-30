@@ -15578,6 +15578,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_ROTOM
 
 #if P_FAMILY_UXIE
+    const u32 gMonFrontPic_UxieV[] = INCBIN_U32("graphics/pokemon/uxie_v/front.4bpp.smol");
+    const u16 gMonPalette_UxieV[] = INCBIN_U16("graphics/pokemon/uxie_v/normal.gbapal");
+    const u32 gMonBackPic_UxieV[] = INCBIN_U32("graphics/pokemon/uxie_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_UxieV[] = INCBIN_U16("graphics/pokemon/uxie_v/shiny.gbapal");
     const u32 gMonFrontPic_Uxie[] = INCBIN_U32("graphics/pokemon/uxie/anim_front.4bpp.smol");
     const u16 gMonPalette_Uxie[] = INCBIN_U16("graphics/pokemon/uxie/normal.gbapal");
     const u32 gMonBackPic_Uxie[] = INCBIN_U32("graphics/pokemon/uxie/back.4bpp.smol");
@@ -15596,6 +15600,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_UXIE
 
 #if P_FAMILY_MESPRIT
+    const u32 gMonFrontPic_MespritV[] = INCBIN_U32("graphics/pokemon/mesprit_v/front.4bpp.smol");
+    const u16 gMonPalette_MespritV[] = INCBIN_U16("graphics/pokemon/mesprit_v/normal.gbapal");
+    const u32 gMonBackPic_MespritV[] = INCBIN_U32("graphics/pokemon/mesprit_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_MespritV[] = INCBIN_U16("graphics/pokemon/mesprit_v/shiny.gbapal");
     const u32 gMonFrontPic_Mesprit[] = INCBIN_U32("graphics/pokemon/mesprit/anim_front.4bpp.smol");
     const u16 gMonPalette_Mesprit[] = INCBIN_U16("graphics/pokemon/mesprit/normal.gbapal");
     const u32 gMonBackPic_Mesprit[] = INCBIN_U32("graphics/pokemon/mesprit/back.4bpp.smol");
@@ -15614,6 +15622,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_MESPRIT
 
 #if P_FAMILY_AZELF
+    const u32 gMonFrontPic_AzelfV[] = INCBIN_U32("graphics/pokemon/azelf_v/front.4bpp.smol");
+    const u16 gMonPalette_AzelfV[] = INCBIN_U16("graphics/pokemon/azelf_v/normal.gbapal");
+    const u32 gMonBackPic_AzelfV[] = INCBIN_U32("graphics/pokemon/azelf_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_AzelfV[] = INCBIN_U16("graphics/pokemon/azelf_v/shiny.gbapal");
     const u32 gMonFrontPic_Azelf[] = INCBIN_U32("graphics/pokemon/azelf/anim_front.4bpp.smol");
     const u16 gMonPalette_Azelf[] = INCBIN_U16("graphics/pokemon/azelf/normal.gbapal");
     const u32 gMonBackPic_Azelf[] = INCBIN_U32("graphics/pokemon/azelf/back.4bpp.smol");
@@ -15632,6 +15644,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_AZELF
 
 #if P_FAMILY_DIALGA
+    const u32 gMonFrontPic_DialgaV[] = INCBIN_U32("graphics/pokemon/dialga_v/front.4bpp.smol");
+    const u16 gMonPalette_DialgaV[] = INCBIN_U16("graphics/pokemon/dialga_v/normal.gbapal");
+    const u32 gMonBackPic_DialgaV[] = INCBIN_U32("graphics/pokemon/dialga_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_DialgaV[] = INCBIN_U16("graphics/pokemon/dialga_v/shiny.gbapal");
     const u32 gMonFrontPic_Dialga[] = INCBIN_U32("graphics/pokemon/dialga/anim_front.4bpp.smol");
     const u16 gMonPalette_Dialga[] = INCBIN_U16("graphics/pokemon/dialga/normal.gbapal");
     const u32 gMonBackPic_Dialga[] = INCBIN_U32("graphics/pokemon/dialga/back.4bpp.smol");
@@ -15663,6 +15679,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_DIALGA
 
 #if P_FAMILY_PALKIA
+    const u32 gMonFrontPic_PalkiaV[] = INCBIN_U32("graphics/pokemon/palkia_v/front.4bpp.smol");
+    const u16 gMonPalette_PalkiaV[] = INCBIN_U16("graphics/pokemon/palkia_v/normal.gbapal");
+    const u32 gMonBackPic_PalkiaV[] = INCBIN_U32("graphics/pokemon/palkia_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_PalkiaV[] = INCBIN_U16("graphics/pokemon/palkia_v/shiny.gbapal");
     const u32 gMonFrontPic_Palkia[] = INCBIN_U32("graphics/pokemon/palkia/anim_front.4bpp.smol");
     const u16 gMonPalette_Palkia[] = INCBIN_U16("graphics/pokemon/palkia/normal.gbapal");
     const u32 gMonBackPic_Palkia[] = INCBIN_U32("graphics/pokemon/palkia/back.4bpp.smol");
@@ -15738,6 +15758,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_REGIGIGAS
 
 #if P_FAMILY_GIRATINA
+    const u32 gMonFrontPic_GiratinaVAltered[] = INCBIN_U32("graphics/pokemon/giratina_v_altered/front.4bpp.smol");
+    const u16 gMonPalette_GiratinaVAltered[] = INCBIN_U16("graphics/pokemon/giratina_v_altered/normal.gbapal");
+    const u32 gMonBackPic_GiratinaVAltered[] = INCBIN_U32("graphics/pokemon/giratina_v_altered/back.4bpp.smol");
+    const u16 gMonShinyPalette_GiratinaVAltered[] = INCBIN_U16("graphics/pokemon/giratina_v_altered/shiny.gbapal");
     const u32 gMonFrontPic_GiratinaAltered[] = INCBIN_U32("graphics/pokemon/giratina/anim_front.4bpp.smol");
     const u16 gMonPalette_GiratinaAltered[] = INCBIN_U16("graphics/pokemon/giratina/normal.gbapal");
     const u32 gMonBackPic_GiratinaAltered[] = INCBIN_U32("graphics/pokemon/giratina/back.4bpp.smol");
@@ -15754,6 +15778,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
+    const u32 gMonFrontPic_GiratinaVOrigin[] = INCBIN_U32("graphics/pokemon/giratina_v_origin/front.4bpp.smol");
+    const u16 gMonPalette_GiratinaVOrigin[] = INCBIN_U16("graphics/pokemon/giratina_v_origin/normal.gbapal");
+    const u32 gMonBackPic_GiratinaVOrigin[] = INCBIN_U32("graphics/pokemon/giratina_v_origin/back.4bpp.smol");
+    const u16 gMonShinyPalette_GiratinaVOrigin[] = INCBIN_U16("graphics/pokemon/giratina_v_origin/shiny.gbapal");
     const u32 gMonFrontPic_GiratinaOrigin[] = INCBIN_U32("graphics/pokemon/giratina/origin/anim_front.4bpp.smol");
     const u16 gMonPalette_GiratinaOrigin[] = INCBIN_U16("graphics/pokemon/giratina/origin/normal.gbapal");
     const u32 gMonBackPic_GiratinaOrigin[] = INCBIN_U32("graphics/pokemon/giratina/origin/back.4bpp.smol");
@@ -15772,6 +15800,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_GIRATINA
 
 #if P_FAMILY_CRESSELIA
+    const u32 gMonFrontPic_CresseliaV[] = INCBIN_U32("graphics/pokemon/cresselia_v/front.4bpp.smol");
+    const u16 gMonPalette_CresseliaV[] = INCBIN_U16("graphics/pokemon/cresselia_v/normal.gbapal");
+    const u32 gMonBackPic_CresseliaV[] = INCBIN_U32("graphics/pokemon/cresselia_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_CresseliaV[] = INCBIN_U16("graphics/pokemon/cresselia_v/shiny.gbapal");
     const u32 gMonFrontPic_Cresselia[] = INCBIN_U32("graphics/pokemon/cresselia/anim_front.4bpp.smol");
     const u16 gMonPalette_Cresselia[] = INCBIN_U16("graphics/pokemon/cresselia/normal.gbapal");
     const u32 gMonBackPic_Cresselia[] = INCBIN_U32("graphics/pokemon/cresselia/back.4bpp.smol");
@@ -18827,6 +18859,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_LARVESTA
 
 #if P_FAMILY_COBALION
+    const u32 gMonFrontPic_CobalionV[] = INCBIN_U32("graphics/pokemon/cobalion_v/front.4bpp.smol");
+    const u16 gMonPalette_CobalionV[] = INCBIN_U16("graphics/pokemon/cobalion_v/normal.gbapal");
+    const u32 gMonBackPic_CobalionV[] = INCBIN_U32("graphics/pokemon/cobalion_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_CobalionV[] = INCBIN_U16("graphics/pokemon/cobalion_v/shiny.gbapal");
     const u32 gMonFrontPic_Cobalion[] = INCBIN_U32("graphics/pokemon/cobalion/anim_front.4bpp.smol");
     const u16 gMonPalette_Cobalion[] = INCBIN_U16("graphics/pokemon/cobalion/normal.gbapal");
     const u32 gMonBackPic_Cobalion[] = INCBIN_U32("graphics/pokemon/cobalion/back.4bpp.smol");
@@ -18845,6 +18881,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_COBALION
 
 #if P_FAMILY_TERRAKION
+    const u32 gMonFrontPic_TerrakionV[] = INCBIN_U32("graphics/pokemon/terrakion_v/front.4bpp.smol");
+    const u16 gMonPalette_TerrakionV[] = INCBIN_U16("graphics/pokemon/terrakion_v/normal.gbapal");
+    const u32 gMonBackPic_TerrakionV[] = INCBIN_U32("graphics/pokemon/terrakion_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_TerrakionV[] = INCBIN_U16("graphics/pokemon/terrakion_v/shiny.gbapal");
     const u32 gMonFrontPic_Terrakion[] = INCBIN_U32("graphics/pokemon/terrakion/anim_front.4bpp.smol");
     const u16 gMonPalette_Terrakion[] = INCBIN_U16("graphics/pokemon/terrakion/normal.gbapal");
     const u32 gMonBackPic_Terrakion[] = INCBIN_U32("graphics/pokemon/terrakion/back.4bpp.smol");
@@ -18863,6 +18903,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_TERRAKION
 
 #if P_FAMILY_VIRIZION
+    const u32 gMonFrontPic_VirizionV[] = INCBIN_U32("graphics/pokemon/virizion_v/front.4bpp.smol");
+    const u16 gMonPalette_VirizionV[] = INCBIN_U16("graphics/pokemon/virizion_v/normal.gbapal");
+    const u32 gMonBackPic_VirizionV[] = INCBIN_U32("graphics/pokemon/virizion_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_VirizionV[] = INCBIN_U16("graphics/pokemon/virizion_v/shiny.gbapal");
     const u32 gMonFrontPic_Virizion[] = INCBIN_U32("graphics/pokemon/virizion/anim_front.4bpp.smol");
     const u16 gMonPalette_Virizion[] = INCBIN_U16("graphics/pokemon/virizion/normal.gbapal");
     const u32 gMonBackPic_Virizion[] = INCBIN_U32("graphics/pokemon/virizion/back.4bpp.smol");
@@ -18881,6 +18925,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_VIRIZION
 
 #if P_FAMILY_TORNADUS
+    const u32 gMonFrontPic_TornadusVIncarnate[] = INCBIN_U32("graphics/pokemon/tornadus_v_incarnate/front.4bpp.smol");
+    const u16 gMonPalette_TornadusVIncarnate[] = INCBIN_U16("graphics/pokemon/tornadus_v_incarnate/normal.gbapal");
+    const u32 gMonBackPic_TornadusVIncarnate[] = INCBIN_U32("graphics/pokemon/tornadus_v_incarnate/back.4bpp.smol");
+    const u16 gMonShinyPalette_TornadusVIncarnate[] = INCBIN_U16("graphics/pokemon/tornadus_v_incarnate/shiny.gbapal");
     const u32 gMonFrontPic_TornadusIncarnate[] = INCBIN_U32("graphics/pokemon/tornadus/anim_front.4bpp.smol");
     const u16 gMonPalette_TornadusIncarnate[] = INCBIN_U16("graphics/pokemon/tornadus/normal.gbapal");
     const u32 gMonBackPic_TornadusIncarnate[] = INCBIN_U32("graphics/pokemon/tornadus/back.4bpp.smol");
@@ -18897,6 +18945,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
+    const u32 gMonFrontPic_TornadusVTherian[] = INCBIN_U32("graphics/pokemon/tornadus_v_therian/front.4bpp.smol");
+    const u16 gMonPalette_TornadusVTherian[] = INCBIN_U16("graphics/pokemon/tornadus_v_therian/normal.gbapal");
+    const u32 gMonBackPic_TornadusVTherian[] = INCBIN_U32("graphics/pokemon/tornadus_v_therian/back.4bpp.smol");
+    const u16 gMonShinyPalette_TornadusVTherian[] = INCBIN_U16("graphics/pokemon/tornadus_v_therian/shiny.gbapal");
     const u32 gMonFrontPic_TornadusTherian[] = INCBIN_U32("graphics/pokemon/tornadus/therian/anim_front.4bpp.smol");
     const u16 gMonPalette_TornadusTherian[] = INCBIN_U16("graphics/pokemon/tornadus/therian/normal.gbapal");
     const u32 gMonBackPic_TornadusTherian[] = INCBIN_U32("graphics/pokemon/tornadus/therian/back.4bpp.smol");
@@ -18932,6 +18984,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
+    const u32 gMonFrontPic_ThundurusVTherian[] = INCBIN_U32("graphics/pokemon/thundurus_v_therian/front.4bpp.smol");
+    const u16 gMonPalette_ThundurusVTherian[] = INCBIN_U16("graphics/pokemon/thundurus_v_therian/normal.gbapal");
+    const u32 gMonBackPic_ThundurusVTherian[] = INCBIN_U32("graphics/pokemon/thundurus_v_therian/back.4bpp.smol");
+    const u16 gMonShinyPalette_ThundurusVTherian[] = INCBIN_U16("graphics/pokemon/thundurus_v_therian/shiny.gbapal");
     const u32 gMonFrontPic_ThundurusTherian[] = INCBIN_U32("graphics/pokemon/thundurus/therian/anim_front.4bpp.smol");
     const u16 gMonPalette_ThundurusTherian[] = INCBIN_U16("graphics/pokemon/thundurus/therian/normal.gbapal");
     const u32 gMonBackPic_ThundurusTherian[] = INCBIN_U32("graphics/pokemon/thundurus/therian/back.4bpp.smol");
@@ -18947,6 +19003,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_THUNDURUS
 
 #if P_FAMILY_RESHIRAM
+    const u32 gMonFrontPic_ReshiramV[] = INCBIN_U32("graphics/pokemon/reshiram_v/front.4bpp.smol");
+    const u16 gMonPalette_ReshiramV[] = INCBIN_U16("graphics/pokemon/reshiram_v/normal.gbapal");
+    const u32 gMonBackPic_ReshiramV[] = INCBIN_U32("graphics/pokemon/reshiram_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_ReshiramV[] = INCBIN_U16("graphics/pokemon/reshiram_v/shiny.gbapal");
     const u32 gMonFrontPic_Reshiram[] = INCBIN_U32("graphics/pokemon/reshiram/anim_front.4bpp.smol");
     const u16 gMonPalette_Reshiram[] = INCBIN_U16("graphics/pokemon/reshiram/normal.gbapal");
     const u32 gMonBackPic_Reshiram[] = INCBIN_U32("graphics/pokemon/reshiram/back.4bpp.smol");
@@ -18965,6 +19025,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_RESHIRAM
 
 #if P_FAMILY_ZEKROM
+    const u32 gMonFrontPic_ZekromV[] = INCBIN_U32("graphics/pokemon/zekrom_v/front.4bpp.smol");
+    const u16 gMonPalette_ZekromV[] = INCBIN_U16("graphics/pokemon/zekrom_v/normal.gbapal");
+    const u32 gMonBackPic_ZekromV[] = INCBIN_U32("graphics/pokemon/zekrom_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_ZekromV[] = INCBIN_U16("graphics/pokemon/zekrom_v/shiny.gbapal");
     const u32 gMonFrontPic_Zekrom[] = INCBIN_U32("graphics/pokemon/zekrom/anim_front.4bpp.smol");
     const u16 gMonPalette_Zekrom[] = INCBIN_U16("graphics/pokemon/zekrom/normal.gbapal");
     const u32 gMonBackPic_Zekrom[] = INCBIN_U32("graphics/pokemon/zekrom/back.4bpp.smol");
@@ -19003,6 +19067,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
+    const u32 gMonFrontPic_LandorusVTherian[] = INCBIN_U32("graphics/pokemon/landorus_v_therian/front.4bpp.smol");
+    const u16 gMonPalette_LandorusVTherian[] = INCBIN_U16("graphics/pokemon/landorus_v_therian/normal.gbapal");
+    const u32 gMonBackPic_LandorusVTherian[] = INCBIN_U32("graphics/pokemon/landorus_v_therian/back.4bpp.smol");
+    const u16 gMonShinyPalette_LandorusVTherian[] = INCBIN_U16("graphics/pokemon/landorus_v_therian/shiny.gbapal");
     const u32 gMonFrontPic_LandorusTherian[] = INCBIN_U32("graphics/pokemon/landorus/therian/anim_front.4bpp.smol");
     const u16 gMonPalette_LandorusTherian[] = INCBIN_U16("graphics/pokemon/landorus/therian/normal.gbapal");
     const u32 gMonBackPic_LandorusTherian[] = INCBIN_U32("graphics/pokemon/landorus/therian/back.4bpp.smol");
@@ -19049,6 +19117,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_ENAMORUS
 
 #if P_FAMILY_KYUREM
+    const u32 gMonFrontPic_KyuremV[] = INCBIN_U32("graphics/pokemon/kyurem_v/front.4bpp.smol");
+    const u16 gMonPalette_KyuremV[] = INCBIN_U16("graphics/pokemon/kyurem_v/normal.gbapal");
+    const u32 gMonBackPic_KyuremV[] = INCBIN_U32("graphics/pokemon/kyurem_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_KyuremV[] = INCBIN_U16("graphics/pokemon/kyurem_v/shiny.gbapal");
     const u32 gMonFrontPic_Kyurem[] = INCBIN_U32("graphics/pokemon/kyurem/anim_front.4bpp.smol");
     const u16 gMonPalette_Kyurem[] = INCBIN_U16("graphics/pokemon/kyurem/normal.gbapal");
     const u32 gMonBackPic_Kyurem[] = INCBIN_U32("graphics/pokemon/kyurem/back.4bpp.smol");
@@ -19066,6 +19138,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //OW_POKEMON_OBJECT_EVENTS
 
 #if P_FUSION_FORMS
+    const u32 gMonFrontPic_KyuremVWhite[] = INCBIN_U32("graphics/pokemon/kyurem_v_white/front.4bpp.smol");
+    const u16 gMonPalette_KyuremVWhite[] = INCBIN_U16("graphics/pokemon/kyurem_v_white/normal.gbapal");
+    const u32 gMonBackPic_KyuremVWhite[] = INCBIN_U32("graphics/pokemon/kyurem_v_white/back.4bpp.smol");
+    const u16 gMonShinyPalette_KyuremVWhite[] = INCBIN_U16("graphics/pokemon/kyurem_v_white/shiny.gbapal");
     const u32 gMonFrontPic_KyuremWhite[] = INCBIN_U32("graphics/pokemon/kyurem/white/anim_front.4bpp.smol");
     const u16 gMonPalette_KyuremWhite[] = INCBIN_U16("graphics/pokemon/kyurem/white/normal.gbapal");
     const u32 gMonBackPic_KyuremWhite[] = INCBIN_U32("graphics/pokemon/kyurem/white/back.4bpp.smol");
@@ -19079,6 +19155,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
+    const u32 gMonFrontPic_KyuremVBlack[] = INCBIN_U32("graphics/pokemon/kyurem_v_black/front.4bpp.smol");
+    const u16 gMonPalette_KyuremVBlack[] = INCBIN_U16("graphics/pokemon/kyurem_v_black/normal.gbapal");
+    const u32 gMonBackPic_KyuremVBlack[] = INCBIN_U32("graphics/pokemon/kyurem_v_black/back.4bpp.smol");
+    const u16 gMonShinyPalette_KyuremVBlack[] = INCBIN_U16("graphics/pokemon/kyurem_v_black/shiny.gbapal");
     const u32 gMonFrontPic_KyuremBlack[] = INCBIN_U32("graphics/pokemon/kyurem/black/anim_front.4bpp.smol");
     const u16 gMonPalette_KyuremBlack[] = INCBIN_U16("graphics/pokemon/kyurem/black/normal.gbapal");
     const u32 gMonBackPic_KyuremBlack[] = INCBIN_U32("graphics/pokemon/kyurem/black/back.4bpp.smol");
@@ -22433,6 +22513,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
+    const u32 gMonFrontPic_SolgaleoV[] = INCBIN_U32("graphics/pokemon/solgaleo_v/front.4bpp.smol");
+    const u16 gMonPalette_SolgaleoV[] = INCBIN_U16("graphics/pokemon/solgaleo_v/normal.gbapal");
+    const u32 gMonBackPic_SolgaleoV[] = INCBIN_U32("graphics/pokemon/solgaleo_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_SolgaleoV[] = INCBIN_U16("graphics/pokemon/solgaleo_v/shiny.gbapal");
     const u32 gMonFrontPic_Solgaleo[] = INCBIN_U32("graphics/pokemon/solgaleo/front.4bpp.smol");
     const u16 gMonPalette_Solgaleo[] = INCBIN_U16("graphics/pokemon/solgaleo/normal.gbapal");
     const u32 gMonBackPic_Solgaleo[] = INCBIN_U32("graphics/pokemon/solgaleo/back.4bpp.smol");
@@ -22634,6 +22718,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //OW_POKEMON_OBJECT_EVENTS
 
 #if P_FUSION_FORMS
+    const u32 gMonFrontPic_NecrozmaVDuskMane[] = INCBIN_U32("graphics/pokemon/necrozma_v_dusk_mane/front.4bpp.smol");
+    const u16 gMonPalette_NecrozmaVDuskMane[] = INCBIN_U16("graphics/pokemon/necrozma_v_dusk_mane/normal.gbapal");
+    const u32 gMonBackPic_NecrozmaVDuskMane[] = INCBIN_U32("graphics/pokemon/necrozma_v_dusk_mane/back.4bpp.smol");
+    const u16 gMonShinyPalette_NecrozmaVDuskMane[] = INCBIN_U16("graphics/pokemon/necrozma_v_dusk_mane/shiny.gbapal");
     const u32 gMonFrontPic_NecrozmaDuskMane[] = INCBIN_U32("graphics/pokemon/necrozma/dusk_mane/front.4bpp.smol");
     const u16 gMonPalette_NecrozmaDuskMane[] = INCBIN_U16("graphics/pokemon/necrozma/dusk_mane/normal.gbapal");
     const u32 gMonBackPic_NecrozmaDuskMane[] = INCBIN_U32("graphics/pokemon/necrozma/dusk_mane/back.4bpp.smol");
@@ -22647,6 +22735,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
+    const u32 gMonFrontPic_NecrozmaVDawnWings[] = INCBIN_U32("graphics/pokemon/necrozma_v_dawn_wings/front.4bpp.smol");
+    const u16 gMonPalette_NecrozmaVDawnWings[] = INCBIN_U16("graphics/pokemon/necrozma_v_dawn_wings/normal.gbapal");
+    const u32 gMonBackPic_NecrozmaVDawnWings[] = INCBIN_U32("graphics/pokemon/necrozma_v_dawn_wings/back.4bpp.smol");
+    const u16 gMonShinyPalette_NecrozmaVDawnWings[] = INCBIN_U16("graphics/pokemon/necrozma_v_dawn_wings/shiny.gbapal");
     const u32 gMonFrontPic_NecrozmaDawnWings[] = INCBIN_U32("graphics/pokemon/necrozma/dawn_wings/front.4bpp.smol");
     const u16 gMonPalette_NecrozmaDawnWings[] = INCBIN_U16("graphics/pokemon/necrozma/dawn_wings/normal.gbapal");
     const u32 gMonBackPic_NecrozmaDawnWings[] = INCBIN_U32("graphics/pokemon/necrozma/dawn_wings/back.4bpp.smol");
