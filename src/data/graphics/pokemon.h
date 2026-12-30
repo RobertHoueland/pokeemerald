@@ -6130,6 +6130,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
     const u32 gMonBackPic_Articuno[] = INCBIN_U32("graphics/pokemon/articuno/back_gba.4bpp.smol");
     const u16 gMonShinyPalette_Articuno[] = INCBIN_U16("graphics/pokemon/articuno/shiny_gba.gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
+    const u32 gMonFrontPic_ArticunoV[] = INCBIN_U32("graphics/pokemon/articuno_v/front.4bpp.smol");
+    const u16 gMonPalette_ArticunoV[] = INCBIN_U16("graphics/pokemon/articuno_v/normal.gbapal");
+    const u32 gMonBackPic_ArticunoV[] = INCBIN_U32("graphics/pokemon/articuno_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_ArticunoV[] = INCBIN_U16("graphics/pokemon/articuno_v/shiny.gbapal");
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Articuno[] = INCBIN_U8("graphics/pokemon/articuno/icon.4bpp");
 #else
@@ -6174,6 +6178,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
     const u32 gMonBackPic_Zapdos[] = INCBIN_U32("graphics/pokemon/zapdos/back_gba.4bpp.smol");
     const u16 gMonShinyPalette_Zapdos[] = INCBIN_U16("graphics/pokemon/zapdos/shiny_gba.gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
+    const u32 gMonFrontPic_ZapdosV[] = INCBIN_U32("graphics/pokemon/zapdos_v/front.4bpp.smol");
+    const u16 gMonPalette_ZapdosV[] = INCBIN_U16("graphics/pokemon/zapdos_v/normal.gbapal");
+    const u32 gMonBackPic_ZapdosV[] = INCBIN_U32("graphics/pokemon/zapdos_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_ZapdosV[] = INCBIN_U16("graphics/pokemon/zapdos_v/shiny.gbapal");
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Zapdos[] = INCBIN_U8("graphics/pokemon/zapdos/icon.4bpp");
 #else
@@ -6218,6 +6226,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
     const u32 gMonBackPic_Moltres[] = INCBIN_U32("graphics/pokemon/moltres/back_gba.4bpp.smol");
     const u16 gMonShinyPalette_Moltres[] = INCBIN_U16("graphics/pokemon/moltres/shiny_gba.gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
+    const u32 gMonFrontPic_MoltresV[] = INCBIN_U32("graphics/pokemon/moltres_v/front.4bpp.smol");
+    const u16 gMonPalette_MoltresV[] = INCBIN_U16("graphics/pokemon/moltres_v/normal.gbapal");
+    const u32 gMonBackPic_MoltresV[] = INCBIN_U32("graphics/pokemon/moltres_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_MoltresV[] = INCBIN_U16("graphics/pokemon/moltres_v/shiny.gbapal");
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Moltres[] = INCBIN_U8("graphics/pokemon/moltres/icon.4bpp");
 #else
@@ -9292,6 +9304,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
     const u32 gMonBackPic_Raikou[] = INCBIN_U32("graphics/pokemon/raikou/back_gba.4bpp.smol");
     const u16 gMonShinyPalette_Raikou[] = INCBIN_U16("graphics/pokemon/raikou/shiny_gba.gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
+    const u32 gMonFrontPic_RaikouV[] = INCBIN_U32("graphics/pokemon/raikou_v/front.4bpp.smol");
+    const u16 gMonPalette_RaikouV[] = INCBIN_U16("graphics/pokemon/raikou_v/normal.gbapal");
+    const u32 gMonBackPic_RaikouV[] = INCBIN_U32("graphics/pokemon/raikou_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_RaikouV[] = INCBIN_U16("graphics/pokemon/raikou_v/shiny.gbapal");
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Raikou[] = INCBIN_U8("graphics/pokemon/raikou/icon.4bpp");
 #else
@@ -9321,6 +9337,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
     const u32 gMonBackPic_Entei[] = INCBIN_U32("graphics/pokemon/entei/back_gba.4bpp.smol");
     const u16 gMonShinyPalette_Entei[] = INCBIN_U16("graphics/pokemon/entei/shiny_gba.gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
+    const u32 gMonFrontPic_EnteiV[] = INCBIN_U32("graphics/pokemon/entei_v/front.4bpp.smol");
+    const u16 gMonPalette_EnteiV[] = INCBIN_U16("graphics/pokemon/entei_v/normal.gbapal");
+    const u32 gMonBackPic_EnteiV[] = INCBIN_U32("graphics/pokemon/entei_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_EnteiV[] = INCBIN_U16("graphics/pokemon/entei_v/shiny.gbapal");
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Entei[] = INCBIN_U8("graphics/pokemon/entei/icon.4bpp");
 #else
@@ -9350,6 +9370,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
     const u32 gMonBackPic_Suicune[] = INCBIN_U32("graphics/pokemon/suicune/back_gba.4bpp.smol");
     const u16 gMonShinyPalette_Suicune[] = INCBIN_U16("graphics/pokemon/suicune/shiny_gba.gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
+    const u32 gMonFrontPic_SuicuneV[] = INCBIN_U32("graphics/pokemon/suicune_v/front.4bpp.smol");
+    const u16 gMonPalette_SuicuneV[] = INCBIN_U16("graphics/pokemon/suicune_v/normal.gbapal");
+    const u32 gMonBackPic_SuicuneV[] = INCBIN_U32("graphics/pokemon/suicune_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_SuicuneV[] = INCBIN_U16("graphics/pokemon/suicune_v/shiny.gbapal");
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Suicune[] = INCBIN_U8("graphics/pokemon/suicune/icon.4bpp");
 #else
@@ -9477,6 +9501,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
     const u32 gMonBackPic_Lugia[] = INCBIN_U32("graphics/pokemon/lugia/back_gba.4bpp.smol");
     const u16 gMonShinyPalette_Lugia[] = INCBIN_U16("graphics/pokemon/lugia/shiny_gba.gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
+    const u32 gMonFrontPic_LugiaV[] = INCBIN_U32("graphics/pokemon/lugia_v/front.4bpp.smol");
+    const u16 gMonPalette_LugiaV[] = INCBIN_U16("graphics/pokemon/lugia_v/normal.gbapal");
+    const u32 gMonBackPic_LugiaV[] = INCBIN_U32("graphics/pokemon/lugia_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_LugiaV[] = INCBIN_U16("graphics/pokemon/lugia_v/shiny.gbapal");
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Lugia[] = INCBIN_U8("graphics/pokemon/lugia/icon.4bpp");
 #else
@@ -9506,6 +9534,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
     const u32 gMonBackPic_HoOh[] = INCBIN_U32("graphics/pokemon/ho_oh/back_gba.4bpp.smol");
     const u16 gMonShinyPalette_HoOh[] = INCBIN_U16("graphics/pokemon/ho_oh/shiny_gba.gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
+    const u32 gMonFrontPic_HoOhV[] = INCBIN_U32("graphics/pokemon/ho_oh_v/front.4bpp.smol");
+    const u16 gMonPalette_HoOhV[] = INCBIN_U16("graphics/pokemon/ho_oh_v/normal.gbapal");
+    const u32 gMonBackPic_HoOhV[] = INCBIN_U32("graphics/pokemon/ho_oh_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_HoOhV[] = INCBIN_U16("graphics/pokemon/ho_oh_v/shiny.gbapal");
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_HoOh[] = INCBIN_U8("graphics/pokemon/ho_oh/icon.4bpp");
 #else
@@ -20784,6 +20816,10 @@ const u32 gObjectEventPic_Substitute[] = INCBIN_COMP("graphics/pokemon/question_
     const u16 gMonPalette_ZygardeComplete[] = INCBIN_U16("graphics/pokemon/zygarde/complete/normal.gbapal");
     const u32 gMonBackPic_ZygardeComplete[] = INCBIN_U32("graphics/pokemon/zygarde/complete/back.4bpp.smol");
     const u16 gMonShinyPalette_ZygardeComplete[] = INCBIN_U16("graphics/pokemon/zygarde/complete/shiny.gbapal");
+    const u32 gMonFrontPic_ZygardeV[] = INCBIN_U32("graphics/pokemon/zygarde_v/anim_front.4bpp.smol");
+    const u16 gMonPalette_ZygardeV[] = INCBIN_U16("graphics/pokemon/zygarde_v/normal.gbapal");
+    const u32 gMonBackPic_ZygardeV[] = INCBIN_U32("graphics/pokemon/zygarde_v/back.4bpp.smol");
+    const u16 gMonShinyPalette_ZygardeV[] = INCBIN_U16("graphics/pokemon/zygarde_v/shiny.gbapal");
     const u8 gMonIcon_ZygardeComplete[] = INCBIN_U8("graphics/pokemon/zygarde/complete/icon.4bpp");
 #if OW_POKEMON_OBJECT_EVENTS
     const u32 gObjectEventPic_ZygardeComplete[] = INCBIN_COMP("graphics/pokemon/zygarde/complete/overworld.4bpp");
