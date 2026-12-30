@@ -1,5 +1,6 @@
 #include "global.h"
 #include "bg.h"
+#include "credits.h"
 #include "field_screen_effect.h"
 #include "gpu_regs.h"
 #include "international_string_util.h"
@@ -7,6 +8,7 @@
 #include "overworld.h"
 #include "palette.h"
 #include "pokemon.h"
+#include "pokemon_icon.h"
 #include "research.h"
 #include "scanline_effect.h"
 #include "sound.h"
@@ -411,6 +413,71 @@ static void DrawSummaryPage(void)
                           0, 70, RESEARCH_CONTENT_WIDTH);
 }
 
+static void PrintReportLine(const u8 *text, u8 y)
+{
+    PrintResearchText(FONT_SHORT, text, GetStringCenterAlignXOffset(FONT_SHORT, text, RESEARCH_CONTENT_WIDTH), y);
+}
+
+static void DrawChampionResearchReport(void)
+{
+    const u8 *title = COMPOUND_STRING("{COLOR BLUE}{SHADOW LIGHT_BLUE}MUTATION RESEARCH REPORT");
+    struct Pokemon *partner = NULL;
+    u8 most = 0;
+    u32 i;
+
+    FillWindowPixelBuffer(WIN_RESEARCH_HEADER, PIXEL_FILL(1));
+    FillWindowPixelBuffer(WIN_RESEARCH_CONTENT, PIXEL_FILL(1));
+    PrintResearchHeaderText(FONT_NORMAL, title, GetStringCenterAlignXOffset(FONT_NORMAL, title, RESEARCH_CONTENT_WIDTH), 0);
+    StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}HOENN CHAMPION: {PLAYER}"));
+    PrintReportLine(gStringVar4, 0);
+    PrintLabelAndNumber(COMPOUND_STRING("Mutations recorded"), Research_GetLifetimeMutationTotal(), 8, 17, 208);
+    PrintLabelAndFraction(COMPOUND_STRING("Mutation categories found"), Research_GetDiscoveredMutationCount(),
+                          RESEARCH_MUTATION_CATEGORY_COUNT, 8, 31, 208);
+    PrintLabelAndFraction(COMPOUND_STRING("Proto lines registered"), Research_GetRegisteredProtoLineCount(),
+                          RESEARCH_PROTO_LINE_COUNT, 8, 45, 208);
+
+    // Keep the first party member in a tie
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gPlayerParty[i];
+        u8 count;
+
+        if (!GetMonData(mon, MON_DATA_SANITY_HAS_SPECIES) || GetMonData(mon, MON_DATA_SANITY_IS_EGG))
+            continue;
+        count = GetMonTotalMutations(mon);
+        if (count > most)
+        {
+            partner = mon;
+            most = count;
+        }
+    }
+
+    if (partner != NULL)
+    {
+        u16 species = GetMonData(partner, MON_DATA_SPECIES);
+        u32 personality = GetMonData(partner, MON_DATA_PERSONALITY);
+        u8 spriteId;
+
+        LoadMonIconPalettePersonality(species, personality);
+        spriteId = CreateMonIcon(species, SpriteCB_MonIcon, 32, 110, 0, personality);
+        if (spriteId != MAX_SPRITES)
+            gSprites[spriteId].oam.priority = 0;
+        PrintResearchText(FONT_SHORT, COMPOUND_STRING("{COLOR BLUE}{SHADOW LIGHT_BLUE}Most mutated team member"), 46, 64);
+        GetMonData(partner, MON_DATA_NICKNAME, gStringVar4);
+        StringGet_Nickname(gStringVar4);
+        StringAppend(gStringVar4, sText_Separator);
+        ConvertIntToDecimalStringN(gStringVar1, most, STR_CONV_MODE_LEFT_ALIGN, 2);
+        StringAppend(gStringVar4, gStringVar1);
+        StringAppend(gStringVar4, most == 1 ? COMPOUND_STRING(" mutation") : COMPOUND_STRING(" mutations"));
+        PrintResearchText(FONT_SHORT, gStringVar4, 46, 79);
+    }
+
+    PrintReportLine(COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}Champion record archived."), 102);
+    PrintResearchText(FONT_SHORT, COMPOUND_STRING("{A_BUTTON}"), 204, 102);
+    CopyWindowToVram(WIN_RESEARCH_HEADER, COPYWIN_GFX);
+    CopyWindowToVram(WIN_RESEARCH_CONTENT, COPYWIN_GFX);
+}
+
 static void DrawMutationDetailsPage(void)
 {
     u32 i;
@@ -811,7 +878,27 @@ static void Task_ResearchFadeOut(u8 taskId)
     }
 }
 
-void CB2_InitResearchScreen(void)
+static void Task_ChampionReportExit(u8 taskId)
+{
+    if (gPaletteFade.active || !IsBGMStopped())
+        return;
+
+    DestroyTask(taskId);
+    FreeAllWindowBuffers();
+    SetMainCallback2(CB2_StartCreditsSequence);
+}
+
+static void Task_ChampionReportInput(u8 taskId)
+{
+    if (!gPaletteFade.active && JOY_NEW(A_BUTTON | B_BUTTON))
+    {
+        FadeOutBGM(4);
+        BeginNormalPaletteFade(PALETTES_ALL, 2, 0, 16, RGB_BLACK);
+        gTasks[taskId].func = Task_ChampionReportExit;
+    }
+}
+
+static void InitResearchScreen(bool32 championReport)
 {
     switch (gMain.state)
     {
@@ -849,7 +936,10 @@ void CB2_InitResearchScreen(void)
         sResearchScreen.protoCursor = 0;
         sResearchScreen.protoScroll = 0;
         sResearchScreen.scrollArrowTaskId = TASK_NONE;
-        DrawResearchScreen();
+        if (championReport)
+            DrawChampionResearchReport();
+        else
+            DrawResearchScreen();
         CopyBgTilemapBufferToVram(0);
         ShowBg(0);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_BG0_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
@@ -860,10 +950,20 @@ void CB2_InitResearchScreen(void)
         break;
     case 2:
         BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
-        CreateTask(Task_ResearchFadeIn, 0);
+        CreateTask(championReport ? Task_ChampionReportInput : Task_ResearchFadeIn, 0);
         EnableInterrupts(INTR_FLAG_VBLANK);
         SetVBlankCallback(ResearchVBlankCB);
         SetMainCallback2(ResearchMainCB);
         break;
     }
+}
+
+void CB2_InitResearchScreen(void)
+{
+    InitResearchScreen(FALSE);
+}
+
+void CB2_InitChampionResearchReport(void)
+{
+    InitResearchScreen(TRUE);
 }

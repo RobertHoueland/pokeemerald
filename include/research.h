@@ -57,5 +57,6 @@ u8 Research_GetRegisteredProtoLineCount(void);
 void Script_RegisterProtoLegend(void);
 
 void CB2_InitResearchScreen(void);
+void CB2_InitChampionResearchReport(void);
 
 #endif // GUARD_RESEARCH_H

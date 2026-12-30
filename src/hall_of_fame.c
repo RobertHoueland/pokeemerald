@@ -17,6 +17,7 @@
 #include "strings.h"
 #include "window.h"
 #include "credits.h"
+#include "research.h"
 #include "bg.h"
 #include "constants/game_stat.h"
 #include "util.h"
@@ -739,7 +740,8 @@ static void Task_Hof_ExitOnKeyPressed(u8 taskId)
 {
     if (JOY_NEW(A_BUTTON))
     {
-        FadeOutBGM(4);
+        if (sSkipCreditsAfterHallOfFame)
+            FadeOutBGM(4);
         gTasks[taskId].func = Task_Hof_HandlePaletteOnExit;
     }
 }
@@ -792,7 +794,7 @@ static void Task_Hof_HandleExit(u8 taskId)
 
 static void StartCredits(void)
 {
-    SetMainCallback2(CB2_StartCreditsSequence);
+    SetMainCallback2(CB2_InitChampionResearchReport);
 }
 
 #undef tDontSaveData
