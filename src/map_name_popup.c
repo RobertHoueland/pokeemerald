@@ -1,4 +1,5 @@
 #include "global.h"
+#include "mutation_zone.h"
 #include "battle_pyramid.h"
 #include "bg.h"
 #include "event_data.h"
@@ -8,6 +9,7 @@
 #include "international_string_util.h"
 #include "main.h"
 #include "menu.h"
+#include "text_window.h"
 #include "map_name_popup.h"
 #include "palette.h"
 #include "region_map.h"
@@ -360,6 +362,8 @@ enum {
 #define tYOffset       data[2]
 #define tIncomingPopUp data[3]
 #define tPrintTimer    data[4]
+#define tZoneNotice    data[5]
+#define ZONE_OFFSCREEN_Y 40
 
 void ShowMapNamePopup(void)
 {
@@ -367,7 +371,8 @@ void ShowMapNamePopup(void)
     {
         if (!FuncIsActiveTask(Task_MapNamePopUpWindow))
         {
-            // New pop up window
+            if (GetTaskCount() >= NUM_TASKS)
+                return;
             if (OW_POPUP_GENERATION == GEN_5)
             {
                 gPopupTaskId = CreateTask(Task_MapNamePopUpWindow, 100);
@@ -395,9 +400,70 @@ void ShowMapNamePopup(void)
     }
 }
 
+// Called repeatedly from field input
+void TryShowMutationZonePopup(void)
+{
+    // If another popup is active (or popups are suppressed),
+    // leave the notice pending so it can be retried on a later safe frame
+    enum MutationZoneNotice notice = MutationZone_GetNotice();
+    if (!notice || FuncIsActiveTask(Task_MapNamePopUpWindow))
+        return;
+
+    ShowMapNamePopup();
+    if (!FuncIsActiveTask(Task_MapNamePopUpWindow))
+        return;
+    gTasks[gPopupTaskId].tZoneNotice = notice;
+    gTasks[gPopupTaskId].tYOffset = ZONE_OFFSCREEN_Y;
+    SetGpuReg(REG_OFFSET_BG0VOFS, ZONE_OFFSCREEN_Y);
+}
+
+static const u8 *const sZoneMessages[] = {
+    [ZONE_NOTICE_RESEARCH] = COMPOUND_STRING("Genetic activity detected!"),
+    [ZONE_NOTICE_ENTRY] = COMPOUND_STRING("Mutation Rate +25%"),
+    [ZONE_NOTICE_STABLE] = COMPOUND_STRING("Environment stabilized."),
+};
+
+static bool32 DrawZoneNotice(enum MutationZoneNotice notice)
+{
+    const u8 *title = notice == ZONE_NOTICE_RESEARCH ? COMPOUND_STRING("RESEARCH UPDATE") : COMPOUND_STRING("MUTATION ZONE");
+    u16 textWidth = max(GetStringWidth(FONT_SMALL, title, 0), GetStringWidth(FONT_SMALL, sZoneMessages[notice], 0));
+    // Round to whole tiles to not touch line
+    u8 width = (textWidth + 8 + 7) / 8;
+    u8 window = AddMutationZonePopUpWindow(width);
+    if (window == WINDOW_NONE)
+        return FALSE; // Window allocation failed, caller should abandon attempt
+    // Map banners share the frame palette slot, reload the matching pair on retries too
+    LoadUserWindowBorderGfx(window, STD_WINDOW_BASE_TILE_NUM, BG_PLTT_ID(STD_WINDOW_PALETTE_NUM));
+    DrawStdWindowFrame(window, FALSE);
+    AddTextPrinterParameterized(window, FONT_SMALL, title, GetStringCenterAlignXOffset(FONT_SMALL, title, width * 8), 0, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(window, FONT_SMALL, sZoneMessages[notice], GetStringCenterAlignXOffset(FONT_SMALL, sZoneMessages[notice], width * 8), 12, TEXT_SKIP_DRAW, NULL);
+    CopyWindowToVram(window, COPYWIN_FULL);
+    return TRUE;
+}
+
+static void RemovePopupWindow(void)
+{
+    u8 window = GetMapNamePopUpWindowId();
+    if (window == WINDOW_NONE)
+        return;
+
+    ClearStdWindowAndFrame(window, TRUE);
+    RemoveMapNamePopUpWindow();
+}
+
 static void Task_MapNamePopUpWindow(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
+
+    // Once acknowledged, an entry becomes VISITED
+    //Check the actual map and activity rather than comparing it to the next pending notice
+    if ((task->tState == STATE_SLIDE_IN || task->tState == STATE_WAIT)
+        && ((task->tZoneNotice == ZONE_NOTICE_ENTRY && !MutationZone_IsInside())
+            || (task->tZoneNotice == ZONE_NOTICE_RESEARCH && !VarGet(VAR_MUTATION_ZONE_ROLLS))))
+    {
+        HideMapNamePopUpWindow();
+        return;
+    }
 
     switch (task->tState)
     {
@@ -407,6 +473,16 @@ static void Task_MapNamePopUpWindow(u8 taskId)
         {
             task->tState = STATE_SLIDE_IN;
             task->tPrintTimer = 0;
+            if (task->tZoneNotice)
+            {
+                // Notice state may have changed while queued, don't show a stale entry message
+                if (task->tZoneNotice != MutationZone_GetNotice() || !DrawZoneNotice(task->tZoneNotice))
+                {
+                    HideMapNamePopUpWindow();
+                    return;
+                }
+                break;
+            }
             ShowMapNamePopUpWindow();
             if (OW_POPUP_GENERATION == GEN_5)
             {
@@ -422,6 +498,8 @@ static void Task_MapNamePopUpWindow(u8 taskId)
         {
             task->tYOffset = 0;
             task->tState = STATE_WAIT;
+            if (task->tZoneNotice)
+                MutationZone_NoticeShown(task->tZoneNotice);
             gTasks[gPopupTaskId].tOnscreenTimer = 0;
         }
         break;
@@ -436,9 +514,8 @@ static void Task_MapNamePopUpWindow(u8 taskId)
     case STATE_SLIDE_OUT:
         // Slide the window offscreen.
         task->tYOffset += POPUP_SLIDE_SPEED;
-        if (task->tYOffset >= POPUP_OFFSCREEN_Y)
+        if (task->tYOffset >= (task->tZoneNotice ? ZONE_OFFSCREEN_Y : POPUP_OFFSCREEN_Y))
         {
-            task->tYOffset = POPUP_OFFSCREEN_Y;
             if (task->tIncomingPopUp)
             {
                 // A new pop up window is incoming,
@@ -446,6 +523,10 @@ static void Task_MapNamePopUpWindow(u8 taskId)
                 task->tState = STATE_PRINT;
                 task->tPrintTimer = 0;
                 task->tIncomingPopUp = FALSE;
+                if (task->tZoneNotice)
+                    RemovePopupWindow();
+                task->tZoneNotice = ZONE_NOTICE_NONE;
+                task->tYOffset = POPUP_OFFSCREEN_Y;
             }
             else
             {
@@ -456,7 +537,7 @@ static void Task_MapNamePopUpWindow(u8 taskId)
         break;
     case STATE_ERASE:
         ClearStdWindowAndFrame(GetMapNamePopUpWindowId(), TRUE);
-        if (OW_POPUP_GENERATION == GEN_5)
+        if (OW_POPUP_GENERATION == GEN_5 && !task->tZoneNotice)
             ClearStdWindowAndFrame(GetSecondaryPopUpWindowId(), TRUE);
         task->tState = STATE_END;
         break;
@@ -464,7 +545,7 @@ static void Task_MapNamePopUpWindow(u8 taskId)
         HideMapNamePopUpWindow();
         return;
     }
-    if (OW_POPUP_GENERATION != GEN_5)
+    if (OW_POPUP_GENERATION != GEN_5 || task->tZoneNotice)
         SetGpuReg(REG_OFFSET_BG0VOFS, task->tYOffset);
 }
 
@@ -472,13 +553,7 @@ void HideMapNamePopUpWindow(void)
 {
     if (FuncIsActiveTask(Task_MapNamePopUpWindow))
     {
-    #ifdef UBFIX
-        if (GetMapNamePopUpWindowId() != WINDOW_NONE)
-    #endif // UBFIX
-        {
-            ClearStdWindowAndFrame(GetMapNamePopUpWindowId(), TRUE);
-            RemoveMapNamePopUpWindow();
-        }
+        RemovePopupWindow();
 
         if (OW_POPUP_GENERATION == GEN_5)
         {

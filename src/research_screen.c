@@ -10,6 +10,8 @@
 #include "pokemon.h"
 #include "pokemon_icon.h"
 #include "research.h"
+#include "event_data.h"
+#include "mutation_zone.h"
 #include "scanline_effect.h"
 #include "sound.h"
 #include "sprite.h"
@@ -47,6 +49,7 @@ enum
     RESEARCH_PAGE_MUTATIONS,
     RESEARCH_PAGE_MUTATION_LOG,
     RESEARCH_PAGE_PROTO_LEGENDS,
+    RESEARCH_PAGE_ZONES,
     RESEARCH_PAGE_COUNT,
 };
 
@@ -74,6 +77,7 @@ static void DrawSummaryPage(void);
 static void DrawMutationDetailsPage(void);
 static void DrawMutationLogPage(void);
 static void DrawProtoLegendsPage(void);
+static void DrawMutationZonesPage(void);
 static void DrawResearchScrollBar(u16 scroll, u8 count);
 
 EWRAM_DATA static struct ResearchScreenState sResearchScreen = {0};
@@ -252,6 +256,10 @@ static const struct ResearchPageDefinition sResearchPages[RESEARCH_PAGE_COUNT] =
     [RESEARCH_PAGE_PROTO_LEGENDS] = {
         .title = sText_ProtoLegends,
         .draw = DrawProtoLegendsPage,
+    },
+    [RESEARCH_PAGE_ZONES] = {
+        .title = COMPOUND_STRING("MUTATION ZONES"),
+        .draw = DrawMutationZonesPage,
     },
 };
 
@@ -643,6 +651,34 @@ static void DrawResearchHeader(void)
     PrintResearchHeaderText(FONT_SMALL, sResearchPages[sResearchScreen.page].title, pageTitleX, 1);
 }
 
+static void DrawMutationZonesPage(void)
+{
+    u16 rolls = VarGet(VAR_MUTATION_ZONE_ROLLS);
+    u32 i;
+
+    VarSet(VAR_MUTATION_ZONE_UNREAD, ZONE_ALERT_READ);
+    if (!rolls)
+    {
+        // No mutation zones right now
+        PrintReportLine(COMPOUND_STRING("Environment Stable"), 16);
+        PrintReportLine(COMPOUND_STRING("No unusual genetic activity is"), 44);
+        PrintReportLine(COMPOUND_STRING("currently detected in the region"), 60);
+        return;
+    }
+
+    PrintReportLine(MutationZone_GetSiteName(), 0);
+    PrintReportLine(COMPOUND_STRING("Unusual genetic activity"), 16);
+    PrintReportLine(COMPOUND_STRING("detected!"), 30);
+    PrintReportLine(COMPOUND_STRING("Mutation Rate: +25%"), 48);
+    PrintResearchText(FONT_SHORT, COMPOUND_STRING("Genetic Activity"), 8, 65);
+
+    ConvertIntToDecimalStringN(gStringVar4, rolls * 100 / MUTATION_ZONE_ROLLS, STR_CONV_MODE_LEFT_ALIGN, 3);
+    StringAppend(gStringVar4, COMPOUND_STRING("%"));
+    PrintResearchText(FONT_SHORT, gStringVar4, GetStringRightAlignXOffset(FONT_SHORT, gStringVar4, 208), 65);
+    for (i = 0; i < MUTATION_ZONE_ROLLS; i++)
+        FillWindowPixelRect(WIN_RESEARCH_CONTENT, PIXEL_FILL(i < rolls ? 2 : 3), 8 + i * 40, 85, 36, 6);
+}
+
 static void DrawResearchScreen(void)
 {
     const u8 *footer = sText_Footer;
@@ -659,7 +695,8 @@ static void DrawResearchScreen(void)
     else if (sResearchScreen.page == RESEARCH_PAGE_MUTATIONS)
         footer = sText_MutationFooter;
     else if (sResearchScreen.page == RESEARCH_PAGE_MUTATION_LOG
-          || sResearchScreen.page == RESEARCH_PAGE_PROTO_LEGENDS)
+          || sResearchScreen.page == RESEARCH_PAGE_PROTO_LEGENDS
+          || sResearchScreen.page == RESEARCH_PAGE_ZONES)
         footer = sText_ListFooter;
     PrintResearchText(FONT_SMALL, footer, 0, 106);
     CopyWindowToVram(WIN_RESEARCH_HEADER, COPYWIN_GFX);

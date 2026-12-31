@@ -1,5 +1,6 @@
 #include "global.h"
 #include "play_time.h"
+#include "mutation_zone.h"
 #include "fake_rtc.h"
 #include "field_player_avatar.h"
 
@@ -37,6 +38,10 @@ void PlayTimeCounter_Stop(void)
 
 void PlayTimeCounter_Update(void)
 {
+    // Count the final displayed minute, never rolls over to 1000:00
+    if (sPlayTimeCounterState != STOPPED && gSaveBlock2Ptr->playTimeHours == 999
+        && gSaveBlock2Ptr->playTimeMinutes == 59)
+        MutationZone_TickCappedClock();
     if (sPlayTimeCounterState != RUNNING)
         return;
 

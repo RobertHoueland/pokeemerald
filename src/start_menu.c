@@ -643,7 +643,15 @@ static bool32 PrintStartMenuActions(s8 *pIndex, u32 count)
         }
         else
         {
-            StringExpandPlaceholders(gStringVar4, sStartMenuItems[action].text);
+            if (action == MENU_ACTION_RESEARCH && VarGet(VAR_MUTATION_ZONE_UNREAD))
+            {
+                StringCopy(gStringVar4, COMPOUND_STRING("{COLOR BLUE}{SHADOW LIGHT_BLUE}"));
+                StringAppend(gStringVar4, sStartMenuItems[action].text);
+            }
+            else
+            {
+                StringExpandPlaceholders(gStringVar4, sStartMenuItems[action].text);
+            }
             AddTextPrinterParameterized(GetStartMenuWindowId(), FONT_NORMAL, gStringVar4, 8, (index << 4) + 9, TEXT_SKIP_DRAW, NULL);
         }
 

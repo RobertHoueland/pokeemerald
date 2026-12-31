@@ -1,4 +1,5 @@
 #include "global.h"
+#include "mutation_zone.h"
 #include "battle.h"
 #include "load_save.h"
 #include "battle_setup.h"
@@ -264,6 +265,7 @@ static void Task_BattleStart(u8 taskId)
 static void CreateBattleStartTask(enum BattleTransition transition, u16 song)
 {
     u8 taskId = CreateTask(Task_BattleStart, 1);
+    MutationZone_SetBattleSite(MUTATION_ZONE_NONE);
 
     gTasks[taskId].tTransition = transition;
     PlayMapChosenOrBattleBGM(song);
@@ -299,6 +301,7 @@ static void Task_BattleStart_Debug(u8 taskId)
 static void CreateBattleStartTask_Debug(u8 transition, u16 song)
 {
     u8 taskId = CreateTask(Task_BattleStart_Debug, 1);
+    MutationZone_SetBattleSite(MUTATION_ZONE_NONE);
 
     gTasks[taskId].tTransition = transition;
     PlayMapChosenOrBattleBGM(song);
@@ -344,6 +347,8 @@ static void DoStandardWildBattle(bool32 isDouble)
         gBattleTypeFlags |= BATTLE_TYPE_PYRAMID;
     }
     CreateBattleStartTask(GetWildBattleTransition(), 0);
+    if (MutationZone_IsInside())
+        MutationZone_SetBattleSite(VarGet(VAR_MUTATION_ZONE_SITE));
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
@@ -377,6 +382,8 @@ void BattleSetup_StartRoamerBattle(void)
     gMain.savedCallback = CB2_EndWildBattle;
     gBattleTypeFlags = BATTLE_TYPE_ROAMER;
     CreateBattleStartTask(GetWildBattleTransition(), 0);
+    if (MutationZone_IsInside())
+        MutationZone_SetBattleSite(VarGet(VAR_MUTATION_ZONE_SITE));
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
@@ -580,6 +587,7 @@ static void DowngradeBadPoison(void)
 
 static void CB2_EndWildBattle(void)
 {
+    MutationZone_SetBattleSite(MUTATION_ZONE_NONE);
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);
 

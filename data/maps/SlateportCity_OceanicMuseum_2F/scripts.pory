@@ -445,6 +445,16 @@ text SlateportCity_OceanicMuseum_2F_Text_MutSciIntro {
 		   "I'm willing to give you rewards based on the combined mutations of all the POKéMON in your party.")
 }
 
+text SlateportCity_OceanicMuseum_2F_Text_MutSciZones {
+	format("Aha! Your RESEARCH LOG picked up a surge of genetic activity!\p"
+	       "We call the affected area a MUTATION ZONE. Look for violet sparks in the area!\p"
+	       "When your POKéMON level up there in wild battles, they're more likely to mutate.\p"
+	       "Trainer battles and candies don't count.\p"
+	       "Your party shares five boosted chances. Even a miss uses one up!\p"
+	       "After two hours the surge fades, even if you have chances left.\p"
+	       "Check MUTATION ZONES in your RESEARCH LOG to see where a surge is active.")
+}
+
 text SlateportCity_OceanicMuseum_2F_Text_MutSciGeneLock {
 	format("Of course, even I know when to stop experimenting!\p"
 	       "Here, take this Gene Lock.\p"
@@ -559,10 +569,23 @@ script SlateportCity_OceanicMuseum_2F_EventScript_MutSci {
 	// First meeting:
 	msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciIntro)
 	setflag(FLAG_MET_MUT_SCI)
-	msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciGeneLock)
-	giveitem(ITEM_GENE_LOCK)
+	setflag(FLAG_GENE_LOCK_PENDING)
 
 MutSci_Met:
+	goto_if_eq(VAR_MUTATION_ZONE_SITE, 0, MutSci_CheckGeneLock)
+	goto_if_set(FLAG_EXPLAINED_MUTATION_ZONES, MutSci_CheckGeneLock)
+	// Saw mutation zone for the first time, get explanation
+	msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciZones)
+	setflag(FLAG_EXPLAINED_MUTATION_ZONES)
+
+MutSci_CheckGeneLock:
+	goto_if_unset(FLAG_GENE_LOCK_PENDING, MutSci_CheckRewards)
+	msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciGeneLock)
+	giveitem(ITEM_GENE_LOCK)
+	goto_if_eq(VAR_RESULT, FALSE, MutSci_BagFull)
+	clearflag(FLAG_GENE_LOCK_PENDING)
+
+MutSci_CheckRewards:
 	if (flag(FLAG_150_MUTATIONS)) {
 		// Done with all rewards
 		msgbox(SlateportCity_OceanicMuseum_2F_Text_MutSciDoneAllRewards)

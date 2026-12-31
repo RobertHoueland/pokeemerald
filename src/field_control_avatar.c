@@ -1,4 +1,7 @@
 #include "global.h"
+#include "mutation_zone.h"
+#include "map_name_popup.h"
+#include "palette.h"
 #include "battle_setup.h"
 #include "bike.h"
 #include "coord_event_weather.h"
@@ -180,6 +183,7 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
 
     if (input->pressedBButton && TrySetupDiveEmergeScript() == TRUE)
         return TRUE;
+    MutationZone_UpdateField(input->tookStep);
     if (input->tookStep)
     {
         IncrementGameStat(GAME_STAT_STEPS);
@@ -253,6 +257,9 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
         return TRUE;
     }
 
+    if (!gPaletteFade.active)
+        TryShowMutationZonePopup();
+    MutationZone_UpdateParticles();
     return FALSE;
 }
 

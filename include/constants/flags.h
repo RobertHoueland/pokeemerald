@@ -98,8 +98,8 @@
 #define FLAG_RESCUED_BIRCH                       0x52
 #define FLAG_LEGENDARIES_IN_SOOTOPOLIS           0x53
 
-#define FLAG_UNUSED_0x054                    0x54  // Unused Flag
-#define FLAG_UNUSED_0x055                    0x55  // Unused Flag
+#define FLAG_EXPLAINED_MUTATION_ZONES        0x54  // Was unused
+#define FLAG_GENE_LOCK_PENDING               0x55  // Was unused, scientist introduced but gene lock not given yet
 
 #define FLAG_HIDE_CONTEST_POKE_BALL          0x56  // Always set after new game, object it hides is added directly
 #define FLAG_MET_RIVAL_MOM                   0x57
@@ -1512,7 +1512,7 @@
 #define FLAG_LANDMARK_DISTORTION_SHRINE             (SYSTEM_FLAGS + 0x87)
 #define FLAG_LANDMARK_PRISM_CHAMBER                 (SYSTEM_FLAGS + 0x88)
 #define FLAG_LANDMARK_SHADY_FOREST                  (SYSTEM_FLAGS + 0x89)
-#define FLAG_UNUSED_0x8EA                           (SYSTEM_FLAGS + 0x8A) // Unused Flag
+#define FLAG_LANDMARK_VICTORY_ROAD                  (SYSTEM_FLAGS + 0x8A)
 #define FLAG_UNUSED_0x8EB                           (SYSTEM_FLAGS + 0x8B) // Unused Flag
 #define FLAG_UNUSED_0x8EC                           (SYSTEM_FLAGS + 0x8C) // Unused Flag
 #define FLAG_UNUSED_0x8ED                           (SYSTEM_FLAGS + 0x8D) // Unused Flag

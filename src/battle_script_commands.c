@@ -1,4 +1,5 @@
 #include "global.h"
+#include "mutation_zone.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
 #include "battle_main.h"
@@ -8210,6 +8211,18 @@ static void Cmd_returntoball(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+// The EXP controller also handles benched recipients
+static u32 GetActiveExpRecipient(u32 monId)
+{
+    for (u32 i = 0; i < gBattlersCount; i++)
+    {
+        if (IsOnPlayerSide(i) && gBattlerPartyIndexes[i] == monId
+            && IsBattlerAlive(i))
+            return i;
+    }
+    return gBattlersCount;
+}
+
 static void Cmd_handlelearnnewmove(void)
 {
     CMD_ARGS(const u8 *learnedMovePtr, const u8 *nothingToLearnPtr, bool8 isFirstMove);
@@ -8250,22 +8263,9 @@ static void Cmd_handlelearnnewmove(void)
     }
     else
     {
-        u32 battler = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
-
-        if (gBattlerPartyIndexes[battler] == monId
-            && !(gBattleMons[battler].volatiles.transformed))
-        {
+        u32 battler = GetActiveExpRecipient(monId);
+        if (battler < gBattlersCount && !gBattleMons[battler].volatiles.transformed)
             GiveMoveToBattleMon(&gBattleMons[battler], learnMove);
-        }
-        if (IsDoubleBattle())
-        {
-            battler = GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT);
-            if (gBattlerPartyIndexes[battler] == monId
-                && !(gBattleMons[battler].volatiles.transformed))
-            {
-                GiveMoveToBattleMon(&gBattleMons[battler], learnMove);
-            }
-        }
 
         gBattlescriptCurrInstr = cmd->learnedMovePtr;
     }
@@ -18120,7 +18120,10 @@ void BS_LvlUpMutationCheck(void)
     {
         u8 finalLevel = mon->level;
         mon->level = before->level;
-        u8 chance = CalculateMutationChances(mon, item == ITEM_MUTATION_SHARD);
+
+        u8 chance = MutationZone_TrySpendRoll()
+            ? MutationZone_GetChance(GetMonData(mon, MON_DATA_SPECIES), item == ITEM_MUTATION_SHARD)
+            : CalculateMutationChances(mon, item == ITEM_MUTATION_SHARD);
         mon->level = finalLevel;
 
         if (RollMutationChance(chance))
@@ -18135,6 +18138,67 @@ void BS_LvlUpMutationCheck(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+// DoMutation recalculates party stats after the EXP controller's battle copy.
+// Keep temporary battle state; the third type is read directly from the party.
+static void SyncBattleMutation(u32 battler, struct Pokemon *mon, enum Mutation mutation)
+{
+    struct BattlePokemon *active = &gBattleMons[battler];
+    u16 temp;
+
+    switch (mutation)
+    {
+    case MUTATION_CHOSEN_HP ... MUTATION_CHOSEN_SPEED:
+    case MUTATION_CHOSEN_NATURE:
+    case MUTATION_CHOSEN_ABILITY:
+    case MUTATION_CHOSEN_FORM:
+        break;
+    default:
+        return;
+    }
+
+    if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX)
+    {
+        // CalculateMonStats removed the multiplier. Preserve damage taken.
+        ApplyDynamaxHPMultiplier(mon);
+        u32 maxHP = GetMonData(mon, MON_DATA_MAX_HP);
+        u32 hp = min(active->hp, maxHP);
+        if (maxHP > active->maxHP)
+            hp += maxHP - active->maxHP;
+        SetMonData(mon, MON_DATA_HP, &hp);
+    }
+
+    if (active->volatiles.transformed)
+    {
+        active->hp = GetMonData(mon, MON_DATA_HP);
+        active->maxHP = GetMonData(mon, MON_DATA_MAX_HP);
+    }
+    else
+    {
+        CopyMonLevelAndBaseStatsToBattleMon(battler, mon);
+        if (active->volatiles.powerTrick)
+            SWAP(active->attack, active->defense, temp);
+        if (mutation == MUTATION_CHOSEN_FORM)
+        {
+            u16 species = GetMonData(mon, MON_DATA_SPECIES);
+            if (active->types[0] == GetSpeciesType(active->species, 0)
+                && active->types[1] == GetSpeciesType(active->species, 1))
+            {
+                active->types[0] = GetSpeciesType(species, 0);
+                active->types[1] = GetSpeciesType(species, 1);
+            }
+            active->species = species;
+        }
+        if (mutation == MUTATION_CHOSEN_ABILITY || mutation == MUTATION_CHOSEN_FORM)
+        {
+            active->abilityNum = GetMonData(mon, MON_DATA_ABILITY_NUM);
+            if (!gDisableStructs[battler].overwrittenAbility)
+                active->ability = GetMonAbility(mon);
+        }
+    }
+    if (mutation == MUTATION_CHOSEN_HP || mutation == MUTATION_CHOSEN_FORM)
+        UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], mon, HEALTHBOX_ALL);
+}
+
 void BS_DoMutation(void)
 {
     // Handle mutation in mid battle level up...
@@ -18143,6 +18207,7 @@ void BS_DoMutation(void)
     u32 monId = gBattleStruct->expGetterMonId;
     struct Pokemon *mon = &gPlayerParty[monId];
     u32 battler = GetBattlerForBattleScript(cmd->battler);
+    u32 recipient = GetActiveExpRecipient(monId);
     u16 item = GetMonData(mon, MON_DATA_HELD_ITEM);
 
     enum Mutation mutationType = MUTATION_CHOSEN_NONE;
@@ -18156,6 +18221,14 @@ void BS_DoMutation(void)
         mutationType = DoMutation(mon, item);
     }
     mon->level = finalLevel;
+
+    if (recipient < gBattlersCount)
+    {
+        SyncBattleMutation(recipient, mon, mutationType);
+        // Transform retains its copied moves and appearance.
+        if (gBattleMons[recipient].volatiles.transformed)
+            recipient = gBattlersCount;
+    }
 
     switch (mutationType)
     {
@@ -18196,7 +18269,8 @@ void BS_DoMutation(void)
         gMoveToLearn = randomMove;
         if (result == randomMove)
         {
-            // Learned immediately
+            if (recipient < gBattlersCount)
+                GiveMoveToBattleMon(&gBattleMons[recipient], randomMove);
             RecordBattleMoveMutation(mon);
             BattleScriptPush(cmd->nextInstr);
             gBattlescriptCurrInstr = BattleScript_LearnedNewMove;
@@ -18212,30 +18286,26 @@ void BS_DoMutation(void)
         }
         break;
     case MUTATION_CHOSEN_FORM:
-        if (monId == gBattlerPartyIndexes[gBattlerAttacker])
+        if (recipient < gBattlersCount)
         {
-            // Reload sprite with regional form
-            u32 battler = gBattlerAttacker;
-            BattleLoadMonSpriteGfx(mon, battler);
-            u8 spriteId = gBattlerSpriteIds[battler];
-            if (spriteId != SPRITE_NONE)
+            u8 spriteId = gBattlerSpriteIds[recipient];
+            if (spriteId != SPRITE_NONE && !gBattleSpritesDataPtr->battlerData[recipient].behindSubstitute)
             {
-                FreeSpriteOamMatrix(&gSprites[spriteId]);
+                BattleLoadMonSpriteGfx(mon, recipient);
                 DestroySpriteAndFreeResources(&gSprites[spriteId]);
-                CreateBattlerSprite(battler);
+                CreateBattlerSprite(recipient);
             }
-            UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], mon, HEALTHBOX_ALL);
         }
         PrepareStringBattle(STRINGID_MUTFORM, battler);
         break;
     case MUTATION_CHOSEN_SHINY:
-        if (monId == gBattlerPartyIndexes[gBattlerAttacker])
+        if (recipient < gBattlersCount && gBattlerSpriteIds[recipient] != SPRITE_NONE
+            && !gBattleSpritesDataPtr->battlerData[recipient].behindSubstitute)
         {
-            // Reload sprite with shiny palette
-            BattleLoadMonSpriteGfx(mon, gBattlerAttacker);
-            gBattleSpritesDataPtr->healthBoxesData[gBattlerAttacker].triedShinyMonAnim = FALSE;
-            gBattleSpritesDataPtr->healthBoxesData[gBattlerAttacker].finishedShinyMonAnim = FALSE;
-            TryShinyAnimation(gBattlerAttacker, mon);
+            BattleLoadMonSpriteGfx(mon, recipient);
+            gBattleSpritesDataPtr->healthBoxesData[recipient].triedShinyMonAnim = FALSE;
+            gBattleSpritesDataPtr->healthBoxesData[recipient].finishedShinyMonAnim = FALSE;
+            TryShinyAnimation(recipient, mon);
         }
         PrepareStringBattle(STRINGID_MUTSHINY, battler);
         break;

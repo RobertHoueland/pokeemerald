@@ -265,13 +265,13 @@
 #define VAR_SCOTT_BF_CALL_STEP_COUNTER                   0x40F5
 #define VAR_RIVAL_RAYQUAZA_CALL_STEP_COUNTER             0x40F6
 #define VAR_ABANDONED_SHIP_RESCUE_STATE                  0x40F7
-#define VAR_UNUSED_0x40F8                                0x40F8 // Unused Var
-#define VAR_UNUSED_0x40F9                                0x40F9 // Unused Var
-#define VAR_UNUSED_0x40FA                                0x40FA // Unused Var
-#define VAR_UNUSED_0x40FB                                0x40FB // Unused Var
-#define VAR_UNUSED_0x40FC                                0x40FC // Unused Var
-#define VAR_UNUSED_0x40FD                                0x40FD // Unused Var
-#define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
+#define VAR_MUTATION_ZONE_SITE                           0x40F8 // Last site while stable, zero before introduction
+#define VAR_MUTATION_ZONE_ROLLS                          0x40F9
+#define VAR_MUTATION_ZONE_STEPS                          0x40FA
+#define VAR_MUTATION_ZONE_UNREAD                         0x40FB
+#define VAR_MUTATION_ZONE_NOTICE                         0x40FC
+#define VAR_MUTATION_ZONE_START                          0x40FD // Playtime minutes + 1
+#define VAR_MUTATION_ZONE_CAP_FRAMES                     0x40FE // Partial minute at max playtime
 #define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
 
 #define VARS_END                                         0x40FF

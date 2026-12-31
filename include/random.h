@@ -222,6 +222,8 @@ enum RandomTag
     RNG_MAGNITUDE,
     RNG_FISHING_BITE,
     RNG_FISHING_GEN3_STICKY,
+    RNG_MUTATION_ZONE_STEPS,
+    RNG_MUTATION_ZONE_SITE,
 };
 
 #define RandomWeighted(tag, ...) \
